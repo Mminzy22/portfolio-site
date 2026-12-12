@@ -6,7 +6,7 @@ const project: Project = {
   title: "AInfo",
   description: "개인 맞춤형 공공서비스 추천 AI 챗봇",
   longDescription:
-    "이 프로젝트는 개인 맞춤형 공공서비스 추천 AI 챗봇입니다. Django Rest Framework(DRF)를 기반으로 API를 제공하며, AI 모델과 연동하여 실시간으로 사용자의 질의에 응답합니다. ChromaDB를 활용하여 대량의 데이터를 효율적으로 저장하고 검색할 수 있도록 설계되었습니다. Redis를 사용하여 세션 관리 및 캐싱을 통해 성능을 최적화했습니다. Celery를 통해 비동기 작업 처리를 구현하여 사용자 경험을 향상시켰습니다.",
+    "개인 맞춤형 공공서비스 추천 AI 챗봇입니다. Django Rest Framework(DRF)를 기반으로 API를 제공하며 AI 모델과 연동하여 실시간으로 사용자의 질의에 응답합니다. ChromaDB로 대량의 데이터를 효율적으로 저장하고 검색하도록 설계했습니다. Redis로 세션을 관리하고 캐싱해 성능을 최적화했습니다. Celery로 비동기 작업 처리를 구현해 사용자 경험을 향상시켰습니다.",
   technologies: [
     "Python",
     "Django",
@@ -30,7 +30,7 @@ const project: Project = {
     chatbot: [
       "LangChain + ChromaDB 기반 RAG 모델 연동[blog:https://mminzy22.github.io/posts/Project15/]",
       "Django Channels, Redis를 이용한 WebSocket 실시간 대화 지원[blog:https://mminzy22.github.io/posts/Project12/]",
-      "개인화된 맞춤형 공공서비스 추천 기능",
+      "개인 맞춤형 공공서비스 추천",
       "대화 기록 저장 및 조회 기능[blog:https://mminzy22.github.io/posts/Project13/]",
       "대화 흐름 기억[blog:https://mminzy22.github.io/posts/Project14/]",
       "부족한 정보 → 웹검색",

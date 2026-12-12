@@ -72,7 +72,7 @@ export const collaborationCards: CollabCardData[] = [
       {
         type: "list",
         label: "이슈 & PR 템플릿",
-        items: ["기능 요청, 버그 리포트, 문서 변경", "체계적인 양식으로 누락 방지", "최소 1명 리뷰 승인 후 병합"],
+        items: ["기능 요청, 버그 리포트, 문서 변경", "정해진 양식으로 누락 방지", "최소 1명 리뷰 승인 후 병합"],
       },
     ],
   },
@@ -84,4 +84,4 @@ export const collaborationResults: { value: number; suffix: string; label: strin
   { value: 2, suffix: "개", label: "프로젝트 적용" },
 ]
 
-export const collaborationResultNote = "체계적인 협업 문화로 단기 프로젝트에서도 실무 수준의 개발 경험 달성"
+export const collaborationResultNote = "짧은 프로젝트에서도 리뷰·브랜치·커밋 규칙을 지키며 실무처럼 협업했습니다."

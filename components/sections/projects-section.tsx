@@ -15,7 +15,7 @@ export default function ProjectsSection() {
       <SectionHeader
         label="Selected Work"
         title="프로젝트"
-        description="제가 개발에 참여한 주요 프로젝트들입니다. 카드 클릭시 상세 설명을 볼 수 있습니다."
+        description="제가 개발에 참여한 주요 프로젝트입니다. 카드를 클릭하면 상세 설명을 볼 수 있습니다."
       />
 
       <div className={gridClass}>

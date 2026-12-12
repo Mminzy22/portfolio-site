@@ -6,7 +6,7 @@ const project: Project = {
   title: "개발자 모의 기술 면접 AI 챗봇",
   description: "개발자를 대상으로 기술 면접을 시뮬레이션하는 AI 챗봇",
   longDescription:
-    "AI 기반 대화형 챗봇을 개발하는 프로젝트입니다. LangChain과 Pinecone을 활용한 RAG(Retrieval-Augmented Generation) 모델을 기반으로, 주어진 문서를 참고하여 면접 질문을 생성하고 답변을 평가하는 기능을 제공합니다.",
+    "AI 기반 대화형 챗봇을 개발하는 프로젝트입니다. LangChain과 Pinecone을 활용한 RAG(Retrieval-Augmented Generation) 모델로 주어진 문서를 참고해 면접 질문을 생성하고 답변을 평가합니다.",
   technologies: ["Python", "Streamlit", "Pinecone", "PostgreSQL", "LangChain", "LangGraph"],
   features: [
     "Pinecone에 저장된 문서를 바탕으로 적절한 면접 질문을 생성[blog:https://mminzy22.github.io/posts/Project04/]",
