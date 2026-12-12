@@ -8,9 +8,11 @@ interface ProjectImageProps {
   alt: string
   fill?: boolean
   fit?: "cover" | "contain"
+  // 첫 화면에 바로 보이는 이미지만 true로 (먼저 불러옴)
+  priority?: boolean
 }
 
-export default function ProjectImage({ src, alt, fill = true, fit = "cover" }: ProjectImageProps) {
+export default function ProjectImage({ src, alt, fill = true, fit = "cover", priority = false }: ProjectImageProps) {
   const [imgSrc, setImgSrc] = useState(src)
   const [isError, setIsError] = useState(false)
 
@@ -30,7 +32,7 @@ export default function ProjectImage({ src, alt, fill = true, fit = "cover" }: P
         className={fit === "contain" ? "object-contain" : "object-cover"}
         onError={handleError}
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        priority={src.includes("project1") || src.includes("project2")}
+        priority={priority}
       />
     )
   }
@@ -44,7 +46,7 @@ export default function ProjectImage({ src, alt, fill = true, fit = "cover" }: P
       style={{ width: "100%", height: "auto" }}
       className="rounded-lg"
       onError={handleError}
-      priority={src.includes("project1") || src.includes("project2")}
+      priority={priority}
     />
   )
 }

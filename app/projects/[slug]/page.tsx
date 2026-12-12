@@ -68,7 +68,7 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="space-y-8 lg:col-span-2">
             <div data-reveal className="relative aspect-video overflow-hidden rounded-[var(--pf-r-lg)] border border-[var(--pf-border)]">
-              <ProjectImage src={project.image || "/placeholder.svg?height=400&width=600"} alt={project.title} />
+              <ProjectImage src={project.image || "/placeholder.svg?height=400&width=600"} alt={project.title} priority />
             </div>
 
             <HashTabs values={tabs} defaultValue="overview" className="w-full">

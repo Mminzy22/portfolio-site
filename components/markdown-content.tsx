@@ -52,13 +52,6 @@ export default function MarkdownContent({ content }: MarkdownContentProps) {
               </span>
             )
           },
-          video({ node, ...props }) {
-            return (
-              <video controls className="w-full rounded-lg my-4" poster={props.poster} src={props.src}>
-                브라우저가 비디오 태그를 지원하지 않습니다.
-              </video>
-            )
-          },
           h1: ({ children }) => <h1 className="text-2xl font-bold mt-6 mb-4">{children}</h1>,
           h2: ({ children }) => <h2 className="text-xl font-bold mt-5 mb-3">{children}</h2>,
           h3: ({ children }) => <h3 className="text-lg font-bold mt-4 mb-2">{children}</h3>,

@@ -29,13 +29,13 @@ export default function AnimatedCounter({
       return
     }
 
+    let raf = 0
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((en) => {
           if (!en.isIntersecting || startedRef.current) return
           startedRef.current = true
           const t0 = performance.now()
-          let raf = 0
           const step = (now: number) => {
             const p = Math.min(1, (now - t0) / duration)
             const eased = 1 - Math.pow(1 - p, 3)
@@ -44,13 +44,15 @@ export default function AnimatedCounter({
           }
           raf = requestAnimationFrame(step)
           obs.disconnect()
-          return () => cancelAnimationFrame(raf)
         })
       },
       { threshold: 0.5 },
     )
     obs.observe(el)
-    return () => obs.disconnect()
+    return () => {
+      obs.disconnect()
+      cancelAnimationFrame(raf)
+    }
   }, [value, duration])
 
   return (

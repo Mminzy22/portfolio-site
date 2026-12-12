@@ -22,7 +22,6 @@ const jetbrains = JetBrains_Mono({
 export const metadata = {
   title: "박민지 | Backend · DevOps/Infra · AI",
   description: "안정적인 백엔드와 클라우드 운영을 설계하고, AI 기반 서비스 흐름을 구현하는 개발자",
-  generator: "v0.dev",
 }
 
 export default function RootLayout({
