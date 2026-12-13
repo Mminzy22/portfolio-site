@@ -1,6 +1,7 @@
 import type { Project } from "@/types/project"
 
-const FEATURED_MAX = 3
+// 첫 화면에 보여 줄 대표 프로젝트 수
+export const FEATURED_MAX = 3
 
 // "2025.08.01 - 2025.08.17" → "2025.08", "2025.02 - 2025.03" → "2025.02–03"
 export function formatPeriodShort(period: string): string {

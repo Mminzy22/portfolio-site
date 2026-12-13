@@ -38,7 +38,7 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
     <main className="min-h-screen py-12 md:py-16">
       <div className="mx-auto max-w-[1240px] px-5 md:px-7">
         <Link
-          href="/#projects"
+          href="/projects"
           className="mb-10 inline-flex items-center text-[13px] font-medium text-[var(--pf-fg-mute)] transition-colors hover:text-[var(--pf-fg)]"
         >
           <ArrowLeft className="mr-2 h-4 w-4" />

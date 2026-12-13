@@ -5,10 +5,7 @@ import NetworkField from "@/components/network-field"
 import ProjectRow from "@/components/project-row"
 import { links, profile } from "@/data/profile"
 import { getAllProjects } from "@/data/projects"
-import { getFeaturedProjects, toProjectRow } from "@/lib/home"
-
-// 첫 화면에 보여 줄 대표 프로젝트 수
-export const FEATURED_MAX = 3
+import { FEATURED_MAX, getFeaturedProjects, toProjectRow } from "@/lib/home"
 
 // 첫 화면: 왼쪽 프로필 + 오른쪽 대표 프로젝트, 뒤로 네트워크 그래프 (docs/design-system.md 7절)
 export default function HomeTop() {
@@ -51,14 +48,14 @@ export default function HomeTop() {
           <div className="pf-home-list-head">
             <h2>프로젝트</h2>
             {hasMore ? (
-              <a href="#all-projects">전체 {all.length}개 보기</a>
+              <Link href="/projects">전체 {all.length}개 보기</Link>
             ) : (
               <span>눌러서 자세히 보기</span>
             )}
           </div>
           <div>
             {rows.map((row, i) => (
-              <ProjectRow key={row.slug} row={row} variant="full" priority={i === 0} />
+              <ProjectRow key={row.slug} row={row} variant="home" priority={i === 0} />
             ))}
           </div>
         </div>

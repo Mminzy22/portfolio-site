@@ -4,29 +4,15 @@ import type { ProjectRowData } from "@/lib/home"
 
 interface ProjectRowProps {
   row: ProjectRowData
-  // full: 썸네일이 있는 첫 화면용, compact: 썸네일 없는 한 줄 목록용
-  variant: "full" | "compact"
+  // home: 첫 화면(반투명 바탕·뒤 흐림), page: 모든 프로젝트 페이지(투명 바탕)
+  variant: "home" | "page"
   priority?: boolean
 }
 
 // 프로젝트 한 줄. 줄 전체가 상세 페이지 링크입니다.
 export default function ProjectRow({ row, variant, priority = false }: ProjectRowProps) {
-  if (variant === "compact") {
-    // 600px 이상: 기간 · 제목 · 한 줄 설명 · 기술 / 미만: 제목, 그 아래 기간 · 기술
-    return (
-      <Link href={row.href} className="pf-row-compact">
-        <span className="pf-rc-period">{row.meta.split(" · ")[0]}</span>
-        <span className="pf-rc-title">{row.title}</span>
-        <span className="pf-rc-desc">{row.description}</span>
-        <span className="pf-rc-tech">
-          <TechList tech={row.tech} />
-        </span>
-      </Link>
-    )
-  }
-
   return (
-    <Link href={row.href} className="pf-row">
+    <Link href={row.href} className={variant === "page" ? "pf-row pf-row--plain" : "pf-row"}>
       <div className="pf-row-thumb">
         <ProjectImage src={row.image} alt="" priority={priority} />
       </div>
