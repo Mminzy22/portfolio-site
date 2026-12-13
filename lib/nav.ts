@@ -5,17 +5,18 @@ export function isNavActive(href: string, pathname: string, activeSectionId: str
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
-// 스크롤 감시 결과로 칠할 홈 섹션을 정한다. 칠해진 섹션이 화면 가운데 띠를 벗어나면 지운다
+// 스크롤 감시 결과로 칠할 홈 섹션을 정한다.
+// 화면 가운데 띠에 들어와 있는 섹션들을 기억해 두고, 그중 페이지에서 가장 아래쪽 섹션을 칠한다(없으면 null)
 export function nextActiveSection(
-  current: string | null,
+  visible: string[],
   entries: { id: string; isIntersecting: boolean }[],
-): string | null {
-  let next = current
+  order: string[],
+): { visible: string[]; active: string | null } {
+  const set = new Set(visible)
   for (const e of entries) {
-    if (!e.isIntersecting && e.id === next) next = null
+    if (e.isIntersecting) set.add(e.id)
+    else set.delete(e.id)
   }
-  for (const e of entries) {
-    if (e.isIntersecting) next = e.id
-  }
-  return next
+  const next = order.filter((id) => set.has(id))
+  return { visible: next, active: next.at(-1) ?? null }
 }

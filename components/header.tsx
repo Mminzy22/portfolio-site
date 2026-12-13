@@ -44,10 +44,13 @@ export default function Header() {
 
     if (sections.length === 0) return
 
+    let visible: string[] = []
     const obs = new IntersectionObserver(
       (entries) => {
         const changes = entries.map((en) => ({ id: en.target.id, isIntersecting: en.isIntersecting }))
-        setActiveId((current) => nextActiveSection(current, changes))
+        const next = nextActiveSection(visible, changes, ids)
+        visible = next.visible
+        setActiveId(next.active)
       },
       { rootMargin: "-45% 0px -50% 0px" },
     )

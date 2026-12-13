@@ -16,21 +16,19 @@ describe("isNavActive", () => {
 })
 
 describe("nextActiveSection", () => {
-  it("화면 가운데 띠에 들어온 섹션으로 바꾼다", () => {
-    expect(nextActiveSection(null, [{ id: "about", isIntersecting: true }])).toBe("about")
+  const order = ["about", "collaboration", "skills"]
+  it("화면 가운데 띠에 들어온 섹션을 칠한다", () => {
+    expect(nextActiveSection([], [{ id: "about", isIntersecting: true }], order)).toEqual({ visible: ["about"], active: "about" })
   })
-  it("칠해진 섹션이 띠를 벗어나면 지운다 (맨 위로 돌아가면 아무것도 칠하지 않음)", () => {
-    expect(nextActiveSection("about", [{ id: "about", isIntersecting: false }])).toBeNull()
+  it("띠에서 모두 벗어나면 아무것도 칠하지 않는다 (맨 위로 돌아온 경우)", () => {
+    expect(nextActiveSection(["about"], [{ id: "about", isIntersecting: false }], order).active).toBeNull()
   })
-  it("다른 섹션이 벗어나는 것은 무시한다", () => {
-    expect(nextActiveSection("skills", [{ id: "about", isIntersecting: false }])).toBe("skills")
+  it("두 섹션이 띠에 함께 있으면 아래쪽 섹션을 칠한다", () => {
+    const r = nextActiveSection(["about"], [{ id: "collaboration", isIntersecting: true }], order)
+    expect(r.active).toBe("collaboration")
   })
-  it("한 번에 들어온 것과 나간 것이 섞이면 들어온 섹션이 남는다", () => {
-    expect(
-      nextActiveSection("about", [
-        { id: "collaboration", isIntersecting: true },
-        { id: "about", isIntersecting: false },
-      ]),
-    ).toBe("collaboration")
+  it("아래 섹션이 빠지고 위 섹션이 아직 띠에 있으면 위 섹션으로 돌아간다", () => {
+    const r = nextActiveSection(["about", "collaboration"], [{ id: "collaboration", isIntersecting: false }], order)
+    expect(r).toEqual({ visible: ["about"], active: "about" })
   })
 })
