@@ -3,13 +3,53 @@
 import { useEffect, useRef } from "react"
 import { useTheme } from "next-themes"
 import * as THREE from "three"
+import { isQuietTarget } from "@/lib/pointer-target"
 
 interface NetworkFieldProps {
   className?: string
 }
 
-// 떠다니는 노드가 가까우면 선으로 이어지는 네트워크 그래프.
-// 커서 근처 노드는 커서와 연결되며 살짝 끌려옵니다.
+// 떠다니는 노드가 가까우면 선으로 이어지는 네트워크 그래프 (docs/design-system.md 8절).
+// 일부 노드는 얼음빛으로 천천히 깜빡이고, 커서 근처 노드는 밝아지며 커서와 이어집니다.
+// 버튼·링크·프로젝트 줄 위에서는 반응하지 않습니다.
+
+// 노드 하나를 그리는 셰이더: 크기·밝기·색을 노드마다 다르게
+const POINT_VERTEX = `
+  attribute float aSize;
+  attribute float aAlpha;
+  attribute vec3 aColor;
+  uniform float uPixelRatio;
+  varying float vAlpha;
+  varying vec3 vColor;
+  void main() {
+    vAlpha = aAlpha;
+    vColor = aColor;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    gl_PointSize = aSize * uPixelRatio;
+  }
+`
+// 또렷한 점
+const CORE_FRAGMENT = `
+  varying float vAlpha;
+  varying vec3 vColor;
+  void main() {
+    float d = length(gl_PointCoord - 0.5);
+    float a = smoothstep(0.5, 0.3, d) * vAlpha;
+    if (a < 0.003) discard;
+    gl_FragColor = vec4(vColor, a);
+  }
+`
+// 가장자리로 갈수록 투명해지는 빛
+const GLOW_FRAGMENT = `
+  varying float vAlpha;
+  varying vec3 vColor;
+  void main() {
+    float f = max(0.0, 1.0 - length(gl_PointCoord - 0.5) * 2.0);
+    float a = f * f * vAlpha;
+    if (a < 0.003) discard;
+    gl_FragColor = vec4(vColor, a);
+  }
+`
 export default function NetworkField({ className }: NetworkFieldProps) {
   const mountRef = useRef<HTMLDivElement>(null)
   const { resolvedTheme } = useTheme()
@@ -40,60 +80,62 @@ export default function NetworkField({ className }: NetworkFieldProps) {
     }
     updateBounds()
 
-    // 화면 넓이에 맞춰 노드 수 조절
-    const COUNT = Math.round(THREE.MathUtils.clamp((w() * h()) / 9000, 60, 170))
+    // 화면 넓이에 맞춰 노드 수 조절. 휴대폰 폭에서는 적고 연하게
+    const narrow = w() < 600
+    const COUNT = narrow
+      ? Math.round(THREE.MathUtils.clamp((w() * h()) / 14000, 30, 70))
+      : Math.round(THREE.MathUtils.clamp((w() * h()) / 9000, 60, 170))
+    const FADE = narrow ? 0.6 : 1
     const LINK = 1.45 // 노드끼리 연결되는 거리
     const CURSOR_R = 2.1 // 커서와 연결되는 거리
     const MAX_SEGMENTS = COUNT * 8 + COUNT
+    const LIT_RATIO = 0.22 // 깜빡이는 노드 비율
 
     const pos = new Float32Array(COUNT * 3)
     const drift = new Float32Array(COUNT * 3)
     const pull = new Float32Array(COUNT * 3)
+    const depth = new Float32Array(COUNT) // 0~1, 클수록 가깝고 크고 밝고 빠름
+    const lit = new Uint8Array(COUNT)
+    const phase = new Float32Array(COUNT)
 
     for (let i = 0; i < COUNT; i++) {
+      depth[i] = Math.random()
+      lit[i] = Math.random() < LIT_RATIO ? 1 : 0
+      phase[i] = Math.random() * Math.PI * 2
       pos[i * 3] = (Math.random() * 2 - 1) * bounds.x
       pos[i * 3 + 1] = (Math.random() * 2 - 1) * bounds.y
       pos[i * 3 + 2] = (Math.random() * 2 - 1) * bounds.z
-      const speed = reducedMotion ? 0 : 0.0025 + Math.random() * 0.004
+      const speed = reducedMotion ? 0 : (0.0025 + Math.random() * 0.004) * (0.5 + depth[i] * 0.6)
       const a = Math.random() * Math.PI * 2
       drift[i * 3] = Math.cos(a) * speed
       drift[i * 3 + 1] = Math.sin(a) * speed
       drift[i * 3 + 2] = (Math.random() * 2 - 1) * speed * 0.3
     }
 
-    const nodeColor = new THREE.Color(isLight ? 0x2563eb : 0xcfe2ff)
-    const lineColor = new THREE.Color(isLight ? 0x3b82f6 : 0x8fb4ff)
-    const hotColor = new THREE.Color(isLight ? 0x7c3aed : 0xb7a6ff)
-
-    // 노드
-    const nodeGeo = new THREE.BufferGeometry()
-    nodeGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3))
-    const nodeColors = new Float32Array(COUNT * 3)
-    nodeGeo.setAttribute("color", new THREE.BufferAttribute(nodeColors, 3))
-
-    const sprite = (() => {
-      const c = document.createElement("canvas")
-      c.width = c.height = 64
-      const g = c.getContext("2d")!
-      const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32)
-      grd.addColorStop(0, "rgba(255,255,255,1)")
-      grd.addColorStop(0.35, "rgba(255,255,255,0.6)")
-      grd.addColorStop(1, "rgba(255,255,255,0)")
-      g.fillStyle = grd
-      g.fillRect(0, 0, 64, 64)
-      return new THREE.CanvasTexture(c)
-    })()
-
+    // 색: 선은 모드별 한 가지, 빛은 두 모드 모두 얼음빛 흰색
+    const lineColor = new THREE.Color(isLight ? "rgb(28,40,54)" : "rgb(200,222,245)")
+    const glowColor = new THREE.Color("rgb(235,245,255)")
     const blending = isLight ? THREE.NormalBlending : THREE.AdditiveBlending
-    const nodeMat = new THREE.PointsMaterial({
-      size: 0.14,
-      map: sprite,
-      vertexColors: true,
-      transparent: true,
-      depthWrite: false,
-      blending,
-    })
-    const nodes = new THREE.Points(nodeGeo, nodeMat)
+    const pixelRatio = Math.min(window.devicePixelRatio, 1.6)
+
+    const makePoints = (fragmentShader: string) => {
+      const geo = new THREE.BufferGeometry()
+      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3))
+      geo.setAttribute("aSize", new THREE.BufferAttribute(new Float32Array(COUNT), 1))
+      geo.setAttribute("aAlpha", new THREE.BufferAttribute(new Float32Array(COUNT), 1))
+      geo.setAttribute("aColor", new THREE.BufferAttribute(new Float32Array(COUNT * 3), 3))
+      const mat = new THREE.ShaderMaterial({
+        vertexShader: POINT_VERTEX,
+        fragmentShader,
+        uniforms: { uPixelRatio: { value: pixelRatio } },
+        transparent: true,
+        depthWrite: false,
+        blending,
+      })
+      return { geo, mat, points: new THREE.Points(geo, mat) }
+    }
+    const glow = makePoints(GLOW_FRAGMENT)
+    const core = makePoints(CORE_FRAGMENT)
 
     // 연결선 (색에 alpha 포함)
     const linePos = new Float32Array(MAX_SEGMENTS * 2 * 3)
@@ -109,23 +151,8 @@ export default function NetworkField({ className }: NetworkFieldProps) {
     })
     const lines = new THREE.LineSegments(lineGeo, lineMat)
 
-    // 커서 노드
-    const cursorGeo = new THREE.BufferGeometry()
-    const cursorPos = new Float32Array(3)
-    cursorGeo.setAttribute("position", new THREE.BufferAttribute(cursorPos, 3))
-    const cursorMat = new THREE.PointsMaterial({
-      size: 0.32,
-      map: sprite,
-      color: hotColor,
-      transparent: true,
-      opacity: 0,
-      depthWrite: false,
-      blending,
-    })
-    const cursorDot = new THREE.Points(cursorGeo, cursorMat)
-
     const group = new THREE.Group()
-    group.add(lines, nodes, cursorDot)
+    group.add(lines, glow.points, core.points)
     scene.add(group)
 
     // 포인터 → z=0 평면 위 좌표
@@ -135,7 +162,12 @@ export default function NetworkField({ className }: NetworkFieldProps) {
     const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0)
     const inv = new THREE.Matrix4()
 
-    const onPointerMove = (e: PointerEvent) => {
+    const setPointer = (e: PointerEvent) => {
+      // 버튼·링크·프로젝트 줄 위에서는 인터랙션을 끈다
+      if (isQuietTarget(e.target)) {
+        ptr.active = false
+        return
+      }
       const r = mount.getBoundingClientRect()
       if (e.clientY < r.top || e.clientY > r.bottom) {
         ptr.active = false
@@ -145,11 +177,33 @@ export default function NetworkField({ className }: NetworkFieldProps) {
       ray.setFromCamera(ndc, camera)
       ptr.active = ray.ray.intersectPlane(plane, ptr.world) !== null
     }
+    // 터치는 누르고 있는 동안만 반응
+    let touching = false
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType !== "touch") return
+      touching = true
+      setPointer(e)
+    }
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch" && !touching) return
+      setPointer(e)
+    }
+    const onPointerEnd = (e: PointerEvent) => {
+      if (e.pointerType !== "touch") return
+      touching = false
+      ptr.active = false
+    }
     const onPointerLeave = () => {
       ptr.active = false
     }
-    window.addEventListener("pointermove", onPointerMove)
-    document.documentElement.addEventListener("pointerleave", onPointerLeave)
+    // 움직임 줄이기 설정이면 커서 인터랙션 없음
+    if (!reducedMotion) {
+      window.addEventListener("pointerdown", onPointerDown)
+      window.addEventListener("pointermove", onPointerMove)
+      window.addEventListener("pointerup", onPointerEnd)
+      window.addEventListener("pointercancel", onPointerEnd)
+      document.documentElement.addEventListener("pointerleave", onPointerLeave)
+    }
 
     const onResize = () => {
       camera.aspect = w() / h()
@@ -158,6 +212,13 @@ export default function NetworkField({ className }: NetworkFieldProps) {
       updateBounds()
     }
     window.addEventListener("resize", onResize)
+
+    const gSize = glow.geo.attributes.aSize.array as Float32Array
+    const gAlpha = glow.geo.attributes.aAlpha.array as Float32Array
+    const gColor = glow.geo.attributes.aColor.array as Float32Array
+    const cSize = core.geo.attributes.aSize.array as Float32Array
+    const cAlpha = core.geo.attributes.aAlpha.array as Float32Array
+    const cColor = core.geo.attributes.aColor.array as Float32Array
 
     const PULL = 0.0007
     const MIN_GAP = 0.9
@@ -214,12 +275,26 @@ export default function NetworkField({ className }: NetworkFieldProps) {
         pos[ix + 1] = THREE.MathUtils.clamp(py, -bounds.y * 1.02, bounds.y * 1.02)
         pos[ix + 2] = pz
 
-        // 커서에 가까운 노드는 강조색
+        // 크기·밝기: 깊이 + 깜빡임 + 커서와의 거리
         const dc = s > 0.01 ? Math.hypot(cx - pos[ix], cy - pos[ix + 1]) : Infinity
-        const heat = dc < CURSOR_R ? (1 - dc / CURSOR_R) * s : 0
-        nodeColors[ix] = nodeColor.r + (hotColor.r - nodeColor.r) * heat
-        nodeColors[ix + 1] = nodeColor.g + (hotColor.g - nodeColor.g) * heat
-        nodeColors[ix + 2] = nodeColor.b + (hotColor.b - nodeColor.b) * heat
+        const near = dc < CURSOR_R ? (1 - dc / CURSOR_R) * s : 0
+        const twinkle = lit[i] ? (reducedMotion ? 0.55 : 0.55 + 0.45 * Math.sin(t * 1.3 + phase[i])) : 0
+        const glowA = Math.min(1, twinkle * 0.7 + near)
+        const glowR = (isLight ? 9 : 6) + depth[i] * 10 + near * 8
+        gSize[i] = glowR * 2
+        gAlpha[i] = glowA * (isLight ? 1 : 0.55) * FADE
+        gColor[ix] = glowColor.r
+        gColor[ix + 1] = glowColor.g
+        gColor[ix + 2] = glowColor.b
+
+        cSize[i] = (0.8 + depth[i] * 1.4) * 2
+        const shining = lit[i] || near > 0.01
+        const c = isLight && !shining ? lineColor : glowColor
+        cColor[ix] = c.r
+        cColor[ix + 1] = c.g
+        cColor[ix + 2] = c.b
+        cAlpha[i] =
+          (isLight ? (shining ? 0.95 : 0.35 + depth[i] * 0.35) : Math.min(1, 0.35 + depth[i] * 0.5 + near * 0.3)) * FADE
       }
 
       // 연결선 만들기
@@ -241,7 +316,7 @@ export default function NetworkField({ className }: NetworkFieldProps) {
         seg++
       }
 
-      const baseAlpha = isLight ? 0.35 : 0.45
+      const baseAlpha = (isLight ? 0.22 : 0.28) * FADE
       for (let i = 0; i < COUNT; i++) {
         const ix = i * 3
         for (let j = i + 1; j < COUNT; j++) {
@@ -251,7 +326,7 @@ export default function NetworkField({ className }: NetworkFieldProps) {
           const dz = pos[ix + 2] - pos[jx + 2]
           const d2 = dx * dx + dy * dy + dz * dz
           if (d2 < LINK * LINK) {
-            const a = (1 - Math.sqrt(d2) / LINK) * baseAlpha
+            const a = (1 - Math.sqrt(d2) / LINK) * baseAlpha * (0.4 + (depth[i] + depth[j]) * 0.3)
             push(pos[ix], pos[ix + 1], pos[ix + 2], pos[jx], pos[jx + 1], pos[jx + 2], lineColor, a)
           }
         }
@@ -262,22 +337,20 @@ export default function NetworkField({ className }: NetworkFieldProps) {
           const ix = i * 3
           const d = Math.hypot(cx - pos[ix], cy - pos[ix + 1])
           if (d < CURSOR_R) {
-            push(cx, cy, cz, pos[ix], pos[ix + 1], pos[ix + 2], hotColor, (1 - d / CURSOR_R) * 0.85 * s)
+            push(cx, cy, cz, pos[ix], pos[ix + 1], pos[ix + 2], glowColor, (1 - d / CURSOR_R) * (isLight ? 0.8 : 0.5) * s)
           }
         }
       }
 
-      cursorPos[0] = cx
-      cursorPos[1] = cy
-      cursorPos[2] = cz
-      cursorMat.opacity = s
-      cursorGeo.attributes.position.needsUpdate = true
-
       lineGeo.setDrawRange(0, seg * 2)
       lineGeo.attributes.position.needsUpdate = true
       lineGeo.attributes.color.needsUpdate = true
-      nodeGeo.attributes.position.needsUpdate = true
-      nodeGeo.attributes.color.needsUpdate = true
+      for (const g of [glow.geo, core.geo]) {
+        g.attributes.position.needsUpdate = true
+        g.attributes.aSize.needsUpdate = true
+        g.attributes.aAlpha.needsUpdate = true
+        g.attributes.aColor.needsUpdate = true
+      }
 
       renderer.render(scene, camera)
     }
@@ -305,17 +378,19 @@ export default function NetworkField({ className }: NetworkFieldProps) {
     return () => {
       cancelAnimationFrame(raf)
       io.disconnect()
+      window.removeEventListener("pointerdown", onPointerDown)
       window.removeEventListener("pointermove", onPointerMove)
+      window.removeEventListener("pointerup", onPointerEnd)
+      window.removeEventListener("pointercancel", onPointerEnd)
       document.documentElement.removeEventListener("pointerleave", onPointerLeave)
       window.removeEventListener("resize", onResize)
       if (renderer.domElement.parentNode === mount) mount.removeChild(renderer.domElement)
-      nodeGeo.dispose()
+      glow.geo.dispose()
+      core.geo.dispose()
       lineGeo.dispose()
-      cursorGeo.dispose()
-      nodeMat.dispose()
+      glow.mat.dispose()
+      core.mat.dispose()
       lineMat.dispose()
-      cursorMat.dispose()
-      sprite.dispose()
       renderer.dispose()
     }
   }, [resolvedTheme])
