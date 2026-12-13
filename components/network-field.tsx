@@ -73,21 +73,25 @@ export default function NetworkField({ className }: NetworkFieldProps) {
     mount.appendChild(renderer.domElement)
 
     // 화면에 보이는 z=0 평면의 절반 크기
-    const bounds = { x: 0, y: 0, z: 1.4 }
+    // 노드는 z=0 평면에만 둔다 (앞뒤로 움직이면 선이 자꾸 생겼다 사라져 정신없음). 깊이는 크기·밝기로만 표현
+    const bounds = { x: 0, y: 0, px: 0.01 }
     const updateBounds = () => {
       bounds.y = camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.05
       bounds.x = bounds.y * camera.aspect
+      bounds.px = (bounds.y * 2) / h() // 화면 1px이 몇 단위인지
     }
     updateBounds()
 
     // 화면 넓이에 맞춰 노드 수 조절. 휴대폰 폭에서는 적고 연하게
     const narrow = w() < 600
-    const COUNT = narrow
-      ? Math.round(THREE.MathUtils.clamp((w() * h()) / 14000, 30, 70))
-      : Math.round(THREE.MathUtils.clamp((w() * h()) / 9000, 60, 170))
+    // 움직임 값은 승인된 시안(_workspace/redesign/after-v5-*.html)과 같은 화면 px 기준
+    const COUNT = Math.round(THREE.MathUtils.clamp((w() * h()) / 9000, 30, 150))
     const FADE = narrow ? 0.6 : 1
-    const LINK = 1.45 // 노드끼리 연결되는 거리
-    const CURSOR_R = 2.1 // 커서와 연결되는 거리
+    const LINK_PX = 110 // 노드끼리 연결되는 거리
+    const CURSOR_PX = 150 // 커서와 연결되는 거리
+    const MIN_GAP_PX = 36 // 이보다 가까우면 더 끌어당기지 않음
+    const SPEED_PX = 0.15 // 프레임당 최대 이동 (가로·세로 각각)
+    const PULL_PX = 0.04 // 커서 쪽으로 끄는 힘
     const MAX_SEGMENTS = COUNT * 8 + COUNT
     const LIT_RATIO = 0.22 // 깜빡이는 노드 비율
 
@@ -104,12 +108,11 @@ export default function NetworkField({ className }: NetworkFieldProps) {
       phase[i] = Math.random() * Math.PI * 2
       pos[i * 3] = (Math.random() * 2 - 1) * bounds.x
       pos[i * 3 + 1] = (Math.random() * 2 - 1) * bounds.y
-      pos[i * 3 + 2] = (Math.random() * 2 - 1) * bounds.z
-      const speed = reducedMotion ? 0 : (0.0025 + Math.random() * 0.004) * (0.5 + depth[i] * 0.6)
-      const a = Math.random() * Math.PI * 2
-      drift[i * 3] = Math.cos(a) * speed
-      drift[i * 3 + 1] = Math.sin(a) * speed
-      drift[i * 3 + 2] = (Math.random() * 2 - 1) * speed * 0.3
+      pos[i * 3 + 2] = 0
+      const v = reducedMotion ? 0 : SPEED_PX * bounds.px
+      drift[i * 3] = (Math.random() * 2 - 1) * v
+      drift[i * 3 + 1] = (Math.random() * 2 - 1) * v
+      drift[i * 3 + 2] = 0
     }
 
     // 색: 선은 모드별 한 가지, 빛은 두 모드 모두 얼음빛 흰색
@@ -220,16 +223,14 @@ export default function NetworkField({ className }: NetworkFieldProps) {
     const cAlpha = core.geo.attributes.aAlpha.array as Float32Array
     const cColor = core.geo.attributes.aColor.array as Float32Array
 
-    const PULL = 0.0007
-    const MIN_GAP = 0.9
-    const DAMP = 0.88
+    const DAMP = 0.9
 
     const step = (t: number) => {
-      if (!reducedMotion) {
-        group.rotation.y = Math.sin(t * 0.08) * 0.12 + Math.min(window.scrollY / 900, 1) * 0.3
-        group.rotation.x = Math.sin(t * 0.11) * 0.05
-      }
       group.updateMatrixWorld()
+      const LINK = LINK_PX * bounds.px
+      const CURSOR_R = CURSOR_PX * bounds.px
+      const MIN_GAP = MIN_GAP_PX * bounds.px
+      const PULL = PULL_PX * bounds.px
 
       // 커서 효과는 부드럽게 켜지고 꺼짐
       ptr.strength += ((ptr.active ? 1 : 0) - ptr.strength) * 0.08
@@ -255,22 +256,23 @@ export default function NetworkField({ className }: NetworkFieldProps) {
           const d = Math.hypot(dx, dy)
           if (d < CURSOR_R && d > 0.0001) {
             // 멀면 끌어당기고, 너무 가까우면 살짝 밀어내서 커서 주변을 감싸도록
-            const f = d > MIN_GAP ? (1 - d / CURSOR_R) * PULL : -(1 - d / MIN_GAP) * PULL * 4
-            pull[ix] += (dx / d) * f * s * 60
-            pull[ix + 1] += (dy / d) * f * s * 60
+            if (d > MIN_GAP) {
+              pull[ix] += (dx / d) * PULL * s
+              pull[ix + 1] += (dy / d) * PULL * s
+            }
           }
         }
         pull[ix] *= DAMP
         pull[ix + 1] *= DAMP
 
-        px += drift[ix] + pull[ix]
-        py += drift[ix + 1] + pull[ix + 1]
-        pz += drift[ix + 2]
+        // 가까운(깊이 큰) 노드가 조금 더 빠르게
+        const k = 0.5 + depth[i] * 0.6
+        px += (drift[ix] + pull[ix]) * k
+        py += (drift[ix + 1] + pull[ix + 1]) * k
 
         // 경계에서 반사
         if (px > bounds.x || px < -bounds.x) drift[ix] *= -1
         if (py > bounds.y || py < -bounds.y) drift[ix + 1] *= -1
-        if (pz > bounds.z || pz < -bounds.z) drift[ix + 2] *= -1
         pos[ix] = THREE.MathUtils.clamp(px, -bounds.x * 1.02, bounds.x * 1.02)
         pos[ix + 1] = THREE.MathUtils.clamp(py, -bounds.y * 1.02, bounds.y * 1.02)
         pos[ix + 2] = pz
@@ -316,7 +318,7 @@ export default function NetworkField({ className }: NetworkFieldProps) {
         seg++
       }
 
-      const baseAlpha = (isLight ? 0.45 : 0.3) * FADE
+      const baseAlpha = (isLight ? 0.3 : 0.28) * FADE
       for (let i = 0; i < COUNT; i++) {
         const ix = i * 3
         for (let j = i + 1; j < COUNT; j++) {
