@@ -679,3 +679,33 @@
     }
   }
 }
+
+/* 블로그 대표 글 한 줄 */
+@layer components {
+  .pf-post {
+    display: grid;
+    gap: 4px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--pf-border);
+  }
+  .pf-post-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--pf-fg);
+  }
+  .pf-post-meta {
+    font-size: 13px;
+    color: var(--pf-fg-mute);
+  }
+  .pf-post:hover .pf-post-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (min-width: 600px) {
+    .pf-post {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 24px;
+    }
+  }
+}

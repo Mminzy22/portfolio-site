@@ -12,6 +12,7 @@ const navItems = [
   { name: "Projects", href: "/#projects" },
   { name: "Collaboration", href: "/#collaboration" },
   { name: "Stack", href: "/#skills" },
+  { name: "Blog", href: "/#blog" },
   { name: "Contact", href: "/#contact" },
 ]
 
@@ -34,7 +35,7 @@ export default function Header() {
       setActiveId(null)
       return
     }
-    const ids = ["about", "projects", "collaboration", "skills", "contact"]
+    const ids = navItems.map((item) => item.href.replace("/#", ""))
     const sections = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el))
@@ -179,15 +180,6 @@ export default function Header() {
                   {item.name}
                 </Link>
               ))}
-              <Link
-                href="https://mminzy22.github.io/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-[var(--pf-r-md)] border border-[var(--pf-border)] bg-[var(--pf-surface)] px-4 py-3 text-base text-[var(--pf-fg)]"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Blog
-              </Link>
             </nav>
           </div>
         </div>
