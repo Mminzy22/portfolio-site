@@ -633,43 +633,49 @@
   /* 썸네일 없는 한 줄 목록 (모든 프로젝트) */
   .pf-row-compact {
     display: grid;
-    gap: 4px;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "title title"
+      "period tech";
+    column-gap: 10px;
+    row-gap: 4px;
     padding: 14px 0;
     border-bottom: 1px solid var(--pf-border);
+    font-size: 13px;
+    color: var(--pf-fg-mute);
   }
-  .pf-row-compact-title {
+  .pf-rc-period {
+    grid-area: period;
+  }
+  .pf-rc-title {
+    grid-area: title;
     font-size: 16px;
     font-weight: 600;
     color: var(--pf-fg);
   }
-  .pf-row-compact-desc {
+  .pf-rc-desc {
     display: none;
+    grid-area: desc;
     font-size: 14px;
     color: var(--pf-fg-dim);
   }
-  .pf-row-compact-meta {
-    font-size: 13px;
-    color: var(--pf-fg-mute);
+  .pf-rc-tech {
+    grid-area: tech;
+    color: var(--pf-fg-dim);
   }
-  .pf-row-compact-meta .pf-dots::before {
-    content: "·";
-    margin: 0 6px;
-  }
-  .pf-row-compact:hover .pf-row-compact-title {
+  .pf-row-compact:hover .pf-rc-title {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
   @media (min-width: 600px) {
     .pf-row-compact {
-      grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1.4fr) auto;
+      grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.4fr) auto;
+      grid-template-areas: "period title desc tech";
       align-items: baseline;
-      gap: 20px;
+      column-gap: 20px;
     }
-    .pf-row-compact-desc {
+    .pf-rc-desc {
       display: block;
-    }
-    .pf-row-compact-meta {
-      display: contents;
     }
   }
 }

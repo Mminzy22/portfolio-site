@@ -7,10 +7,13 @@ import { links, profile } from "@/data/profile"
 import { getAllProjects } from "@/data/projects"
 import { getFeaturedProjects, toProjectRow } from "@/lib/home"
 
+// 첫 화면에 보여 줄 대표 프로젝트 수
+export const FEATURED_MAX = 3
+
 // 첫 화면: 왼쪽 프로필 + 오른쪽 대표 프로젝트, 뒤로 네트워크 그래프 (docs/design-system.md 7절)
 export default function HomeTop() {
   const all = getAllProjects()
-  const rows = getFeaturedProjects(all).map(toProjectRow)
+  const rows = getFeaturedProjects(all, FEATURED_MAX).map(toProjectRow)
   const hasMore = all.length > rows.length
 
   return (
