@@ -45,16 +45,16 @@
     /* 라이트 "안개 낮" — docs/design-system.md 4절 */
     --pf-bg: #d5dae0;
     --pf-bg-2: #c5ccd4;
-    --pf-sky: linear-gradient(180deg, #c9ced5 0%, #aab2bc 55%, #8f98a3 100%);
+    --pf-sky: linear-gradient(180deg, #c9ced5 0%, #b3bac3 55%, #a0a8b2 100%);
     --pf-halo: radial-gradient(44% 48% at 70% 46%, rgba(255, 255, 255, 0.85), rgba(240, 246, 252, 0.35) 40%, transparent 72%);
     --pf-surface: rgba(255, 255, 255, 0.35);
     --pf-surface-2: rgba(255, 255, 255, 0.55);
-    --pf-row: rgba(206, 212, 219, 0.55);
+    --pf-row: rgba(180, 188, 197, 0.4);
     --pf-border: rgba(20, 28, 38, 0.14);
     --pf-border-2: rgba(20, 28, 38, 0.34);
     --pf-fg: #10161d;
     --pf-fg-dim: #2f3842;
-    --pf-fg-mute: #3f4852;
+    --pf-fg-mute: #3a434d;
     --pf-accent: 212 29% 23%;
     --pf-accent-soft: 212 29% 23% / 0.12;
     --pf-glow-rgb: 235, 245, 255;
@@ -414,10 +414,11 @@
     font-weight: 600;
     color: var(--pf-fg);
   }
+  /* 빛 번짐 한가운데 놓이므로 fg (fg-dim은 다크에서 3.4:1) */
   .pf-home-list-head span,
   .pf-home-list-head a {
     font-size: 12px;
-    color: var(--pf-fg-dim);
+    color: var(--pf-fg);
   }
   .pf-home-list-head a:hover {
     color: var(--pf-fg);
