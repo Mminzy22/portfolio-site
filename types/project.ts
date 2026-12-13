@@ -27,10 +27,13 @@ export interface Project {
   image: string
   gallery: string[]
   link?: string // 추가된 필드
+  featured?: boolean // 첫 화면 대표 프로젝트로 보여 줄지
+  keyTech?: string[] // 첫 화면 목록에 보여 줄 핵심 기술 (최대 3개)
   projectInfo: {
     type: string
     period: string
     role: string
+    roleShort?: string // 첫 화면 목록용 짧은 역할
     githubUrl?: string
     demoUrl?: string
   }

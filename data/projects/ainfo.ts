@@ -7,6 +7,8 @@ const project: Project = {
   description: "개인 맞춤형 공공서비스 추천 AI 챗봇",
   longDescription:
     "개인 맞춤형 공공서비스 추천 AI 챗봇입니다. Django Rest Framework(DRF)를 기반으로 API를 제공하며 AI 모델과 연동하여 실시간으로 사용자의 질의에 응답합니다. ChromaDB로 대량의 데이터를 효율적으로 저장하고 검색하도록 설계했습니다. Redis로 세션을 관리하고 캐싱해 성능을 최적화했습니다. Celery로 비동기 작업 처리를 구현해 사용자 경험을 향상시켰습니다.",
+  featured: true,
+  keyTech: ["Django", "Celery", "CrewAI"],
   technologies: [
     "Python",
     "Django",
@@ -54,6 +56,7 @@ const project: Project = {
     type: "AI & 백엔드",
     period: "2025.02 - 2025.03",
     role: "초기 회원관련 기능, 배포, CrewAI 멀티에이전트 시스템 설계 및 구현",
+    roleShort: "배포, 멀티에이전트 설계",
     githubUrl: "https://github.com/Mminzy22/AInfo-Backend",
     demoUrl: "https://www.youtube.com/watch?v=Y2IPx5YfEuc&ab_channel=ainfo",
   },
