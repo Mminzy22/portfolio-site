@@ -4,3 +4,18 @@ export function isNavActive(href: string, pathname: string, activeSectionId: str
   if (href.startsWith("/#")) return pathname === "/" && activeSectionId === href.slice(2)
   return pathname === href || pathname.startsWith(`${href}/`)
 }
+
+// 스크롤 감시 결과로 칠할 홈 섹션을 정한다. 칠해진 섹션이 화면 가운데 띠를 벗어나면 지운다
+export function nextActiveSection(
+  current: string | null,
+  entries: { id: string; isIntersecting: boolean }[],
+): string | null {
+  let next = current
+  for (const e of entries) {
+    if (!e.isIntersecting && e.id === next) next = null
+  }
+  for (const e of entries) {
+    if (e.isIntersecting) next = e.id
+  }
+  return next
+}

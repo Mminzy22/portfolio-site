@@ -6,7 +6,7 @@ import Link from "next/link"
 import { Menu, X } from "lucide-react"
 import { ModeToggle } from "@/components/mode-toggle"
 import { usePathname, useRouter } from "next/navigation"
-import { isNavActive } from "@/lib/nav"
+import { isNavActive, nextActiveSection } from "@/lib/nav"
 
 const navItems = [
   { name: "About", href: "/#about" },
@@ -46,9 +46,8 @@ export default function Header() {
 
     const obs = new IntersectionObserver(
       (entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) setActiveId(en.target.id)
-        })
+        const changes = entries.map((en) => ({ id: en.target.id, isIntersecting: en.isIntersecting }))
+        setActiveId((current) => nextActiveSection(current, changes))
       },
       { rootMargin: "-45% 0px -50% 0px" },
     )
