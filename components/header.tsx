@@ -6,10 +6,11 @@ import Link from "next/link"
 import { Menu, X } from "lucide-react"
 import { ModeToggle } from "@/components/mode-toggle"
 import { usePathname, useRouter } from "next/navigation"
+import { isNavActive } from "@/lib/nav"
 
 const navItems = [
   { name: "About", href: "/#about" },
-  { name: "Projects", href: "/#projects" },
+  { name: "Projects", href: "/projects" },
   { name: "Collaboration", href: "/#collaboration" },
   { name: "Stack", href: "/#skills" },
   { name: "Blog", href: "/#blog" },
@@ -35,7 +36,8 @@ export default function Header() {
       setActiveId(null)
       return
     }
-    const ids = navItems.map((item) => item.href.replace("/#", ""))
+    // 홈 섹션으로 가는 메뉴만 스크롤 위치를 따라 칠한다
+    const ids = navItems.filter((item) => item.href.startsWith("/#")).map((item) => item.href.slice(2))
     const sections = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el))
@@ -109,13 +111,13 @@ export default function Header() {
 
         <nav className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => {
-            const id = item.href.replace("/#", "")
-            const isActive = pathname === "/" && activeId === id
+            const isActive = isNavActive(item.href, pathname, activeId)
             return (
               <Link
                 key={item.name}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
+                aria-current={isActive ? "page" : undefined}
                 className={`relative rounded-[var(--pf-r)] px-3 py-2 text-[13px] transition-colors ${
                   isActive
                     ? "text-[var(--pf-fg)]"
@@ -170,16 +172,22 @@ export default function Header() {
               </button>
             </div>
             <nav className="mt-10 flex flex-col gap-2">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className="rounded-[var(--pf-r)] border border-[var(--pf-border)] bg-[var(--pf-surface)] px-4 py-3 text-base text-[var(--pf-fg)]"
-                >
-                  {item.name}
-                </Link>
-              ))}
+              {navItems.map((item) => {
+                const isActive = isNavActive(item.href, pathname, activeId)
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`rounded-[var(--pf-r)] border bg-[var(--pf-surface)] px-4 py-3 text-base text-[var(--pf-fg)] ${
+                      isActive ? "border-[var(--pf-border-2)]" : "border-[var(--pf-border)]"
+                    }`}
+                  >
+                    {item.name}
+                  </Link>
+                )
+              })}
             </nav>
           </div>
         </div>
