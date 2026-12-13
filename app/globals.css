@@ -399,3 +399,277 @@
     opacity: 1;
   }
 }
+
+/* 첫 화면 (docs/design-system.md 7·9절). 휴대폰 기본 → 600px → 1024px → 1600px */
+@layer components {
+  /* 헤더(56px) 뒤까지 바탕과 빛이 이어지도록 위로 당김 */
+  .pf-home {
+    position: relative;
+    overflow: hidden;
+    margin-top: -56px;
+    padding-top: 56px;
+    background: var(--pf-sky);
+  }
+  .pf-home-halo {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--pf-halo);
+  }
+  .pf-home-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .pf-home-intro {
+    padding: 36px 0 28px;
+  }
+  .pf-home-role {
+    font-size: 13px;
+    font-weight: 500;
+    color: hsl(var(--pf-accent));
+  }
+  .pf-home-name {
+    margin-top: 8px;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--pf-fg);
+  }
+  .pf-home-lead {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--pf-fg-dim);
+  }
+  .pf-home-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .pf-home-projects {
+    padding-bottom: 40px;
+    scroll-margin-top: 72px;
+  }
+  .pf-home-list-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0 12px;
+    border-bottom: 1px solid var(--pf-border);
+  }
+  .pf-home-list-head h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--pf-fg);
+  }
+  .pf-home-list-head span,
+  .pf-home-list-head a {
+    font-size: 12px;
+    color: var(--pf-fg-dim);
+  }
+  .pf-home-list-head a:hover {
+    color: var(--pf-fg);
+  }
+
+  .pf-row {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--pf-border);
+    background: var(--pf-row);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .pf-row-thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--pf-border);
+    border-radius: var(--pf-r);
+    background: var(--pf-bg-2);
+    transition: border-color 200ms ease;
+  }
+  .pf-row-thumb img {
+    object-position: top;
+  }
+  .pf-row:hover .pf-row-thumb {
+    border-color: var(--pf-border-2);
+  }
+  .pf-row-meta {
+    font-size: 12px;
+    color: var(--pf-fg-mute);
+  }
+  .pf-row-title {
+    margin-top: 3px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--pf-fg);
+    overflow-wrap: anywhere;
+  }
+  .pf-row-desc {
+    margin-top: 3px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--pf-fg-dim);
+  }
+  .pf-row-tags {
+    display: none;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--pf-fg-dim);
+  }
+  .pf-dots > span + span::before {
+    content: "·";
+    margin: 0 6px;
+    color: var(--pf-fg-mute);
+  }
+
+  @media (min-width: 600px) {
+    .pf-home-wrap {
+      padding: 0 28px;
+    }
+    .pf-home-intro {
+      padding: 48px 0 36px;
+    }
+    .pf-home-name {
+      font-size: 48px;
+    }
+    .pf-row {
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 20px;
+      padding: 18px 0;
+    }
+    .pf-row-title {
+      font-size: 18px;
+    }
+    .pf-row-tags {
+      display: block;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .pf-home-wrap {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 56px;
+      min-height: calc(100vh - 56px);
+      min-height: calc(100svh - 56px);
+      align-content: center;
+      align-items: start;
+      padding-top: 40px;
+      padding-bottom: 56px;
+    }
+    .pf-home-intro {
+      padding: 0;
+    }
+    .pf-home-name {
+      font-size: 56px;
+    }
+    .pf-home-lead {
+      font-size: 16px;
+    }
+    .pf-home-projects {
+      padding: 0;
+    }
+    .pf-home-list-head {
+      padding-top: 0;
+    }
+    .pf-row {
+      grid-template-columns: 220px minmax(0, 1fr);
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+  }
+
+  @media (min-width: 1600px) {
+    .pf-home-wrap {
+      max-width: 1440px;
+      gap: 80px;
+    }
+    .pf-home-name {
+      font-size: 76px;
+    }
+    .pf-home-lead {
+      font-size: 18px;
+    }
+    .pf-home-role {
+      font-size: 15px;
+    }
+    .pf-home-links .pf-btn {
+      font-size: 15px;
+      padding: 11px 17px;
+    }
+    .pf-row {
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 24px;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+    .pf-row-title {
+      font-size: 21px;
+    }
+    .pf-row-desc,
+    .pf-row-tags {
+      font-size: 14px;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-height: 720px) {
+    .pf-row {
+      grid-template-columns: 170px minmax(0, 1fr);
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+  }
+
+  /* 썸네일 없는 한 줄 목록 (모든 프로젝트) */
+  .pf-row-compact {
+    display: grid;
+    gap: 4px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--pf-border);
+  }
+  .pf-row-compact-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--pf-fg);
+  }
+  .pf-row-compact-desc {
+    display: none;
+    font-size: 14px;
+    color: var(--pf-fg-dim);
+  }
+  .pf-row-compact-meta {
+    font-size: 13px;
+    color: var(--pf-fg-mute);
+  }
+  .pf-row-compact-meta .pf-dots::before {
+    content: "·";
+    margin: 0 6px;
+  }
+  .pf-row-compact:hover .pf-row-compact-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (min-width: 600px) {
+    .pf-row-compact {
+      grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1.4fr) auto;
+      align-items: baseline;
+      gap: 20px;
+    }
+    .pf-row-compact-desc {
+      display: block;
+    }
+    .pf-row-compact-meta {
+      display: contents;
+    }
+  }
+}

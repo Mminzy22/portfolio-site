@@ -316,7 +316,7 @@ export default function NetworkField({ className }: NetworkFieldProps) {
         seg++
       }
 
-      const baseAlpha = (isLight ? 0.22 : 0.28) * FADE
+      const baseAlpha = (isLight ? 0.45 : 0.3) * FADE
       for (let i = 0; i < COUNT; i++) {
         const ix = i * 3
         for (let j = i + 1; j < COUNT; j++) {

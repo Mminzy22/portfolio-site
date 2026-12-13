@@ -76,7 +76,9 @@ export default function Header() {
       const targetId = href.substring(2)
       const element = document.getElementById(targetId)
       if (element) {
-        window.scrollTo({ top: element.offsetTop - 80, behavior: "smooth" })
+        // 섹션이 grid 안에 있을 수 있어 offsetTop 대신 화면 기준 위치로 계산 (헤더 56px + 여유)
+        const top = element.getBoundingClientRect().top + window.scrollY - 72
+        window.scrollTo({ top, behavior: "smooth" })
       }
     } else if (href === "/" && pathname === "/") {
       window.scrollTo({ top: 0, behavior: "smooth" })
@@ -91,10 +93,10 @@ export default function Header() {
       className={`sticky top-0 z-50 w-full backdrop-blur-md transition-colors duration-300 ${
         isScrolled
           ? "border-b border-[var(--pf-border)] bg-[color-mix(in_oklab,var(--pf-bg)_82%,transparent)]"
-          : "border-b border-transparent bg-[color-mix(in_oklab,var(--pf-bg)_60%,transparent)]"
+          : "border-b border-[var(--pf-border)] bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-6 px-5 py-3.5 md:px-7">
+      <div className="mx-auto flex h-14 max-w-[1240px] items-center justify-between gap-6 px-5 min-[600px]:px-7 min-[1600px]:max-w-[1440px]">
         <Link
           href="/"
           onClick={(e) => handleNavClick(e, "/")}
@@ -104,7 +106,7 @@ export default function Header() {
           <span>Minji Park</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => {
             const id = item.href.replace("/#", "")
             const isActive = pathname === "/" && activeId === id
@@ -135,7 +137,7 @@ export default function Header() {
           <ModeToggle />
           <button
             type="button"
-            className="pf-icon-btn md:hidden"
+            className="pf-icon-btn lg:hidden"
             onClick={() => setIsMenuOpen((v) => !v)}
             aria-label="메뉴 열기"
           >
@@ -147,7 +149,7 @@ export default function Header() {
 
       {/* 헤더의 backdrop-filter가 fixed 기준 박스를 헤더로 바꾸므로, 메뉴는 헤더 밖에 둡니다 */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-[60] overflow-y-auto bg-[var(--pf-bg)] md:hidden" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-[60] overflow-y-auto bg-[var(--pf-bg)] lg:hidden" role="dialog" aria-modal="true">
           <div className="mx-auto max-w-[1240px] px-5 py-4">
             <div className="flex items-center justify-between">
               <Link

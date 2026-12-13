@@ -10,7 +10,7 @@ interface SectionProps {
 // 메인 페이지 섹션 공통 래퍼 (폭, 여백 통일)
 export function Section({ id, className, children }: SectionProps) {
   return (
-    <section id={id} className={cn("mx-auto max-w-[1240px] px-5 py-24 md:px-7 md:py-32", className)}>
+    <section id={id} className={cn("mx-auto max-w-[1240px] scroll-mt-[72px] px-5 py-24 md:px-7 md:py-32", className)}>
       {children}
     </section>
   )
