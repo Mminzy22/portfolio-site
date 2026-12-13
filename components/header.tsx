@@ -101,7 +101,6 @@ export default function Header() {
           className="flex items-center gap-2.5 font-semibold tracking-tight"
           aria-label="홈으로"
         >
-          <span className="pf-brand-mark" />
           <span>Minji Park</span>
         </Link>
 
@@ -156,7 +155,6 @@ export default function Header() {
                 onClick={(e) => handleNavClick(e, "/")}
                 className="flex items-center gap-2.5 font-semibold tracking-tight"
               >
-                <span className="pf-brand-mark" />
                 <span>Minji Park</span>
               </Link>
               <button

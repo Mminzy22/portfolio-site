@@ -3,8 +3,6 @@ import "@/app/globals.css"
 import { Inter, JetBrains_Mono } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import Header from "@/components/header"
-import CursorSpotlight from "@/components/cursor-spotlight"
-import ScrollProgress from "@/components/scroll-progress"
 import PageEffects from "@/components/page-effects"
 
 const inter = Inter({
@@ -37,8 +35,6 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} ${jetbrains.variable} font-sans`}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-          <CursorSpotlight />
-          <ScrollProgress />
           <PageEffects />
           <Header />
           {children}

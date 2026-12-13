@@ -4,8 +4,7 @@ import { useEffect } from "react"
 import { usePathname } from "next/navigation"
 
 // 페이지 전역 효과
-// - [data-reveal] 요소가 화면에 들어오면 아래에서 떠오르며 나타남
-// - .pf-glow 카드에 커서 위치를 전달해 테두리가 커서를 따라 빛남
+// - [data-reveal] 요소가 화면에 들어오면 아래에서 짧게 떠오르며 나타남
 export default function PageEffects() {
   const pathname = usePathname()
 
@@ -30,19 +29,6 @@ export default function PageEffects() {
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
   }, [pathname])
-
-  useEffect(() => {
-    if (window.matchMedia("(pointer: coarse)").matches) return
-    const onMove = (e: PointerEvent) => {
-      const card = (e.target as Element | null)?.closest?.<HTMLElement>(".pf-glow")
-      if (!card) return
-      const r = card.getBoundingClientRect()
-      card.style.setProperty("--gx", `${e.clientX - r.left}px`)
-      card.style.setProperty("--gy", `${e.clientY - r.top}px`)
-    }
-    window.addEventListener("pointermove", onMove, { passive: true })
-    return () => window.removeEventListener("pointermove", onMove)
-  }, [])
 
   return null
 }
