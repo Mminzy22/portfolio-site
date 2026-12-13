@@ -44,7 +44,7 @@ export default function ProjectImage({ src, alt, fill = true, fit = "cover", pri
       width={800}
       height={0}
       style={{ width: "100%", height: "auto" }}
-      className="rounded-lg"
+      className="rounded-[var(--pf-r)]"
       onError={handleError}
       priority={priority}
     />

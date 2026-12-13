@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { Check, Copy, Mail } from "lucide-react"
 import { contactCardClass } from "@/components/sections/contact-card-class"
+import { copyEmail } from "@/lib/copy-email"
 
 // 클릭하면 이메일 주소를 복사하는 연락처 카드
 export default function CopyEmailCard({ email }: { email: string }) {
@@ -14,13 +15,15 @@ export default function CopyEmailCard({ email }: { email: string }) {
     return () => clearTimeout(t)
   }, [copied])
 
+  // 복사할 수 없으면 메일 앱을 연다 (첫 화면 Email 버튼과 같은 동작)
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(email)
-      setCopied(true)
-    } catch {
-      window.location.href = `mailto:${email}`
-    }
+    const result = await copyEmail(email, {
+      writeText: navigator.clipboard?.writeText ? (text) => navigator.clipboard.writeText(text) : undefined,
+      openMailto: (href) => {
+        window.location.href = href
+      },
+    })
+    if (result === "copied") setCopied(true)
   }
 
   return (
@@ -30,14 +33,14 @@ export default function CopyEmailCard({ email }: { email: string }) {
           <Mail className="h-5 w-5" />
         </span>
         <div>
-          <div className="font-mono-ui text-[11px] uppercase tracking-[0.16em] text-[var(--pf-fg-mute)]">
+          <div className="text-[13px] font-medium text-[var(--pf-fg-mute)]">
             {copied ? "복사됨" : "Email · 클릭해서 복사"}
           </div>
           <div className="text-[17px] font-medium text-[var(--pf-fg)]">{email}</div>
         </div>
       </div>
       {copied ? (
-        <Check className="h-5 w-5 text-[#22c55e]" />
+        <Check className="h-5 w-5 text-[var(--pf-fg)]" />
       ) : (
         <Copy className="h-[18px] w-[18px] text-[var(--pf-fg-dim)] transition-colors group-hover:text-[var(--pf-fg)]" />
       )}

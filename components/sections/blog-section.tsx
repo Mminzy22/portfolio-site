@@ -8,7 +8,7 @@ export default function BlogSection() {
 
   return (
     <Section id="blog">
-      <SectionHeader label="Blog" title="블로그" description={summary} />
+      <SectionHeader title="블로그" description={summary} />
       <ul className="border-t border-[var(--pf-border)]">
         {featuredPosts.map((post) => (
           <li key={post.url}>

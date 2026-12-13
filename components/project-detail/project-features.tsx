@@ -16,8 +16,8 @@ function FeatureItem({ feature, index }: { feature: string; index: number }) {
     <div className={`p-4 ${surfaceStyles.card}`}>
       <div className="flex items-start space-x-4">
         <div className="flex-shrink-0 mt-1">
-          <div className="flex h-7 w-7 items-center justify-center rounded-[var(--pf-r-sm)] bg-[hsl(var(--pf-accent-soft))]">
-            <span className="font-mono-ui text-xs font-semibold text-[hsl(var(--pf-accent))]">{String(index + 1).padStart(2, "0")}</span>
+          <div className="flex h-7 w-7 items-center justify-center rounded-[var(--pf-r)] bg-[hsl(var(--pf-accent-soft))]">
+            <span className="text-xs font-semibold text-[hsl(var(--pf-accent))]">{String(index + 1).padStart(2, "0")}</span>
           </div>
         </div>
         <div className="flex-1">
@@ -62,7 +62,7 @@ export default function ProjectFeatures({ features }: ProjectFeaturesProps) {
         {Object.entries(features).map(([category, featureList], i) => (
           <section key={category} className={`py-8 ${i > 0 ? "border-t border-[var(--pf-border)]" : "pt-2"}`}>
             <h3 className={`mb-4 flex items-baseline gap-3 text-xl ${textStyles.heading}`}>
-              <span className="font-mono-ui text-[11px] font-normal tracking-[0.16em] text-[hsl(var(--pf-accent))]">
+              <span className="text-[13px] font-normal text-[hsl(var(--pf-accent))]">
                 {String(i + 1).padStart(2, "0")}
               </span>
               {category.charAt(0).toUpperCase() + category.slice(1)}

@@ -116,7 +116,7 @@ export default function Header() {
                 key={item.name}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className={`relative rounded-[var(--pf-r-sm)] px-3 py-2 text-[13px] transition-colors ${
+                className={`relative rounded-[var(--pf-r)] px-3 py-2 text-[13px] transition-colors ${
                   isActive
                     ? "text-[var(--pf-fg)]"
                     : "text-[var(--pf-fg-dim)] hover:text-[var(--pf-fg)]"
@@ -125,7 +125,7 @@ export default function Header() {
                 {isActive && (
                   <span
                     aria-hidden
-                    className="absolute inset-0 -z-10 rounded-[var(--pf-r-sm)] border border-[var(--pf-border)] bg-[var(--pf-surface-2)]"
+                    className="absolute inset-0 -z-10 rounded-[var(--pf-r)] border border-[var(--pf-border)] bg-[var(--pf-surface-2)]"
                   />
                 )}
                 {item.name}
@@ -175,7 +175,7 @@ export default function Header() {
                   key={item.name}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className="rounded-[var(--pf-r-md)] border border-[var(--pf-border)] bg-[var(--pf-surface)] px-4 py-3 text-base text-[var(--pf-fg)]"
+                  className="rounded-[var(--pf-r)] border border-[var(--pf-border)] bg-[var(--pf-surface)] px-4 py-3 text-base text-[var(--pf-fg)]"
                 >
                   {item.name}
                 </Link>

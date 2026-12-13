@@ -9,7 +9,7 @@ interface SkillListProps {
 }
 
 const itemClass =
-  "inline-flex items-center gap-1.5 rounded-[var(--pf-r-sm)] border border-[var(--pf-border)] bg-[var(--pf-surface)] px-3 py-1.5 text-sm text-[var(--pf-fg)] transition-colors"
+  "inline-flex items-center gap-1.5 rounded-[var(--pf-r)] border border-[var(--pf-border)] bg-[var(--pf-surface)] px-3 py-1.5 text-sm text-[var(--pf-fg)] transition-colors"
 
 // 카테고리별 한 줄씩 정리한 기술 스택 목록
 export default function SkillList({ skills, categories }: SkillListProps) {
@@ -27,11 +27,11 @@ export default function SkillList({ skills, categories }: SkillListProps) {
           className="grid gap-4 border-b border-[var(--pf-border)] px-1 py-5 transition-colors hover:bg-[var(--pf-surface)] md:grid-cols-[240px_1fr] md:items-center md:px-3"
         >
           <div className="flex items-baseline gap-3">
-            <span className="font-mono-ui text-[11px] text-[hsl(var(--pf-accent))]">
+            <span className="text-[13px] font-medium text-[hsl(var(--pf-accent))]">
               {String(i + 1).padStart(2, "0")}
             </span>
             <span className="text-lg font-semibold tracking-tight text-[var(--pf-fg)]">{group.category}</span>
-            <span className="font-mono-ui text-[11px] text-[var(--pf-fg-mute)]">{group.items.length}</span>
+            <span className="text-[13px] text-[var(--pf-fg-mute)]">{group.items.length}</span>
           </div>
 
           <div className="flex flex-wrap gap-2">

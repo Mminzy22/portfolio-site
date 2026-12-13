@@ -16,7 +16,7 @@ export function generateStaticParams() {
 }
 
 const tabTriggerClass =
-  "rounded-[var(--pf-r-sm)] px-4 py-2 text-sm text-[var(--pf-fg-dim)] transition-colors hover:text-[var(--pf-fg)] data-[state=active]:bg-[var(--pf-fg)] data-[state=active]:text-[var(--pf-bg)] data-[state=active]:shadow-none"
+  "rounded-[var(--pf-r)] px-4 py-2 text-sm text-[var(--pf-fg-dim)] transition-colors hover:text-[var(--pf-fg)] data-[state=active]:bg-[var(--pf-fg)] data-[state=active]:text-[var(--pf-bg)] data-[state=active]:shadow-none"
 
 export default async function Project({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
@@ -39,7 +39,7 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
       <div className="mx-auto max-w-[1240px] px-5 md:px-7">
         <Link
           href="/#projects"
-          className="mb-10 inline-flex items-center font-mono-ui text-xs uppercase tracking-[0.14em] text-[var(--pf-fg-mute)] transition-colors hover:text-[var(--pf-fg)]"
+          className="mb-10 inline-flex items-center text-[13px] font-medium text-[var(--pf-fg-mute)] transition-colors hover:text-[var(--pf-fg)]"
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
           프로젝트 목록으로 돌아가기
@@ -47,7 +47,7 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
 
         {/* 페이지 헤더: 제목, 한 줄 설명, 기술 태그 */}
         <header data-reveal className="mb-10 max-w-[860px]">
-          <div className="mb-4 flex flex-wrap items-center gap-3 font-mono-ui text-[11px] uppercase tracking-[0.16em] text-[var(--pf-fg-mute)]">
+          <div className="mb-4 flex flex-wrap items-center gap-3 text-[13px] font-medium text-[var(--pf-fg-mute)]">
             <span className="text-[hsl(var(--pf-accent))]">{String(index + 1).padStart(2, "0")}</span>
             <span>·</span>
             <span>{project.projectInfo.type}</span>
@@ -67,12 +67,12 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="space-y-8 lg:col-span-2">
-            <div data-reveal className="relative aspect-video overflow-hidden rounded-[var(--pf-r-lg)] border border-[var(--pf-border)]">
+            <div data-reveal className="relative aspect-video overflow-hidden rounded-[var(--pf-r)] border border-[var(--pf-border)]">
               <ProjectImage src={project.image || "/placeholder.svg?height=400&width=600"} alt={project.title} priority />
             </div>
 
             <HashTabs values={tabs} defaultValue="overview" className="w-full">
-              <TabsList className="mb-8 h-auto flex-wrap justify-start gap-1 rounded-[var(--pf-r-md)] border border-[var(--pf-border)] bg-[var(--pf-surface)] p-1">
+              <TabsList className="mb-8 h-auto flex-wrap justify-start gap-1 rounded-[var(--pf-r)] border border-[var(--pf-border)] bg-[var(--pf-surface)] p-1">
                 <TabsTrigger value="overview" className={tabTriggerClass}>
                   개요
                 </TabsTrigger>

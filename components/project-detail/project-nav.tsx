@@ -24,9 +24,9 @@ function NavCard({ project, direction }: { project: Project; direction: "prev" |
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className={`pf-card pf-glow group flex flex-col gap-2 p-6 ${isNext ? "md:items-end md:text-right" : ""}`}
+      className={`pf-card group flex flex-col gap-2 p-6 ${isNext ? "md:items-end md:text-right" : ""}`}
     >
-      <span className="inline-flex items-center gap-2 font-mono-ui text-[11px] uppercase tracking-[0.16em] text-[var(--pf-fg-mute)]">
+      <span className="inline-flex items-center gap-2 text-[13px] font-medium text-[var(--pf-fg-mute)]">
         {!isNext && <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />}
         {isNext ? "다음 프로젝트" : "이전 프로젝트"}
         {isNext && <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />}

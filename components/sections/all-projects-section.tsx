@@ -11,7 +11,7 @@ export default function AllProjectsSection() {
 
   return (
     <Section id="all-projects">
-      <SectionHeader label="Projects" title="모든 프로젝트" />
+      <SectionHeader title="모든 프로젝트" />
       <div className="border-t border-[var(--pf-border)]">
         {all.map((p) => (
           <ProjectRow key={p.slug} row={toProjectRow(p)} variant="compact" />

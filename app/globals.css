@@ -39,11 +39,8 @@
     --sidebar-border: 218 22% 88%;
     --sidebar-ring: 212 29% 23%;
 
-    /* 모서리: 4px 하나로 통일 (옛 이름은 같은 값을 가리킴) */
+    /* 모서리: 4px 하나로 통일 */
     --pf-r: 4px;
-    --pf-r-lg: var(--pf-r);
-    --pf-r-md: var(--pf-r);
-    --pf-r-sm: var(--pf-r);
 
     /* 라이트 "안개 낮" — docs/design-system.md 4절 */
     --pf-bg: #d5dae0;
@@ -146,34 +143,32 @@
     font-family: var(--pf-mono);
   }
 
-  .pf-label {
-    font-family: var(--pf-mono);
-    font-size: 11px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: hsl(var(--pf-accent));
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .pf-label::before {
-    content: "";
-    width: 24px;
-    height: 1px;
-    background: currentColor;
-  }
-
+  /* 섹션 제목: 28 / 32 / 36 / 40px (docs/design-system.md 5절) */
   .pf-section-title {
-    font-size: clamp(2rem, 4.4vw, 3.6rem);
-    line-height: 1.05;
-    letter-spacing: -0.025em;
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
     font-weight: 700;
+  }
+  @media (min-width: 600px) {
+    .pf-section-title {
+      font-size: 32px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .pf-section-title {
+      font-size: 36px;
+    }
+  }
+  @media (min-width: 1600px) {
+    .pf-section-title {
+      font-size: 40px;
+    }
   }
 
   .pf-card {
     border: 1px solid var(--pf-border);
-    border-radius: var(--pf-r-lg);
+    border-radius: var(--pf-r);
     background: var(--pf-surface);
     transition: border-color 200ms ease;
   }
@@ -202,7 +197,7 @@
 
   .pf-pill {
     padding: 8px 14px;
-    border-radius: var(--pf-r-sm);
+    border-radius: var(--pf-r);
     border: 1px solid var(--pf-border);
     background: var(--pf-surface);
     font-size: 13px;
@@ -256,7 +251,7 @@
   .pf-icon-btn {
     width: 36px;
     height: 36px;
-    border-radius: var(--pf-r-md);
+    border-radius: var(--pf-r);
     display: grid;
     place-items: center;
     border: 1px solid var(--pf-border);
@@ -349,54 +344,6 @@
   .pf-js [data-reveal].is-in {
     opacity: 1;
     transform: none;
-  }
-}
-
-/* 커서를 따라 테두리가 빛나는 카드 */
-@layer components {
-  .pf-glow {
-    position: relative;
-    isolation: isolate;
-  }
-  .pf-glow::before,
-  .pf-glow::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 300ms ease;
-  }
-  .pf-glow::before {
-    z-index: 2;
-    padding: 1px;
-    /* 커서 근처는 밝게, 나머지 테두리도 은은하게 강조색으로 */
-    background:
-      radial-gradient(
-        520px circle at var(--gx, 50%) var(--gy, 50%),
-        hsl(var(--pf-accent) / 1),
-        hsl(var(--pf-accent) / 0.35) 45%,
-        transparent 75%
-      ),
-      linear-gradient(hsl(var(--pf-accent) / 0.22), hsl(var(--pf-accent) / 0.22));
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-  }
-  .pf-glow::after {
-    z-index: -1;
-    background: radial-gradient(
-      420px circle at var(--gx, 50%) var(--gy, 50%),
-      hsl(var(--pf-accent) / 0.09),
-      transparent 60%
-    );
-  }
-  .pf-glow:hover::before,
-  .pf-glow:hover::after {
-    opacity: 1;
   }
 }
 

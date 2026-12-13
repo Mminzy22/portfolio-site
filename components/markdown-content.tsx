@@ -20,7 +20,7 @@ export default function MarkdownContent({ content }: MarkdownContentProps) {
                 style={vscDarkPlus}
                 language={match[1]}
                 PreTag="div"
-                className="rounded-md my-2 custom-scrollbar"
+                className="rounded-[var(--pf-r)] my-2 custom-scrollbar"
                 customStyle={{
                   padding: "0.75rem",
                   borderRadius: "0.375rem",
@@ -47,7 +47,7 @@ export default function MarkdownContent({ content }: MarkdownContentProps) {
                   width={800}
                   height={450}
                   style={{ width: "100%", height: "auto" }}
-                  className="rounded-lg"
+                  className="rounded-[var(--pf-r)]"
                 />
               </span>
             )
