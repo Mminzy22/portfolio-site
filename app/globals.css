@@ -50,8 +50,8 @@
     --pf-surface: rgba(255, 255, 255, 0.35);
     --pf-surface-2: rgba(255, 255, 255, 0.55);
     --pf-row: rgba(206, 212, 219, 0.55);
-    --pf-border: rgba(20, 28, 38, 0.14);
-    --pf-border-2: rgba(20, 28, 38, 0.34);
+    --pf-border: rgba(20, 28, 38, 0.08);
+    --pf-border-2: rgba(20, 28, 38, 0.22);
     --pf-fg: #10161d;
     --pf-fg-dim: #2f3842;
     --pf-fg-mute: #3f4852;
