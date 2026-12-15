@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Github, Globe } from "lucide-react"
+import { ArrowRight, Github, Globe } from "lucide-react"
 import EmailButton from "@/components/email-button"
 import NetworkField from "@/components/network-field"
 import ProjectRow from "@/components/project-row"
@@ -58,6 +58,12 @@ export default function HomeTop() {
               <ProjectRow key={row.slug} row={row} variant="home" priority={i === 0} />
             ))}
           </div>
+          {hasMore && (
+            <Link href="/projects" className="pf-btn mt-4">
+              프로젝트 전체 보기 ({all.length}개)
+              <ArrowRight className="h-[15px] w-[15px]" aria-hidden />
+            </Link>
+          )}
         </div>
       </div>
     </section>
