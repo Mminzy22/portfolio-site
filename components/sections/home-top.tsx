@@ -59,9 +59,9 @@ export default function HomeTop() {
             ))}
           </div>
           {hasMore && (
-            <Link href="/projects" className="pf-btn mt-4">
-              프로젝트 전체 보기 ({all.length}개)
-              <ArrowRight className="h-[15px] w-[15px]" aria-hidden />
+            <Link href="/projects" className="pf-row-more">
+              <span>프로젝트 {all.length}개 모두 보기</span>
+              <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           )}
         </div>
