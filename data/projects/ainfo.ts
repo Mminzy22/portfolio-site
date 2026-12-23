@@ -3,6 +3,7 @@ import type { Project } from "@/types/project"
 const project: Project = {
   id: 1,
   slug: "ainfo",
+  kind: "personal",
   title: "AInfo",
   description: "개인 맞춤형 공공서비스 추천 AI 챗봇",
   longDescription:

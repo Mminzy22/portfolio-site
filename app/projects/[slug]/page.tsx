@@ -91,7 +91,7 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
               </TabsContent>
 
               <TabsContent value="features">
-                <ProjectFeatures features={project.features} />
+                <ProjectFeatures features={project.features ?? []} />
               </TabsContent>
 
               {hasTroubleshooting && project.troubleshooting && (

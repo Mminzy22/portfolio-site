@@ -6,7 +6,7 @@ import { surfaceStyles, textStyles } from "@/lib/design-system"
 import type { Project } from "@/types/project"
 
 interface ProjectFeaturesProps {
-  features: Project["features"]
+  features: NonNullable<Project["features"]>
 }
 
 function FeatureItem({ feature, index }: { feature: string; index: number }) {

@@ -8,7 +8,7 @@ function makeProject(id: number, extra: Partial<Project> = {}, info: Partial<Pro
     slug: `p${id}`,
     title: `프로젝트 ${id}`,
     description: `설명 ${id}`,
-    longDescription: "",
+    kind: "personal",
     technologies: ["Java", "Spring Boot", "AWS ECS", "Docker"],
     features: [],
     image: `/img/${id}.png`,
@@ -25,6 +25,8 @@ describe("formatPeriodShort", () => {
     ["2025.02 - 2025.03", "2025.02–03"],
     ["2024.11 - 2025.01", "2024.11–2025.01"],
     ["2025.05", "2025.05"],
+    ["2026.11 - 진행 중", "2026.11–진행 중"],
+    ["2026.03 - 2026.11", "2026.03–11"],
     ["", ""],
   ])("%s → %s", (input, out) => {
     expect(formatPeriodShort(input)).toBe(out)

@@ -11,7 +11,7 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
     <div className="space-y-10">
       <p className={`text-[17px] leading-relaxed ${textStyles.body}`}>{project.longDescription}</p>
 
-      {project.gallery.length > 0 && (
+      {project.gallery && project.gallery.length > 0 && (
         <div>
           <h2 className={`mb-4 text-2xl ${textStyles.heading}`}>갤러리</h2>
           <ProjectGallery images={project.gallery} title={project.title} />

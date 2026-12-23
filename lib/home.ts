@@ -37,7 +37,7 @@ export function toProjectRow(project: Project): ProjectRowData {
     href: `/projects/${project.slug}`,
     title: project.title,
     description: project.description,
-    image: project.image,
+    image: project.image ?? "/placeholder.svg",
     meta: `${formatPeriodShort(period)} · ${roleShort ?? role}`,
     tech: (project.keyTech ?? project.technologies).slice(0, 3),
   }
