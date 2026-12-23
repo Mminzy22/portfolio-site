@@ -73,6 +73,21 @@ test("결과는 조건과 한계를 함께 보여 준다", () => {
   expect(body.querySelector("#results")!.textContent).toContain("질문 56개")
 })
 
+test("구역이 3개 이상이면 목차가 구역 순서대로 나온다", () => {
+  const body = render(getProjectBySlug("aiops-agent")!)
+  const links = [...body.querySelectorAll(".pf-case-nav a")].map((a) => a.getAttribute("href"))
+  expect(links).toEqual([...body.querySelectorAll("section")].map((s) => `#${s.id}`))
+  expect(withMore(1).querySelector(".pf-case-nav")).toBeNull()
+})
+
+test("핵심 구성은 HTML에 모든 탭의 내용이 있다", () => {
+  const part = (title: string) => ({ title, summary: `${title} 요약`, steps: [{ title: "단계", body: `${title} 단계`, by: "규칙" }] })
+  const body = render(makeProject({ facts: [], parts: { lead: "", items: [part("가"), part("나")] } }))
+  expect(body.querySelectorAll('#parts [role="tab"]')).toHaveLength(2)
+  expect(body.querySelector("#parts")!.textContent).toContain("나 단계")
+  expect(body.querySelectorAll("[hidden]")).toHaveLength(0)
+})
+
 test("AIOps 상세", () => {
   const body = render(getProjectBySlug("aiops-agent")!)
   expect(body.querySelectorAll("h1")).toHaveLength(1)

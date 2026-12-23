@@ -23,6 +23,15 @@ export interface Change {
   gain?: string
 }
 
+/** 나란히 볼 수 있는 구성 요소. 탭 하나가 됨 */
+export interface Part {
+  title: string
+  summary: string
+  diagram?: DiagramId
+  /** by: 누가 하는 일인지 (규칙, LLM 등) */
+  steps: { title: string; body: string; by?: string }[]
+}
+
 export interface Decision {
   title: string
   choice: string
@@ -59,6 +68,7 @@ export interface CaseStudy {
   intro?: string
   changes?: { lead: string; items: Change[] }
   flow?: { lead: string; diagram: DiagramId }
+  parts?: { lead: string; items: Part[] }
   decisions?: { lead: string; items: Decision[] }
   troubleshooting?: { featured: TroubleshootingCase[]; more: TroubleshootingCase[] }
   results?: Result[]

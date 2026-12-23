@@ -2,24 +2,28 @@ import type { ReactNode } from "react"
 import ProjectGallery from "@/components/project-detail/project-gallery"
 import type { Project } from "@/types/project"
 import { CaseHeader } from "./case-header"
+import { CaseNav } from "./case-nav"
 import { CaseSection } from "./case-section"
 import { Changes } from "./changes"
 import { Decisions } from "./decisions"
 import { Diagram } from "./diagram"
 import { Features } from "./features"
+import { Parts } from "./parts"
 import { Limits, Results } from "./rows"
 import { Troubleshooting } from "./troubleshooting"
 
 interface Section {
   id: string
   title: string
+  /** 목차에 쓸 짧은 이름. 없으면 title */
+  short?: string
   lead?: string
   content: ReactNode
 }
 
 /** 있는 구역만 순서대로. 구역 순서를 바꾸려면 여기만 고치면 됨 */
 function getSections({ title, gallery, features, caseStudy }: Project): Section[] {
-  const { changes, flow, decisions, troubleshooting, results, limits, nextStep, related } = caseStudy ?? {}
+  const { changes, flow, parts, decisions, troubleshooting, results, limits, nextStep, related } = caseStudy ?? {}
   const sections: (Section | false | undefined)[] = [
     changes &&
       changes.items.length > 0 && {
@@ -36,6 +40,13 @@ function getSections({ title, gallery, features, caseStudy }: Project): Section[
         content: <ProjectGallery images={gallery} title={title} />,
       },
     flow && { id: "flow", title: "전체 흐름", lead: flow.lead, content: <Diagram id={flow.diagram} /> },
+    parts &&
+      parts.items.length > 0 && {
+        id: "parts",
+        title: "핵심 구성",
+        lead: parts.lead,
+        content: <Parts items={parts.items} />,
+      },
     features &&
       Object.keys(features).length > 0 && { id: "features", title: "주요 기능", content: <Features features={features} /> },
     decisions &&
@@ -63,6 +74,7 @@ function getSections({ title, gallery, features, caseStudy }: Project): Section[
       limits.length > 0 && {
         id: "limits",
         title: "한계와 개선 계획",
+        short: "한계",
         lead: "아직 풀지 못한 문제와 다음에 해 보려는 방법입니다.",
         content: <Limits items={limits} nextStep={nextStep} />,
       },
@@ -86,10 +98,12 @@ function getSections({ title, gallery, features, caseStudy }: Project): Section[
 }
 
 export function CaseStudyView({ project }: { project: Project }) {
+  const sections = getSections(project)
   return (
     <div className="pf-case">
       <CaseHeader project={project} />
-      {getSections(project).map(({ content, ...section }, i) => (
+      {sections.length > 2 && <CaseNav items={sections.map(({ id, title, short }) => ({ id, label: short ?? title }))} />}
+      {sections.map(({ content, short: _short, ...section }, i) => (
         <CaseSection key={section.id} {...section} band={i % 2 === 0}>
           {content}
         </CaseSection>

@@ -46,6 +46,12 @@ test("내용이 빈 단계를 알린다", () => {
   expect(findCaseStudyProblems(project)).toEqual(["내용이 빔: 나 / 이유", "내용이 빔: 가 / 원인"])
 })
 
+test("핵심 구성의 그림과 빈 단계도 본다", () => {
+  const part = (title: string, body: string) => ({ title, summary: "", diagram: "aiops-agent/flow" as const, steps: [{ title: "단계", body }] })
+  const project = makeProject({ facts: [], parts: { lead: "", items: [part("가", "글"), part("나", "")] } })
+  expect(findCaseStudyProblems(project)).toEqual(["그림이 겹침: aiops-agent/flow", "내용이 빔: 나 / 단계"])
+})
+
 test("문제가 없으면 빈 배열", () => {
   expect(findCaseStudyProblems(makeProject({ facts: [], troubleshooting: { featured: [item("가")], more: [item("나")] } }))).toEqual([])
 })

@@ -799,7 +799,7 @@
 
   .pf-case-section {
     padding: 64px 0 72px;
-    scroll-margin-top: 56px;
+    scroll-margin-top: 103px;
   }
   .pf-case h2 {
     font-size: 32px;
@@ -825,6 +825,116 @@
   .pf-case-pick {
     margin-top: 8px;
     color: var(--pf-fg);
+  }
+
+  /* 위에 붙는 목차 */
+  .pf-case-nav {
+    position: sticky;
+    top: 56px;
+    z-index: 40;
+    border-block: 1px solid var(--pf-d-rule);
+    background: var(--pf-bg);
+  }
+  .pf-case-nav ul {
+    position: relative;
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pf-case-nav a {
+    display: flex;
+    align-items: center;
+    height: 46px;
+    border-bottom: 2px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .pf-case-nav a:hover {
+    color: var(--pf-fg);
+  }
+  .pf-case-nav a[aria-current] {
+    border-color: var(--pf-d-accent);
+    font-weight: 600;
+    color: var(--pf-fg);
+  }
+  .pf-case-nav a:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* 핵심 구성 (탭) */
+  .pf-case-parts [role="tablist"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 28px;
+  }
+  .pf-case-parts [role="tab"] {
+    min-height: 48px;
+    padding: 8px 12px;
+    border-radius: var(--pf-r);
+    background: var(--pf-band);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--pf-d-muted);
+  }
+  .pf-band .pf-case-parts [role="tab"] {
+    background: var(--pf-panel);
+  }
+  .pf-case-parts [role="tab"]:hover {
+    color: var(--pf-fg);
+  }
+  .pf-case-parts [role="tab"][data-state="active"] {
+    background: var(--pf-fg);
+    color: var(--pf-bg);
+  }
+  .pf-case-part {
+    display: grid;
+    gap: 28px;
+  }
+  .pf-case-part + .pf-case-part {
+    margin-top: 48px;
+  }
+  .pf-js .pf-case-part + .pf-case-part {
+    margin-top: 0;
+  }
+  .pf-js .pf-case-part[data-state="inactive"] {
+    display: none;
+  }
+  .pf-case-part > * {
+    min-width: 0;
+  }
+  .pf-case-part .pf-dia {
+    margin-top: 24px;
+    max-width: 480px;
+  }
+  .pf-case-part ol {
+    counter-reset: step;
+    border-top: 1px solid var(--pf-d-rule);
+  }
+  .pf-case-part li {
+    position: relative;
+    padding: 14px 0 14px 36px;
+    border-bottom: 1px solid var(--pf-d-rule);
+    counter-increment: step;
+  }
+  .pf-case-part li::before {
+    content: counter(step);
+    position: absolute;
+    left: 4px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--pf-d-soft);
+  }
+  .pf-case-part li b {
+    font-weight: 600;
+    color: var(--pf-fg);
+  }
+  .pf-case-part li span {
+    margin-left: 8px;
+    font-size: 13px;
+    color: var(--pf-d-accent);
   }
 
   /* 이유·원인·해결 */
@@ -1192,6 +1302,9 @@
     .pf-case-arrow {
       display: none;
     }
+    .pf-case-parts [role="tablist"] {
+      grid-template-columns: repeat(4, 1fr);
+    }
     .pf-case-decisions > article {
       grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
       gap: 24px;
@@ -1236,6 +1349,10 @@
       grid-template-columns: 5fr 6fr;
       gap: 72px;
       padding: 56px 0;
+    }
+    .pf-case-part {
+      grid-template-columns: 5fr 6fr;
+      gap: 72px;
     }
     .pf-case-rows > article {
       grid-template-columns: 4fr 4fr 6fr;
@@ -1332,12 +1449,16 @@
       font-size: 22px;
     }
     .pf-case-meta,
+    .pf-case-nav a,
     .pf-case-title span,
     .pf-case-split li {
       font-size: 16px;
     }
     .pf-case-title b {
       font-size: 20px;
+    }
+    .pf-case-parts [role="tab"] {
+      font-size: 17px;
     }
     .pf-case-steps dt {
       font-size: 17px;
