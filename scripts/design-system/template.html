@@ -95,6 +95,8 @@ code, .ds-code { font-family: var(--pf-mono); font-size: 12.5px; }
 .ds-sky > div:last-child { position: relative; padding: 44px 20px; }
 .ds-logo { display: grid; place-items: center; min-height: 168px; background: var(--pf-bg); border: 1px solid var(--pf-border-2); border-radius: var(--pf-r); }
 .ds-logo span { font-size: 32px; font-weight: 600; letter-spacing: -.025em; }
+.ds-icons { display: flex; align-items: center; gap: 24px; padding: 20px 24px; background: var(--pf-panel); border-radius: var(--pf-r); }
+.ds-icons + .ds-icons { margin-top: 12px; }
 .ds-demo { margin-top: 0; }
 .ds-demo .pf-case-nav { position: static; }
 .ds-key { display: grid; gap: 14px; }
@@ -153,7 +155,9 @@ code, .ds-code { font-family: var(--pf-mono); font-size: 12.5px; }
   </div>
   <div class="ds-two">
     <div><h3>공유 이미지</h3><img src="{{OG}}" alt="공유 이미지. 어두운 바탕에 AI 에이전트, 백엔드, 인프라와 박민지라고 적혀 있음" width="1200" height="630" style="border:1px solid var(--pf-border-2);border-radius:4px;height:auto"></div>
-    <div><h3>브라우저 탭 아이콘</h3><div class="ds-box" style="display:flex;gap:24px;align-items:center"><img src="{{FAVICON}}" width="64" height="64" alt="선으로 그은 M의 오른쪽 아래 끝에 분홍 점이 있는 아이콘"><img src="{{FAVICON}}" width="32" height="32" alt=""><img src="{{FAVICON}}" width="16" height="16" alt=""><p class="ds-cap">선 하나로 그은 M과 끝점 하나입니다. 점에만 겨울 열매색을 씁니다.</p></div></div>
+    <div><h3>브라우저 탭 아이콘</h3><div class="ds-icons" data-mode="dark"><img src="{{FAVICON_DARK}}" width="64" height="64" alt="다크용 아이콘. 어두운 바탕에 흰 M"><img src="{{FAVICON_DARK}}" width="32" height="32" alt=""><img src="{{FAVICON_DARK}}" width="16" height="16" alt=""></div>
+    <div class="ds-icons" data-mode="light"><img src="{{FAVICON_LIGHT}}" width="64" height="64" alt="라이트용 아이콘. 밝은 회색 바탕에 어두운 M"><img src="{{FAVICON_LIGHT}}" width="32" height="32" alt=""><img src="{{FAVICON_LIGHT}}" width="16" height="16" alt=""></div>
+    <p class="ds-note">선 하나로 그은 M과 끝점 하나입니다. 기기의 라이트·다크 설정에 따라 바뀝니다.</p></div>
   </div>
 </section>
 

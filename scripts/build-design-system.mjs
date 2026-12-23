@@ -22,11 +22,17 @@ export function buildDesignSystem(root) {
   const diagram = (/** @type {string} */ project, /** @type {string} */ name) =>
     convertDiagram(read(`diagrams/${project}/${name}.html`), { project, name, variant: "base" })
 
+  // 탭 아이콘은 기기 설정을 따라 바뀌므로, 견본에서는 두 모습을 각각 고정해서 보임
+  const svg = (/** @type {string} */ text) => `data:image/svg+xml;base64,${Buffer.from(text).toString("base64")}`
+  const iconSource = read("app/icon.svg")
+
   /** @type {Record<string, string>} */
   const values = {
     CSS: read("app/globals.css"),
     FONTS: font("Inter", "inter.woff2") + font("JetBrains Mono", "jetbrains-mono.woff2"),
-    FAVICON: data("app/icon.svg", "image/svg+xml"),
+    FAVICON: svg(iconSource),
+    FAVICON_DARK: svg(iconSource.replace(/<style>.*?<\/style>/s, "")),
+    FAVICON_LIGHT: svg(iconSource.replace("(prefers-color-scheme: light)", "all")),
     OG: data("public/og.png", "image/png"),
     THUMB: diagram("aiops-agent", "thumb"),
     DIAGRAM: diagram("aiops-agent", "growing-rules"),
