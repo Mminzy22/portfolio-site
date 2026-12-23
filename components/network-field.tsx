@@ -9,7 +9,7 @@ interface NetworkFieldProps {
   className?: string
 }
 
-// 떠다니는 노드가 가까우면 선으로 이어지는 네트워크 그래프 (docs/design-system.md 8절).
+// 떠다니는 노드가 가까우면 선으로 이어지는 네트워크 그래프 (docs/design-system.md).
 // 일부 노드는 얼음빛으로 천천히 깜빡이고, 커서 근처 노드는 밝아지며 커서와 이어집니다.
 // 버튼·링크·프로젝트 줄 위에서는 반응하지 않습니다.
 
@@ -89,7 +89,7 @@ export default function NetworkField({ className }: NetworkFieldProps) {
     updateBounds()
 
     // 화면 넓이에 맞춰 노드 수 조절. 휴대폰 폭에서는 적고 연하게
-    const narrow = w() < 600
+    const narrow = w() < 704
     // 움직임 값은 승인된 시안(_workspace/redesign/after-v5-*.html)과 같은 화면 px 기준
     const COUNT = Math.round(THREE.MathUtils.clamp((w() * h()) / 9000, 30, 150))
     const FADE = narrow ? 0.6 : 1

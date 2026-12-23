@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
   path: "/projects",
 })
 
-// 모든 프로젝트 (docs/design-system.md 9절 "모든 프로젝트 페이지"). 대표 표시와 상관없이 전부
+// 모든 프로젝트 (docs/design-system.md "프로젝트 목록"). 대표 표시와 상관없이 전부
 export default function ProjectsPage() {
   const all = getAllProjects()
   const { company, personal } = groupProjects(all)
@@ -24,7 +24,7 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <main className="mx-auto max-w-[1240px] px-5 pb-24 pt-14 min-[600px]:px-7 md:pb-32 md:pt-20 min-[1600px]:max-w-[1440px]">
+      <main className="mx-auto max-w-[1240px] px-5 pb-24 pt-14 md:px-7 md:pb-32 md:pt-20 xl:max-w-[1440px]">
         <h1 className="pf-section-title text-[var(--pf-fg)]">프로젝트</h1>
         <p className="mt-3 text-[13px] text-[var(--pf-fg-mute)]">{all.length}개</p>
         {groups.map(({ id, title, items }, g) => (

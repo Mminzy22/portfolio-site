@@ -101,7 +101,7 @@ export default function Header() {
           : "border-b border-[var(--pf-border)] bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-14 max-w-[1240px] items-center justify-between gap-6 px-5 min-[600px]:px-7 min-[1600px]:max-w-[1440px]">
+      <div className="mx-auto flex h-14 max-w-[1240px] items-center justify-between gap-6 px-5 md:px-7 xl:max-w-[1440px]">
         <Link
           href="/"
           onClick={(e) => handleNavClick(e, "/")}

@@ -42,7 +42,7 @@
     /* 모서리: 4px 하나로 통일 */
     --pf-r: 4px;
 
-    /* 라이트 "안개 낮" — docs/design-system.md 4절 */
+    /* 라이트 "안개 낮" — docs/design-system.md */
     --pf-bg: #d5dae0;
     --pf-bg-2: #c5ccd4;
     --pf-sky: linear-gradient(180deg, #c9ced5 0%, #b3bac3 55%, #a0a8b2 100%);
@@ -103,7 +103,7 @@
     --sidebar-border: 218 30% 22%;
     --sidebar-ring: 209 69% 90%;
 
-    /* 다크 "얼음 밤" — docs/design-system.md 4절 */
+    /* 다크 "얼음 밤" — docs/design-system.md */
     --pf-bg: #090c11;
     --pf-bg-2: #10151c;
     --pf-sky: linear-gradient(180deg, #0c1016 0%, #090c11 60%, #07090d 100%);
@@ -167,14 +167,14 @@
     font-family: var(--pf-mono);
   }
 
-  /* 섹션 제목: 28 / 32 / 36 / 40px (docs/design-system.md 5절) */
+  /* 섹션 제목: 28 / 32 / 36 / 40px (docs/design-system.md) */
   .pf-section-title {
     font-size: 28px;
     line-height: 1.2;
     letter-spacing: -0.02em;
     font-weight: 700;
   }
-  @media (min-width: 600px) {
+  @media (min-width: 704px) {
     .pf-section-title {
       font-size: 32px;
     }
@@ -353,7 +353,7 @@
   }
 }
 
-/* 첫 화면 (docs/design-system.md 7·9절). 휴대폰 기본 → 600px → 1024px → 1600px */
+/* 첫 화면 (docs/design-system.md). 휴대폰 기본 → 704 → 1024 → 1600px */
 @layer components {
   /* 헤더(56px) 뒤까지 바탕과 빛이 이어지도록 위로 당김 */
   .pf-home {
@@ -529,7 +529,7 @@
     color: var(--pf-fg-mute);
   }
 
-  @media (min-width: 600px) {
+  @media (min-width: 704px) {
     .pf-home-wrap {
       padding: 0 28px;
     }
@@ -662,7 +662,7 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  @media (min-width: 600px) {
+  @media (min-width: 704px) {
     .pf-post {
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: baseline;
@@ -695,14 +695,6 @@
   .pf-dia > [data-variant="wide"] {
     display: none;
   }
-  @media (min-width: 800px) {
-    .pf-dia[data-has="base wide"] > [data-variant="base"] {
-      display: none;
-    }
-    .pf-dia[data-has="base wide"] > [data-variant="wide"] {
-      display: block;
-    }
-  }
   @media (min-width: 704px) {
     .pf-dia[data-has="base mid wide"] > [data-variant="base"] {
       display: none;
@@ -711,7 +703,13 @@
       display: block;
     }
   }
-  @media (min-width: 1000px) {
+  @media (min-width: 1024px) {
+    .pf-dia[data-has="base wide"] > [data-variant="base"] {
+      display: none;
+    }
+    .pf-dia[data-has="base wide"] > [data-variant="wide"] {
+      display: block;
+    }
     .pf-dia[data-has="base mid wide"] > [data-variant="mid"] {
       display: none;
     }
@@ -846,7 +844,7 @@
   }
 }
 
-/* 프로젝트 상세 (docs/design-system.md 9절). 휴대폰 기본 → 704 → 1000 → 1100 → 1600px */
+/* 프로젝트 상세 (docs/design-system.md). 휴대폰 기본 → 704 → 1024 → 1600px */
 @layer components {
   .pf-case {
     --pf-fg-dim: var(--pf-d-muted);
@@ -1453,12 +1451,7 @@
       gap: 32px 48px;
     }
   }
-  @media (min-width: 800px) {
-    .pf-case-decisions > article[data-wide] {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  @media (min-width: 1000px) {
+  @media (min-width: 1024px) {
     .pf-case-item {
       grid-template-columns: 5fr 6fr;
       gap: 72px;
@@ -1475,8 +1468,6 @@
     .pf-case-rows > article > :nth-child(2) {
       padding: 24px;
     }
-  }
-  @media (min-width: 1100px) {
     .pf-case-wrap {
       padding: 0 28px;
     }
@@ -1527,12 +1518,18 @@
     .pf-case-decisions > article[data-wide] {
       grid-column: 1 / -1;
     }
+    .pf-case-decisions > article[data-wide] .pf-dia {
+      max-width: 720px;
+    }
   }
   @media (min-width: 1280px) {
     .pf-case-decisions > article[data-wide] {
       grid-template-columns: minmax(0, 4fr) minmax(720px, 7fr);
       gap: 48px;
       align-items: center;
+    }
+    .pf-case-decisions > article[data-wide] .pf-dia {
+      max-width: none;
     }
   }
   @media (min-width: 1600px) {

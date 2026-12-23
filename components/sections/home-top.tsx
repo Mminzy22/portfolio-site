@@ -7,7 +7,7 @@ import { links, profile } from "@/data/profile"
 import { getAllProjects } from "@/data/projects"
 import { FEATURED_MAX, getFeaturedProjects, toProjectRow } from "@/lib/home"
 
-// 첫 화면: 왼쪽 프로필 + 오른쪽 대표 프로젝트, 뒤로 네트워크 그래프 (docs/design-system.md 7절)
+// 첫 화면: 왼쪽 프로필 + 오른쪽 대표 프로젝트, 뒤로 네트워크 그래프 (docs/design-system.md)
 export default function HomeTop() {
   const all = getAllProjects()
   const rows = getFeaturedProjects(all, FEATURED_MAX).map(toProjectRow)

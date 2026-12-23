@@ -9,6 +9,8 @@ const config: Config = {
     "*.{js,ts,jsx,tsx,mdx}"
   ],
   theme: {
+  	// 배치가 바뀌는 폭. globals.css와 같음 (docs/design-system.md)
+  	screens: { md: '704px', lg: '1024px', xl: '1600px' },
   	extend: {
   		colors: {
   			background: 'hsl(var(--background))',
