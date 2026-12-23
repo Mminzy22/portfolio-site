@@ -40,7 +40,7 @@ npm run dev
 - **항목 넣기**: 같은 폴더에 파일을 만들고 `index.ts` 목록에 더합니다.
 - **구역 빼기**: `data/projects/<프로젝트>/index.ts`의 `caseStudy`에서 그 값을 지웁니다. 값이 없는 구역은 화면에 나오지 않습니다.
 - **그림 넣기·고치기**: [diagrams/README.md](diagrams/README.md)를 따릅니다.
-- **확인**: `npm test`가 빠진 그림과 겹친 항목을 찾습니다.
+- **확인**: `npm run typecheck`가 없는 그림 이름을, `npm test`가 겹친 항목과 빈 내용을 찾습니다.
 
 ---
 

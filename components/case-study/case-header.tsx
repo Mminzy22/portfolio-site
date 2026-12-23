@@ -11,19 +11,19 @@ export function CaseHeader({ project }: { project: Project }) {
           <b>{type}</b>
         </span>
         <span>{to && to !== from ? `${from} – ${to}` : from}</span>
-        {caseStudy?.facts.map((fact) => (
+        {caseStudy.facts.map((fact) => (
           <span key={fact}>{fact}</span>
         ))}
       </p>
       <h1>{title}</h1>
       <p className="pf-case-summary">{description}</p>
-      {caseStudy?.intro && <p className="pf-case-intro">{caseStudy.intro}</p>}
+      {caseStudy.intro && <p className="pf-case-intro">{caseStudy.intro}</p>}
       <p className="pf-case-small pf-dots">
         {technologies.map((tech) => (
           <span key={tech}>{tech}</span>
         ))}
       </p>
-      {caseStudy?.notice && <p className="pf-case-small">{caseStudy.notice}</p>}
+      {caseStudy.notice && <p className="pf-case-small">{caseStudy.notice}</p>}
       {(githubUrl || demoUrl) && (
         <p className="pf-case-links">
           {githubUrl && (

@@ -23,7 +23,7 @@ interface Section {
 
 /** 있는 구역만 순서대로. 구역 순서를 바꾸려면 여기만 고치면 됨 */
 function getSections({ title, gallery, features, caseStudy }: Project): Section[] {
-  const { changes, flow, parts, decisions, troubleshooting, results, limits, nextStep, related } = caseStudy ?? {}
+  const { changes, flow, parts, decisions, troubleshooting, results, limits, nextStep, related } = caseStudy
   const sections: (Section | false | undefined)[] = [
     changes &&
       changes.items.length > 0 && {

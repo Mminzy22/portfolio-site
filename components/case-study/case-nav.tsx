@@ -13,7 +13,11 @@ export function CaseNav({ items }: { items: { id: string; label: string }[] }) {
 
   useEffect(() => {
     const sections = ids.split(" ").flatMap((id) => document.getElementById(id) ?? [])
-    const update = () => setActive(sections.findLast((s) => s.getBoundingClientRect().top <= OFFSET)?.id)
+    const update = () => {
+      // 큰 화면에서는 짧은 마지막 구역이 기준선까지 올라오지 못하므로, 페이지 끝이면 마지막 구역으로 봄
+      const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      setActive((atEnd ? sections.at(-1) : sections.findLast((s) => s.getBoundingClientRect().top <= OFFSET))?.id)
+    }
     update()
     window.addEventListener("scroll", update, { passive: true })
     window.addEventListener("resize", update)

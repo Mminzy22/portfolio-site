@@ -201,24 +201,6 @@
     border-color: var(--pf-border-2);
   }
 
-  .pf-tag {
-    display: inline-flex;
-    align-items: center;
-    font-size: 12px;
-    color: var(--pf-fg-dim);
-    border: 1px solid var(--pf-border);
-    border-radius: var(--pf-r);
-    padding: 4px 10px;
-    background: var(--pf-surface);
-    transition: color 200ms, border-color 200ms, background 200ms;
-  }
-
-  .pf-tag:hover {
-    color: var(--pf-fg);
-    border-color: var(--pf-border-2);
-    background: var(--pf-surface-2);
-  }
-
   .pf-pill {
     padding: 8px 14px;
     border-radius: var(--pf-r);

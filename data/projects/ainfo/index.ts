@@ -15,10 +15,12 @@ const project: Project = {
     "PostgreSQL",
     "ChromaDB",
     "Django Channels",
+    "WebSocket",
     "Redis",
     "Celery",
     "LangChain",
     "CrewAI",
+    "Nginx",
   ],
   features: {
     회원: [

@@ -16,6 +16,7 @@ const project: Project = {
     "AWS EC2",
     "AWS S3",
     "AWS RDS",
+    "PostgreSQL",
     "AWS CloudFront",
     "AWS Route 53",
     "AWS ECS",

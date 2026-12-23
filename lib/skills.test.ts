@@ -21,3 +21,8 @@ test("도구 이름은 빼고 회사에서 쓴 기술을 넣는다", () => {
   }
   expect(new Set(names).size).toBe(names.length)
 })
+
+test("AInfo에서 쓴 WebSocket과 Nginx가 연결된다", () => {
+  expect(getSkillProjects("WebSocket", projects)).toEqual(["AInfo"])
+  expect(getSkillProjects("Nginx", projects)).toEqual(["AInfo"])
+})
