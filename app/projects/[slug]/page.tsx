@@ -2,6 +2,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { CaseStudyView } from "@/components/case-study/case-study"
 import ProjectImage from "@/components/project-image"
 import HashTabs from "@/components/project-detail/hash-tabs"
 import ProjectOverview from "@/components/project-detail/project-overview"
@@ -31,19 +32,29 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
   const prev = index > 0 ? all[index - 1] : undefined
   const next = index < all.length - 1 ? all[index + 1] : undefined
 
+  if (project.caseStudy) {
+    return (
+      <main className="min-h-screen pb-20 pt-10 md:pt-14">
+        <div className="pf-case-wrap">
+          <BackLink />
+        </div>
+        <CaseStudyView project={project} />
+        <div className="pf-case-wrap">
+          <ProjectNav prev={prev} next={next} />
+        </div>
+      </main>
+    )
+  }
+
   const hasTroubleshooting = Boolean(project.troubleshooting?.length)
   const tabs = ["overview", "features", ...(hasTroubleshooting ? ["troubleshooting"] : [])]
 
   return (
     <main className="min-h-screen py-12 md:py-16">
       <div className="mx-auto max-w-[1240px] px-5 md:px-7">
-        <Link
-          href="/projects"
-          className="mb-10 inline-flex items-center text-[13px] font-medium text-[var(--pf-fg-mute)] transition-colors hover:text-[var(--pf-fg)]"
-        >
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          프로젝트 목록으로 돌아가기
-        </Link>
+        <div className="mb-10">
+          <BackLink />
+        </div>
 
         {/* 페이지 헤더: 제목, 한 줄 설명, 기술 태그 */}
         <header data-reveal className="mb-10 max-w-[860px]">
@@ -110,5 +121,17 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
         <ProjectNav prev={prev} next={next} />
       </div>
     </main>
+  )
+}
+
+function BackLink() {
+  return (
+    <Link
+      href="/projects"
+      className="inline-flex min-h-[44px] items-center text-[13px] font-medium text-[var(--pf-fg-mute)] transition-colors hover:text-[var(--pf-fg)]"
+    >
+      <ArrowLeft className="mr-2 h-4 w-4" />
+      프로젝트 목록으로 돌아가기
+    </Link>
   )
 }
