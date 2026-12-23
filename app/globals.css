@@ -739,6 +739,63 @@
   }
 }
 
+/* 소개의 이력 */
+@layer components {
+  .pf-career > div {
+    display: grid;
+    gap: 4px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--pf-border);
+  }
+  .pf-career > div:first-child {
+    border-top: 1px solid var(--pf-border);
+  }
+  .pf-career dt {
+    font-size: 13px;
+    color: var(--pf-fg-mute);
+  }
+  .pf-career dd {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--pf-fg-dim);
+    word-break: keep-all;
+  }
+  .pf-career dd + dd {
+    margin-top: 10px;
+  }
+  .pf-career b,
+  .pf-career a {
+    font-weight: 600;
+    color: var(--pf-fg);
+  }
+  .pf-career a {
+    text-decoration: underline;
+    text-decoration-color: hsl(var(--pf-accent));
+    text-underline-offset: 4px;
+  }
+  .pf-career p {
+    font-size: 14px;
+  }
+  .pf-career dd > span {
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+  @media (min-width: 704px) {
+    .pf-career > div {
+      grid-template-columns: 96px 1fr;
+    }
+    .pf-career dt {
+      line-height: 24px;
+    }
+    .pf-career dd {
+      grid-column: 2;
+    }
+  }
+}
+
 /* 모든 프로젝트 페이지의 묶음과 논문·발표 */
 @layer components {
   .pf-group {

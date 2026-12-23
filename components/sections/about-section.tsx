@@ -1,48 +1,51 @@
 import type React from "react"
+import Link from "next/link"
 import { Section, SectionHeader } from "@/components/section"
-import { getAllProjects } from "@/data/projects"
-import { skills } from "@/data/skills"
+import { career, type CareerItem } from "@/data/career"
 import { about } from "@/data/profile"
 
 export default function AboutSection() {
+  const groups = [...new Set(career.map(({ group }) => group))].map((group) => ({
+    group,
+    items: career.filter((item) => item.group === group),
+  }))
+
   return (
     <Section id="about">
       <SectionHeader title="소개" description={about.summary} />
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <div data-reveal className="pf-card p-7">
-          <CardHeading>Mission</CardHeading>
-          <p className="text-[15px] leading-relaxed text-[var(--pf-fg-dim)]">{about.mission}</p>
+      <div className="grid items-start gap-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-12">
+        <div data-reveal className="pf-card p-6 md:p-7">
+          <h3 className="mb-4 text-[13px] font-medium text-[var(--pf-fg-mute)]">일하는 방식</h3>
+          <p className="break-keep text-[15px] leading-relaxed text-[var(--pf-fg-dim)]">{about.mission}</p>
         </div>
 
-        <div data-reveal style={{ "--d": "120ms" } as React.CSSProperties} className="pf-card p-7">
-          <CardHeading>By the numbers</CardHeading>
-          <div className="flex flex-wrap gap-7">
-            <Stat value={getAllProjects().length} label="Projects" />
-            <Stat value={about.codeReviewRate} suffix="%" label="Code Review" />
-            <Stat value={skills.length} label="Skills" />
-          </div>
-          <p className="mt-6 text-[15px] leading-relaxed text-[var(--pf-fg-dim)]">{about.numbersNote}</p>
+        <div data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
+          <h3 className="sr-only">이력</h3>
+          <dl className="pf-career">
+            {groups.map(({ group, items }) => (
+              <div key={group}>
+                <dt>{group}</dt>
+                {items.map((item) => (
+                  <CareerRow key={item.title} item={item} />
+                ))}
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </Section>
   )
 }
 
-function CardHeading({ children }: { children: string }) {
+function CareerRow({ item: { title, detail, period, href } }: { item: CareerItem }) {
   return (
-    <h3 className="mb-4 text-[13px] font-medium text-[var(--pf-fg-mute)]">{children}</h3>
-  )
-}
-
-function Stat({ value, suffix, label }: { value: number; suffix?: string; label: string }) {
-  return (
-    <div className="flex flex-col gap-0.5">
-      <div className="text-3xl font-bold tracking-tight text-[var(--pf-fg)]">
-        {value}
-        {suffix}
+    <dd>
+      <div>
+        {href ? <Link href={href}>{title}</Link> : <b>{title}</b>}
+        {detail && <p>{detail}</p>}
       </div>
-      <div className="text-[13px] font-medium text-[var(--pf-fg-mute)]">{label}</div>
-    </div>
+      {period && <span>{period}</span>}
+    </dd>
   )
 }
