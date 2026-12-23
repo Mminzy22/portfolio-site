@@ -942,6 +942,10 @@
     display: grid;
     gap: 16px;
   }
+  /* 긴 코드가 있어도 화면이 옆으로 늘어나지 않게 */
+  .pf-case-steps > div {
+    min-width: 0;
+  }
   .pf-case-steps dt {
     font-size: 14px;
     font-weight: 700;

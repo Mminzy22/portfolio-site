@@ -96,3 +96,9 @@ test("AIOps 상세", () => {
   const ids = [...body.querySelectorAll("[id]")].map((el) => el.id)
   expect(new Set(ids).size).toBe(ids.length)
 })
+
+test("시작과 끝이 같은 달이면 기간을 한 번만 적는다", () => {
+  const info = (period: string) => ({ projectInfo: { type: "AI", period, role: "개인" } })
+  expect(render(makeProject({ facts: [] }, info("2025.02 - 2025.02"))).textContent).toContain("AI2025.02프로젝트")
+  expect(render(makeProject({ facts: [] }, info("2025.02 - 2025.03"))).textContent).toContain("2025.02 – 2025.03")
+})

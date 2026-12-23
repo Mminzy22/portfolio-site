@@ -3,13 +3,14 @@ import type { Project } from "@/types/project"
 export function CaseHeader({ project }: { project: Project }) {
   const { title, description, technologies, projectInfo, caseStudy } = project
   const { type, period, githubUrl, demoUrl } = projectInfo
+  const [from, to] = period.split(" - ")
   return (
     <header className="pf-case-wrap pf-case-header">
       <p className="pf-case-meta pf-dots">
         <span>
           <b>{type}</b>
         </span>
-        <span>{period.replace(" - ", " – ")}</span>
+        <span>{to && to !== from ? `${from} – ${to}` : from}</span>
         {caseStudy?.facts.map((fact) => (
           <span key={fact}>{fact}</span>
         ))}

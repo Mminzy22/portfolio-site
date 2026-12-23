@@ -1,4 +1,5 @@
 "use client"
+import type { ReactNode } from "react"
 import ReactMarkdown from "react-markdown"
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter"
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism"
@@ -6,6 +7,11 @@ import Image from "next/image"
 
 interface MarkdownContentProps {
   content: string
+}
+
+// 사례 제목 아래에 들어가므로 단계 이름보다 크게 보이지 않게 함
+function Heading({ children }: { children?: ReactNode }) {
+  return <h4 className="mb-2 mt-5 text-[15px] font-bold text-[var(--pf-fg)]">{children}</h4>
 }
 
 export default function MarkdownContent({ content }: MarkdownContentProps) {
@@ -52,9 +58,9 @@ export default function MarkdownContent({ content }: MarkdownContentProps) {
               </span>
             )
           },
-          h1: ({ children }) => <h1 className="text-2xl font-bold mt-6 mb-4">{children}</h1>,
-          h2: ({ children }) => <h2 className="text-xl font-bold mt-5 mb-3">{children}</h2>,
-          h3: ({ children }) => <h3 className="text-lg font-bold mt-4 mb-2">{children}</h3>,
+          h1: Heading,
+          h2: Heading,
+          h3: Heading,
           p: ({ children }) => <p className="my-3 leading-relaxed text-[var(--pf-fg-dim)]">{children}</p>,
           ul: ({ children }) => <ul className="list-disc pl-5 my-3">{children}</ul>,
           ol: ({ children }) => <ol className="list-decimal pl-5 my-3">{children}</ol>,

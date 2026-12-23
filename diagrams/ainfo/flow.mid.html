@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>질문이 답변이 되기까지</title></head><body><svg viewBox="0 0 664 216" role="img" aria-labelledby="ainfo-flow-mid-title ainfo-flow-mid-desc" xmlns="http://www.w3.org/2000/svg"><title id="ainfo-flow-mid-title">질문이 답변이 되기까지</title><desc id="ainfo-flow-mid-desc">질문을 분류한 뒤 일반 답변은 LangChain이, 보고서는 CrewAI 에이전트가 만든다. 둘 다 ChromaDB와 웹에서 자료를 찾고, Celery가 ChromaDB 자료를 매주 갱신한다.</desc><defs><marker id="ainfo-flow-mid-muted" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f3842"/></marker><marker id="ainfo-flow-mid-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8f2438"/></marker></defs>
+<path d="M112,84 L144,84" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#ainfo-flow-mid-muted)"/>
+<path d="M248,84 L280,84" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#ainfo-flow-mid-muted)"/>
+<path d="M384,72 L392,72 Q400,72 400,64 L400,44 Q400,36 408,36 L416,36" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#ainfo-flow-mid-muted)"/>
+<path d="M384,96 L392,96 Q400,96 400,104 L400,124 Q400,132 408,132 L416,132" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#ainfo-flow-mid-muted)"/>
+<path d="M520,36 L528,36 Q536,36 536,44 L536,64 Q536,72 544,72 L552,72" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#ainfo-flow-mid-muted)"/>
+<path d="M520,132 L528,132 Q536,132 536,124 L536,104 Q536,96 544,96 L552,96" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#ainfo-flow-mid-muted)"/>
+<path d="M604.0,152 L604.0,112" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#ainfo-flow-mid-muted)"/>
+<rect x="8" y="56" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="8" y="56" width="104" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="60.0" y="81.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">사용자</text>
+<text x="60.0" y="98.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">질문·보고서</text>
+<rect x="144" y="56" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="144" y="56" width="104" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="196.0" y="81.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">WebSocket</text>
+<text x="196.0" y="98.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">실시간 연결</text>
+<rect x="280" y="56" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="280" y="56" width="104" height="56" rx="4" fill="rgba(143,36,56,0.09)" stroke="#8f2438" stroke-width="1"/>
+<text x="332.0" y="81.0" fill="#8f2438" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">질문 분류</text>
+<text x="332.0" y="98.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">LLM + 규칙</text>
+<rect x="416" y="8" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="416" y="8" width="104" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="468.0" y="33.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">답변</text>
+<text x="468.0" y="50.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">LangChain</text>
+<rect x="416" y="104" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="416" y="104" width="104" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="468.0" y="129.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">보고서</text>
+<text x="468.0" y="146.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">CrewAI</text>
+<rect x="552" y="56" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="552" y="56" width="104" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="604.0" y="81.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">자료 검색</text>
+<text x="604.0" y="98.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">ChromaDB·웹</text>
+<rect x="552" y="152" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="552" y="152" width="104" height="56" rx="4" fill="#d5dae0" stroke="#2f3842" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="604.0" y="177.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">매주 갱신</text>
+<text x="604.0" y="194.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">Celery</text>
+</svg></body></html>

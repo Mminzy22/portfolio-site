@@ -1,7 +1,7 @@
 import type { Project } from "@/types/project"
 import aiopsAgent from "./aiops-agent"
 import documentRagPlatform from "./document-rag-platform"
-import aiNlpSystem from "./ainfo"
+import ainfo from "./ainfo"
 import simulatorPipeline from "./simulator-pipeline"
 import technicalInterview from "./technical-interview"
 import kickytime from "./kickytime"
@@ -12,7 +12,7 @@ export const projects: Project[] = [
   documentRagPlatform,
   simulatorPipeline,
   kickytime,
-  aiNlpSystem,
+  ainfo,
   technicalInterview,
   // 새 프로젝트를 추가할 때마다 여기에 추가
 ]

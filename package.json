@@ -11,7 +11,6 @@
     "diagrams": "node scripts/build-diagrams.mjs"
   },
   "dependencies": {
-    "@radix-ui/react-accordion": "^1.2.2",
     "@radix-ui/react-tabs": "^1.1.2",
     "clsx": "^2.1.1",
     "lucide-react": "^0.454.0",

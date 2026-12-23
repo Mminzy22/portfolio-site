@@ -57,3 +57,25 @@ test("Kickytime 내용", () => {
   expect(p.gallery).toHaveLength(4)
   expect(p.projectInfo.githubUrl).toBe("https://github.com/next-engineer/next-kickytime-server")
 })
+
+test("AInfo 내용", () => {
+  const p = getProjectBySlug("ainfo")!
+  const { featured, more } = p.caseStudy!.troubleshooting!
+  expect(featured).toHaveLength(3)
+  expect(more).toHaveLength(14)
+  const text = JSON.stringify(more)
+  for (const n of ["01", "02", "03", "06", "06-2", "08", "09", "10", "10-1"]) {
+    expect(text).toContain(`/images/projects/project1/trouble${n}.png`)
+  }
+  expect(more.filter(({ remaining }) => remaining === "해결을 확인하지 못했습니다.")).toHaveLength(2)
+  expect(more.flatMap(({ steps }) => steps.map(({ body }) => body)).join("\n")).toContain("(\\d{3})\\s*▶▶")
+  expect(Object.keys(p.features!)).toEqual(["회원", "챗봇", "공공 데이터 연동", "메일", "결제"])
+  expect(p.gallery).toHaveLength(3)
+})
+
+test("면접 챗봇은 기록된 트러블슈팅이 없다", () => {
+  const p = getProjectBySlug("technical-interview")!
+  expect(p.caseStudy!.troubleshooting).toBeUndefined()
+  expect(p.caseStudy!.intro).toContain("Pinecone")
+  expect(p.gallery).toHaveLength(3)
+})

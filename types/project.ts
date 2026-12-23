@@ -1,19 +1,6 @@
 import type { DiagramId } from "@/data/diagrams.generated"
 import type { CaseStudy } from "@/types/case-study"
 
-// 트러블슈팅 항목 인터페이스
-export interface TroubleshootingItem {
-  id: number
-  category: string
-  title: string
-  content: string
-  discoveryDate: string
-  resolutionDate: string
-  codeBlock?: string
-  image?: string
-  video?: string
-}
-
 // 프로젝트 인터페이스
 export interface Project {
   id: number
@@ -22,7 +9,6 @@ export interface Project {
   title: string
   shortTitle?: string // 기술 스택에 쓸 짧은 이름
   description: string
-  longDescription?: string
   technologies: string[]
   features?:
     | string[]
@@ -43,6 +29,5 @@ export interface Project {
     githubUrl?: string
     demoUrl?: string
   }
-  troubleshooting?: TroubleshootingItem[]
-  caseStudy?: CaseStudy
+  caseStudy: CaseStudy
 }

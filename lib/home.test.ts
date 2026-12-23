@@ -13,6 +13,7 @@ function makeProject(id: number, extra: Partial<Project> = {}, info: Partial<Pro
     features: [],
     image: `/img/${id}.png`,
     gallery: [],
+    caseStudy: { facts: [] },
     projectInfo: { type: "Backend", period: "2025.08.01 - 2025.08.17", role: "팀장, 백엔드 개발", ...info },
     ...extra,
   }

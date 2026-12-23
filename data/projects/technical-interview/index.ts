@@ -6,8 +6,6 @@ const project: Project = {
   kind: "personal",
   title: "개발자 모의 기술 면접 AI 챗봇",
   description: "개발자를 대상으로 기술 면접을 시뮬레이션하는 AI 챗봇",
-  longDescription:
-    "AI 기반 대화형 챗봇을 개발하는 프로젝트입니다. LangChain과 Pinecone을 활용한 RAG(Retrieval-Augmented Generation) 모델로 주어진 문서를 참고해 면접 질문을 생성하고 답변을 평가합니다.",
   featured: true,
   keyTech: ["LangChain", "Pinecone", "PostgreSQL"],
   technologies: ["Python", "Streamlit", "Pinecone", "PostgreSQL", "LangChain", "LangGraph"],
@@ -31,7 +29,11 @@ const project: Project = {
     githubUrl: "https://github.com/Mminzy22/DevPilot-Backend",
     demoUrl: "https://www.youtube.com/watch?v=Vx48Bgsf3qQ&ab_channel=shincc6500",
   },
-  troubleshooting: [],
+  caseStudy: {
+    facts: ["RDB 설계 및 구현"],
+    intro:
+      "AI 기반 대화형 챗봇을 개발하는 프로젝트입니다. LangChain과 Pinecone을 활용한 RAG(Retrieval-Augmented Generation) 모델로 주어진 문서를 참고해 면접 질문을 생성하고 답변을 평가합니다.",
+  },
 }
 
 export default project
