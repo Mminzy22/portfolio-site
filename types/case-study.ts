@@ -67,7 +67,8 @@ export interface CaseStudy {
   notice?: string
   intro?: string
   changes?: { lead: string; items: Change[] }
-  flow?: { lead: string; diagram: DiagramId }
+  /** detail: 간단한 흐름 그림 아래에 붙이는 자세한 구성도 이미지 */
+  flow?: { lead: string; diagram: DiagramId; detail?: { title: string; lead: string; image: string } }
   parts?: { lead: string; items: Part[] }
   decisions?: { lead: string; items: Decision[] }
   troubleshooting?: { featured: TroubleshootingCase[]; more: TroubleshootingCase[] }

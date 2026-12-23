@@ -97,6 +97,13 @@ test("AIOps 상세", () => {
   expect(new Set(ids).size).toBe(ids.length)
 })
 
+test("자세한 구성도는 실제 화면이 아니라 전체 흐름에 나온다", () => {
+  const body = render(getProjectBySlug("kickytime")!)
+  expect(body.querySelector("#flow h3")!.textContent).toBe("전체 AWS 구성")
+  expect(body.querySelector('#flow button[aria-label="Kickytime 전체 AWS 구성 크게 보기"]')).not.toBeNull()
+  expect(body.querySelectorAll("#overview button")).toHaveLength(4)
+})
+
 test("시작과 끝이 같은 달이면 기간을 한 번만 적는다", () => {
   const info = (period: string) => ({ projectInfo: { type: "AI", period, role: "개인" } })
   expect(render(makeProject({ facts: [] }, info("2025.02 - 2025.02"))).textContent).toContain("AI2025.02프로젝트")

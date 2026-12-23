@@ -55,6 +55,8 @@ test("Kickytime 내용", () => {
   expect(JSON.stringify(p.features)).not.toContain("Blue/Green")
   expect(c.intro).toContain("멀티 AZ VPC-ALB-ECS/EC2-RDS")
   expect(p.gallery).toHaveLength(4)
+  expect(p.gallery!.join()).not.toContain("architecture")
+  expect(c.flow!.detail!.image).toContain("kickytime_architecture")
   expect(p.projectInfo.githubUrl).toBe("https://github.com/next-engineer/next-kickytime-server")
 })
 

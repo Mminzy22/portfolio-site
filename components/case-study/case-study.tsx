@@ -21,6 +21,21 @@ interface Section {
   content: ReactNode
 }
 
+function Flow({ diagram, detail, title }: NonNullable<Project["caseStudy"]["flow"]> & { title: string }) {
+  return (
+    <>
+      <Diagram id={diagram} />
+      {detail && (
+        <div className="pf-case-blueprint">
+          <h3>{detail.title}</h3>
+          <p>{detail.lead}</p>
+          <ProjectGallery images={[detail.image]} title={`${title} ${detail.title}`} wide />
+        </div>
+      )}
+    </>
+  )
+}
+
 /** 있는 구역만 순서대로. 구역 순서를 바꾸려면 여기만 고치면 됨 */
 function getSections({ title, gallery, features, caseStudy }: Project): Section[] {
   const { changes, flow, parts, decisions, troubleshooting, results, limits, nextStep, related } = caseStudy
@@ -39,7 +54,7 @@ function getSections({ title, gallery, features, caseStudy }: Project): Section[
         lead: "누르면 크게 볼 수 있습니다.",
         content: <ProjectGallery images={gallery} title={title} />,
       },
-    flow && { id: "flow", title: "전체 흐름", lead: flow.lead, content: <Diagram id={flow.diagram} /> },
+    flow && { id: "flow", title: "전체 흐름", lead: flow.lead, content: <Flow {...flow} title={title} /> },
     parts &&
       parts.items.length > 0 && {
         id: "parts",

@@ -930,6 +930,13 @@
     letter-spacing: -0.01em;
     color: var(--pf-fg);
   }
+  /* 흐름 그림 아래의 자세한 구성도 */
+  .pf-case-blueprint {
+    margin-top: 48px;
+  }
+  .pf-case-blueprint > p {
+    margin: 6px 0 16px;
+  }
   .pf-case-pick {
     margin-top: 8px;
     color: var(--pf-fg);

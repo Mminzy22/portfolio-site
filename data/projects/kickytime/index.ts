@@ -65,7 +65,7 @@ const project: Project = {
   },
   image: "/images/projects/project3/kickytime_main.png",
   gallery: [
-    "/images/projects/project3/kickytime_architecture.png",
+    "/images/projects/project3/kickytime_main.png",
     "/images/projects/project3/kickytime_sing-up.png",
     "/images/projects/project3/kickytime_all_match.png",
     "/images/projects/project3/kickytime_my.png"
@@ -81,7 +81,15 @@ const project: Project = {
     facts: ["팀 프로젝트", "팀장", "백엔드 개발", "클라우드 인프라", "CI/CD"],
     intro:
       "풋살 매칭 서비스로, Spring Boot 기반 백엔드와 React 프론트엔드를 AWS 클라우드 환경에 배포했습니다. 멀티 AZ VPC-ALB-ECS/EC2-RDS 3티어 아키텍처를 설계하고 AWS Cognito로 인증을 처리했습니다. GitHub Actions→ECR→ECS/EC2로 이어지는 CI/CD 파이프라인을 구축했습니다. 프론트엔드는 S3+CloudFront로 정적 호스팅하고 백엔드는 ECS Fargate와 EC2를 혼용하여 운영합니다.",
-    flow: { lead: "경로에 따라 EC2와 ECS로 나눠 보내고, 서버와 DB는 외부에 열지 않습니다.", diagram: "kickytime/flow" },
+    flow: {
+      lead: "경로에 따라 EC2와 ECS로 나눠 보내고, 서버와 DB는 외부에 열지 않습니다.",
+      diagram: "kickytime/flow",
+      detail: {
+        title: "전체 AWS 구성",
+        lead: "프로젝트 때 그린 설계도입니다. 가용 영역, NAT Gateway, Auto Scaling까지 담았고, 누르면 크게 볼 수 있습니다.",
+        image: "/images/projects/project3/kickytime_architecture.png",
+      },
+    },
     decisions: { lead: "인프라를 어떻게 나눴고, 지금 다시 만든다면 무엇을 바꿀지 적었습니다.", items: decisions },
     troubleshooting: { featured, more },
   },

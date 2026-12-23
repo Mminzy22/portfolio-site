@@ -10,9 +10,10 @@ interface ProjectImageProps {
   fit?: "cover" | "contain"
   // 첫 화면에 바로 보이는 이미지만 true로 (먼저 불러옴)
   priority?: boolean
+  sizes?: string
 }
 
-export default function ProjectImage({ src, alt, fill = true, fit = "cover", priority = false }: ProjectImageProps) {
+export default function ProjectImage({ src, alt, fill = true, fit = "cover", priority = false, sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" }: ProjectImageProps) {
   const [imgSrc, setImgSrc] = useState(src)
   const [isError, setIsError] = useState(false)
 
@@ -31,7 +32,7 @@ export default function ProjectImage({ src, alt, fill = true, fit = "cover", pri
         fill
         className={fit === "contain" ? "object-contain" : "object-cover"}
         onError={handleError}
-        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+        sizes={sizes}
         priority={priority}
       />
     )
