@@ -18,14 +18,14 @@ const project: Project = {
   thumbnail: "document-rag-platform/thumb",
   keyTech: ["FastAPI", "LightRAG", "pgvector"],
   projectInfo: {
-    type: "회사 프로젝트",
+    type: "실무 프로젝트",
     period: "2026.11 - 진행 중",
-    role: "회사 프로젝트",
-    roleShort: "회사 프로젝트",
+    role: "실무 프로젝트",
+    roleShort: "실무 프로젝트",
   },
   caseStudy: {
     facts: ["팀 프로젝트", "신규 구축"],
-    notice: "회사 프로젝트라 코드와 실제 화면은 공개하지 않습니다.",
+    notice: "실무 프로젝트라 코드와 실제 화면은 공개하지 않습니다.",
     changes: { lead: "전에 쓰던 사내 RAG 챗의 문서 처리 방식, 그리고 첫 평가 방식과 비교했습니다.", items: changes },
     flow: { lead: "사람이 승인한 결과만 적재합니다.", diagram: "document-rag-platform/flow" },
     parts: { lead: "답변의 품질을 정하는 네 부분입니다. 단계마다 규칙과 LLM 중 누가 하는지도 적었습니다.", items: parts },

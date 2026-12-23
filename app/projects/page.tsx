@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/site"
 
 export const metadata = pageMetadata({
   title: `프로젝트 | ${profile.name}`,
-  description: "회사 프로젝트, 개인·팀 프로젝트, 논문과 발표",
+  description: "실무 프로젝트, 개인·팀 프로젝트, 논문과 발표",
   path: "/projects",
 })
 
@@ -18,7 +18,7 @@ export default function ProjectsPage() {
   const all = getAllProjects()
   const { company, personal } = groupProjects(all)
   const groups = [
-    { id: "company", title: "회사 프로젝트", items: company },
+    { id: "company", title: "실무 프로젝트", items: company },
     { id: "personal", title: "개인·팀 프로젝트", items: personal },
   ].filter(({ items }) => items.length > 0)
 

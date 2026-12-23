@@ -15,7 +15,7 @@ test("목록과 대표의 순서", () => {
   expect(getFeaturedProjects(getAllProjects()).map((p) => p.slug)).toEqual(["aiops-agent", "document-rag-platform", "kickytime"])
 })
 
-test("회사와 개인·팀 프로젝트로 나눈다", () => {
+test("실무와 개인·팀 프로젝트로 나눈다", () => {
   const { company, personal } = groupProjects(getAllProjects())
   expect(company).toHaveLength(3)
   expect(personal).toHaveLength(3)

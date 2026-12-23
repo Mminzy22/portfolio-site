@@ -16,14 +16,14 @@ const project: Project = {
   thumbnail: "aiops-agent/thumb",
   keyTech: ["LangGraph", "FastAPI", "MCP"],
   projectInfo: {
-    type: "회사 프로젝트",
+    type: "실무 프로젝트",
     period: "2026.03 - 2026.11",
-    role: "회사 프로젝트",
-    roleShort: "회사 프로젝트",
+    role: "실무 프로젝트",
+    roleShort: "실무 프로젝트",
   },
   caseStudy: {
     facts: ["팀 프로젝트", "신규 구축"],
-    notice: "회사 프로젝트라 코드와 실제 화면은 공개하지 않습니다.",
+    notice: "실무 프로젝트라 코드와 실제 화면은 공개하지 않습니다.",
     changes: { lead: "일하는 방식과 에이전트의 구조가 어떻게 바뀌었는지 나눠 적었습니다.", items: changes },
     flow: { lead: "조치는 사람이 승인해야 다음으로 넘어갑니다.", diagram: "aiops-agent/flow" },
     decisions: { lead: "무엇을 골랐고, 왜 그렇게 했는지 적었습니다.", items: decisions },
