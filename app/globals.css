@@ -55,8 +55,21 @@
     --pf-fg: #10161d;
     --pf-fg-dim: #2f3842;
     --pf-fg-mute: #3a434d;
-    --pf-accent: 212 29% 23%;
-    --pf-accent-soft: 212 29% 23% / 0.12;
+    --pf-accent: 348.8 59.8% 35.1%;
+    --pf-accent-soft: 348.8 59.8% 35.1% / 0.12;
+
+    /* 구역 바탕과 다이어그램 색 (diagrams/README.md) */
+    --pf-band: #c3cad3;
+    --pf-panel: #e9edf1;
+    --pf-d-paper: var(--pf-bg);
+    --pf-d-node: #ffffff;
+    --pf-d-lane: #e0e5ea;
+    --pf-d-muted: #2f3842;
+    --pf-d-soft: #3a434d;
+    --pf-d-rule: rgba(20, 28, 38, 0.36);
+    --pf-d-line: rgba(20, 28, 38, 0.18);
+    --pf-d-accent: #8f2438;
+    --pf-d-tint: rgba(143, 36, 56, 0.09);
     --pf-glow-rgb: 235, 245, 255;
     --pf-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   }
@@ -104,8 +117,19 @@
     --pf-fg: #eef3f8;
     --pf-fg-dim: #9ba7b4;
     --pf-fg-mute: #87929f;
-    --pf-accent: 209 69% 90%;
-    --pf-accent-soft: 209 69% 90% / 0.14;
+    --pf-accent: 354.7 63.6% 72%;
+    --pf-accent-soft: 354.7 63.6% 72% / 0.14;
+    --pf-band: #121821;
+    --pf-panel: #1a222d;
+    --pf-d-paper: var(--pf-bg);
+    --pf-d-node: #283341;
+    --pf-d-lane: #1a222d;
+    --pf-d-muted: #a9b4c0;
+    --pf-d-soft: #99a5b2;
+    --pf-d-rule: rgba(214, 230, 245, 0.3);
+    --pf-d-line: rgba(214, 230, 245, 0.14);
+    --pf-d-accent: #e58a92;
+    --pf-d-tint: rgba(229, 138, 146, 0.14);
     --pf-glow-rgb: 235, 245, 255;
   }
 
@@ -658,6 +682,56 @@
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: baseline;
       gap: 24px;
+    }
+  }
+}
+
+/* 구역 바탕과 다이어그램 */
+@layer components {
+  .pf-band {
+    background: var(--pf-band);
+    --pf-d-paper: var(--pf-band);
+  }
+  .pf-panel {
+    background: var(--pf-panel);
+    --pf-d-paper: var(--pf-panel);
+  }
+  .pf-dia svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: inherit;
+  }
+  .pf-dia > [data-variant="base"] {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .pf-dia > [data-variant="mid"],
+  .pf-dia > [data-variant="wide"] {
+    display: none;
+  }
+  @media (min-width: 800px) {
+    .pf-dia[data-has="base wide"] > [data-variant="base"] {
+      display: none;
+    }
+    .pf-dia[data-has="base wide"] > [data-variant="wide"] {
+      display: block;
+    }
+  }
+  @media (min-width: 704px) {
+    .pf-dia[data-has="base mid wide"] > [data-variant="base"] {
+      display: none;
+    }
+    .pf-dia[data-has="base mid wide"] > [data-variant="mid"] {
+      display: block;
+    }
+  }
+  @media (min-width: 1000px) {
+    .pf-dia[data-has="base mid wide"] > [data-variant="mid"] {
+      display: none;
+    }
+    .pf-dia[data-has="base mid wide"] > [data-variant="wide"] {
+      display: block;
     }
   }
 }

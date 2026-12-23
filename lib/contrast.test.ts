@@ -55,3 +55,17 @@ describe("글자 대비 4.5:1", () => {
     expect(ratio(hex(token(dark, hintToken)), peak)).toBeGreaterThanOrEqual(4.5)
   })
 })
+
+describe("상세 화면과 그림의 글자 대비 4.5:1", () => {
+  const cases = [
+    ["라이트", light],
+    ["다크", dark],
+  ].flatMap(([mode, src]) =>
+    ["--pf-fg", "--pf-d-muted", "--pf-d-soft", "--pf-d-accent"].flatMap((text) =>
+      ["--pf-bg", "--pf-band", "--pf-panel", "--pf-d-node", "--pf-d-lane"].map((bg) => [mode, text, bg, src] as const),
+    ),
+  )
+  it.each(cases)("%s: %s / %s", (_, text, bg, src) => {
+    expect(ratio(hex(token(src, text)), hex(token(src, bg)))).toBeGreaterThanOrEqual(4.5)
+  })
+})
