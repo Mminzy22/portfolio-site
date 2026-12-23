@@ -26,7 +26,7 @@ export function buildDesignSystem(root) {
   const values = {
     CSS: read("app/globals.css"),
     FONTS: font("Inter", "inter.woff2") + font("JetBrains Mono", "jetbrains-mono.woff2"),
-    FAVICON: data("public/favicon.ico", "image/x-icon"),
+    FAVICON: data("app/icon.svg", "image/svg+xml"),
     OG: data("public/og.png", "image/png"),
     THUMB: diagram("aiops-agent", "thumb"),
     DIAGRAM: diagram("aiops-agent", "growing-rules"),

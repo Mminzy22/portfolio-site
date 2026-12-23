@@ -10,7 +10,8 @@
 
 ## 로고
 
-- 기호 없이 "Minji Park" 글자만 씁니다. Inter 600, 자간 -0.025em입니다.
+- 화면에서는 기호 없이 "Minji Park" 글자만 씁니다. Inter 600, 자간 -0.025em입니다.
+- 브라우저 탭에는 끝점이 분홍색인 M 아이콘을 씁니다. 원본은 `app/icon.svg`이고, 고치면 `public/favicon.ico`와 `app/apple-icon.png`도 같은 모양으로 바꿉니다. 점을 가운데에 두면 얼굴처럼 보이므로 끝에만 둡니다.
 
 ## 색
 
