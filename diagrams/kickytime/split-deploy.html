@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>빌드는 한 번, 배포는 따로</title></head><body><svg viewBox="0 0 320 304" role="img" aria-labelledby="kickytime-split-deploy-title kickytime-split-deploy-desc" xmlns="http://www.w3.org/2000/svg"><title id="kickytime-split-deploy-title">빌드는 한 번, 배포는 따로</title><desc id="kickytime-split-deploy-desc">GitHub Actions가 이미지를 한 번 빌드해 ECR에 올리면 ECS와 EC2 배포가 따로 시작된다.</desc><defs><marker id="kickytime-split-deploy-muted" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f3842"/></marker><marker id="kickytime-split-deploy-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8f2438"/></marker></defs>
+<path d="M160,56 L160,88" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-split-deploy-muted)"/>
+<path d="M88,112 L72,112 Q64,112 64,120 L64,168" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-split-deploy-muted)"/>
+<path d="M232,112 L248,112 Q256,112 256,120 L256,168" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-split-deploy-muted)"/>
+<path d="M64,216 L64,248" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-split-deploy-muted)"/>
+<path d="M256,216 L256,248" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-split-deploy-muted)"/>
+<rect x="88" y="8" width="144" height="48" rx="4" fill="#d5dae0"/><rect x="88" y="8" width="144" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="160.0" y="29.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">이미지 빌드</text>
+<text x="160.0" y="46.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">GitHub Actions</text>
+<rect x="88" y="88" width="144" height="48" rx="4" fill="#d5dae0"/><rect x="88" y="88" width="144" height="48" rx="4" fill="rgba(143,36,56,0.09)" stroke="#8f2438" stroke-width="1"/>
+<text x="160.0" y="109.0" fill="#8f2438" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">이미지 저장</text>
+<text x="160.0" y="126.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">ECR</text>
+<rect x="8" y="168" width="144" height="48" rx="4" fill="#d5dae0"/><rect x="8" y="168" width="144" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="80.0" y="189.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">ECS 배포</text>
+<text x="80.0" y="206.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">차례로 교체</text>
+<rect x="168" y="168" width="144" height="48" rx="4" fill="#d5dae0"/><rect x="168" y="168" width="144" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="240.0" y="189.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">EC2 배포</text>
+<text x="240.0" y="206.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">SSM으로 명령</text>
+<rect x="8" y="248" width="144" height="48" rx="4" fill="#d5dae0"/><rect x="8" y="248" width="144" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="80.0" y="276.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">안정될 때까지 대기</text>
+<rect x="168" y="248" width="144" height="48" rx="4" fill="#d5dae0"/><rect x="168" y="248" width="144" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="240.0" y="276.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">새 컨테이너 실행</text>
+</svg></body></html>

@@ -44,3 +44,16 @@ test("시뮬레이터 내용", () => {
   expect(c.limits).toHaveLength(3)
   expect(c.nextStep).toContain("모델 학습")
 })
+
+test("Kickytime 내용", () => {
+  const p = getProjectBySlug("kickytime")!
+  const c = p.caseStudy!
+  expect(c.changes).toBeUndefined()
+  expect(c.decisions!.items).toHaveLength(3)
+  expect(c.troubleshooting!.featured).toHaveLength(2)
+  expect(c.troubleshooting!.more).toHaveLength(2)
+  expect(JSON.stringify(p.features)).not.toContain("Blue/Green")
+  expect(c.intro).toContain("멀티 AZ VPC-ALB-ECS/EC2-RDS")
+  expect(p.gallery).toHaveLength(4)
+  expect(p.projectInfo.githubUrl).toBe("https://github.com/next-engineer/next-kickytime-server")
+})
