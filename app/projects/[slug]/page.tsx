@@ -1,15 +1,30 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 import { CaseStudyView } from "@/components/case-study/case-study"
 import ProjectNav from "@/components/project-detail/project-nav"
+import { profile } from "@/data/profile"
 import { getAllProjects, getProjectBySlug } from "@/data/projects"
+import { pageMetadata } from "@/lib/site"
 
 export function generateStaticParams() {
   return getAllProjects().map((project) => ({ slug: project.slug }))
 }
 
-export default async function Project({ params }: { params: Promise<{ slug: string }> }) {
+type Props = { params: Promise<{ slug: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const project = getProjectBySlug((await params).slug)
+  if (!project) return {}
+  return pageMetadata({
+    title: `${project.title} | ${profile.name}`,
+    description: project.description,
+    path: `/projects/${project.slug}`,
+  })
+}
+
+export default async function Project({ params }: Props) {
   const { slug } = await params
   const project = getProjectBySlug(slug)
 

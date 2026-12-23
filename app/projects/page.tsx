@@ -1,13 +1,17 @@
 import ProjectRow from "@/components/project-row"
 import PublicationList from "@/components/publication-list"
 import SiteFooter from "@/components/sections/site-footer"
+import { profile } from "@/data/profile"
 import { getAllProjects } from "@/data/projects"
 import { publications } from "@/data/publications"
 import { groupProjects, toProjectRow } from "@/lib/home"
+import { pageMetadata } from "@/lib/site"
 
-export const metadata = {
-  title: "프로젝트 | 박민지",
-}
+export const metadata = pageMetadata({
+  title: `프로젝트 | ${profile.name}`,
+  description: "회사 프로젝트, 개인·팀 프로젝트, 논문과 발표",
+  path: "/projects",
+})
 
 // 모든 프로젝트 (docs/design-system.md 9절 "모든 프로젝트 페이지"). 대표 표시와 상관없이 전부
 export default function ProjectsPage() {

@@ -1,9 +1,12 @@
 import type React from "react"
+import type { Metadata } from "next"
 import "@/app/globals.css"
 import { Inter, JetBrains_Mono } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import Header from "@/components/header"
 import PageEffects from "@/components/page-effects"
+import { profile } from "@/data/profile"
+import { SITE_URL, pageMetadata } from "@/lib/site"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -17,9 +20,9 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 })
 
-export const metadata = {
-  title: "박민지 | Backend · DevOps/Infra · AI",
-  description: "안정적인 백엔드와 클라우드 운영을 설계하고, AI 기반 서비스 흐름을 구현하는 개발자",
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({ title: `${profile.name} | ${profile.role}`, description: profile.heroIntro.join(" "), path: "/" }),
 }
 
 export default function RootLayout({
