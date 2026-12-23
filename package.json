@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "diagrams": "node scripts/build-diagrams.mjs"
+    "diagrams": "node scripts/build-diagrams.mjs",
+    "design-system": "node scripts/build-design-system.mjs"
   },
   "dependencies": {
     "@radix-ui/react-tabs": "^1.1.2",

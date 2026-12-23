@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>디자인 시스템 - Minji Park</title>
+<link rel="icon" href="{{FAVICON}}">
+<style>{{FONTS}}</style>
+<style>
+/* 사이트와 같은 순서로 레이어를 쌓고, Tailwind 기본 초기화를 대신함 */
+@layer reset, base, components, utilities;
+@layer reset {
+  *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+  ul, ol { list-style: none; } a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; cursor: pointer; }
+  img, svg { display: block; max-width: 100%; } table { border-collapse: collapse; }
+  h1, h2, h3, h4 { font: inherit; }
+}
+:root { --font-inter: "Inter"; }
+</style>
+<style>
+{{CSS}}</style>
+<style>
+/* 이 문서의 틀. 견본은 모두 사이트의 pf- 클래스와 변수를 그대로 씀 */
+body { font-size: 15px; line-height: 1.7; word-break: keep-all; overflow-x: clip; }
+.ds-top { position: sticky; top: 0; z-index: 50; background: var(--pf-bg); border-bottom: 1px solid var(--pf-border); }
+.ds-top > div, .ds-shell { max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+.ds-top > div { height: 56px; display: flex; align-items: center; justify-content: space-between; }
+.ds-mark { font-size: 16px; font-weight: 600; letter-spacing: -.025em; }
+.ds-toc { position: sticky; top: 57px; z-index: 40; margin: 0 -20px; padding: 0 20px; background: var(--pf-bg); border-bottom: 1px solid var(--pf-border); }
+.ds-toc ul { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+.ds-toc a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; font-size: 14px; color: var(--pf-fg-dim); }
+.ds-toc a:hover, .ds-toc a[aria-current] { color: var(--pf-fg); }
+.ds-toc a[aria-current] { font-weight: 600; box-shadow: inset 0 -2px hsl(var(--pf-accent)); }
+.ds-intro { padding: 48px 0 56px; }
+.ds-intro h1 { font-size: 40px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+.ds-intro p { margin-top: 12px; max-width: 42em; color: var(--pf-fg-dim); }
+.ds-sec { padding: 48px 0 56px; border-top: 2px solid var(--pf-border-2); scroll-margin-top: 102px; }
+.ds-sec > h2 { font-size: 30px; font-weight: 700; letter-spacing: -.03em; line-height: 1.25; }
+.ds-sec > h2 + p { margin-top: 8px; max-width: 44em; color: var(--pf-fg-dim); }
+.ds-sec h3 { margin: 40px 0 14px; font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+.ds-note { margin-top: 12px; font-size: 14px; color: var(--pf-fg-dim); max-width: 48em; }
+.ds-cap { font-size: 13px; color: var(--pf-fg-dim); }
+code, .ds-code { font-family: var(--pf-mono); font-size: 12.5px; }
+.ds-two { display: grid; gap: 16px; margin-top: 28px; }
+.ds-two > * { min-width: 0; }
+.ds-box { background: var(--pf-panel); border-radius: var(--pf-r); padding: 24px 20px; }
+.ds-scroll { overflow-x: auto; }
+.ds-table { width: 100%; font-size: 14px; }
+.ds-table th { text-align: left; font-size: 13px; font-weight: 600; color: var(--pf-fg-dim); padding: 0 16px 8px 0; white-space: nowrap; }
+.ds-table code { white-space: nowrap; }
+.ds-table td { padding: 10px 16px 10px 0; border-top: 1px solid var(--pf-border); vertical-align: middle; }
+/* 한 화면에 두 모드를 함께 보임. 값은 스크립트가 globals.css에서 읽어 넣음 */
+[data-mode] { color: var(--pf-fg); }
+.ds-stack { background: var(--pf-bg); border: 1px solid var(--pf-border-2); border-radius: var(--pf-r); padding: 20px 16px 16px; }
+.ds-stack > p:first-child { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
+.ds-layer { padding: 14px; border-radius: var(--pf-r); }
+.ds-layer > div { margin-top: 12px; }
+.ds-layer p { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; font-size: 14px; font-weight: 600; }
+.ds-layer p code { font-weight: 400; color: var(--pf-d-muted); }
+.ds-ink { display: grid; gap: 12px; margin-top: 18px; }
+.ds-ink > div { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: baseline; }
+.ds-ink b { font-size: 18px; font-weight: 600; }
+.ds-ink code { color: var(--pf-d-muted); }
+.ds-accent { display: flex; justify-content: space-between; align-items: end; gap: 12px; min-height: 104px; margin-top: 18px; padding: 14px; border-radius: var(--pf-r); background: hsl(var(--pf-accent)); color: var(--pf-bg); font-weight: 700; }
+.ds-all { margin-top: 32px; border-block: 1px solid var(--pf-border-2); }
+.ds-all summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 16px; font-weight: 600; cursor: pointer; list-style: none; }
+.ds-all summary::-webkit-details-marker { display: none; }
+.ds-all summary::after { content: "펼치기"; font-size: 14px; font-weight: 500; color: var(--pf-fg-dim); }
+.ds-all[open] summary::after { content: "접기"; }
+.ds-all > div { padding: 12px 0 20px; }
+.ds-chip { display: inline-block; width: 44px; height: 28px; border-radius: var(--pf-r); border: 1px solid var(--pf-border-2); vertical-align: middle; background-color: var(--pf-bg); }
+.ds-val { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.ds-ratio td, .ds-ratio th { padding: 0; }
+.ds-ratio td { border: 0; }
+.ds-ratio th { padding: 6px 10px 6px 0; }
+.ds-ratio td > div { padding: 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ds-type > div { display: grid; gap: 4px; padding: 20px 0; border-top: 1px solid var(--pf-border); }
+.ds-type > div > :last-child { min-width: 0; overflow-wrap: anywhere; }
+.ds-space { display: grid; gap: 10px; }
+.ds-space li { display: grid; grid-template-columns: 44px 100px 1fr; align-items: center; gap: 12px; font-size: 14px; }
+.ds-space i { display: block; height: 16px; background: hsl(var(--pf-accent)); }
+.ds-wide { position: relative; height: 40px; margin-top: 10px; background: var(--pf-band); border-radius: var(--pf-r); }
+.ds-wide > span { position: absolute; inset: 0 auto 0 0; display: flex; align-items: center; padding: 0 12px; font-size: 13px; background: var(--pf-d-node); border-radius: var(--pf-r); white-space: nowrap; }
+.ds-states { display: flex; flex-wrap: wrap; gap: 20px 28px; }
+.ds-states > div { display: grid; gap: 8px; justify-items: start; }
+.ds-hover { background: var(--pf-surface-2) !important; border-color: var(--pf-border-2) !important; }
+.ds-focus { outline: 2px solid hsl(var(--pf-accent)); outline-offset: 2px; }
+.ds-pairs { display: grid; gap: 16px; }
+.ds-pairs article { border: 1px solid var(--pf-border-2); border-radius: var(--pf-r); overflow: hidden; }
+.ds-pairs article > div { display: grid; place-items: center; min-height: 116px; padding: 16px; background: var(--pf-bg); }
+.ds-pairs article > p { padding: 12px 16px; border-top: 1px solid var(--pf-border-2); font-size: 14px; color: var(--pf-fg-dim); background: var(--pf-band); }
+.ds-pairs article > p b { color: var(--pf-fg); }
+.ds-sky { position: relative; overflow: hidden; margin-top: 28px; border-radius: var(--pf-r); background: var(--pf-sky); }
+.ds-sky > div:last-child { position: relative; padding: 44px 20px; }
+.ds-logo { display: grid; place-items: center; min-height: 168px; background: var(--pf-bg); border: 1px solid var(--pf-border-2); border-radius: var(--pf-r); }
+.ds-logo span { font-size: 32px; font-weight: 600; letter-spacing: -.025em; }
+.ds-demo { margin-top: 0; }
+.ds-demo .pf-case-nav { position: static; }
+.ds-key { display: grid; gap: 14px; }
+.ds-key li { display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: center; font-size: 14px; }
+.ds-key i { display: block; height: 36px; border-radius: var(--pf-r); }
+.ds-move { display: grid; gap: 16px; }
+.ds-move > div { min-height: 88px; display: grid; place-items: center; }
+@media (min-width: 704px) {
+  .ds-two { grid-template-columns: 1fr 1fr; }
+  .ds-pairs { grid-template-columns: 1fr 1fr; }
+  .ds-type > div { grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; }
+  .ds-box { padding: 28px; }
+  .ds-stack { padding: 24px; }
+  .ds-sky > div:last-child { padding: 64px 40px; }
+  .ds-move { grid-template-columns: 1fr 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+  .ds-top > div, .ds-shell { padding: 0 28px; }
+  .ds-shell { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 56px; }
+  .ds-toc { align-self: start; margin: 0; padding: 48px 0 0; border: 0; }
+  .ds-toc ul { display: grid; gap: 0; overflow: visible; }
+  .ds-toc a { min-height: 36px; padding-left: 14px; box-shadow: inset 1px 0 var(--pf-border-2); }
+  .ds-toc a[aria-current] { box-shadow: inset 3px 0 hsl(var(--pf-accent)); }
+  .ds-sec { padding: 64px 0 80px; scroll-margin-top: 57px; }
+  .ds-intro { padding: 48px 0 64px; }
+  .ds-intro h1 { font-size: 48px; }
+  .ds-sec > h2 { font-size: 36px; }
+}
+</style>
+</head>
+<body>
+<header class="ds-top"><div>
+  <span class="ds-mark">Minji Park</span>
+  <button class="pf-btn" id="mode" type="button">밝게 보기</button>
+</div></header>
+
+<div class="ds-shell">
+<nav class="ds-toc" aria-label="목차"><ul>
+  <li><a href="#logo">로고</a></li><li><a href="#color">색</a></li><li><a href="#type">글자</a></li>
+  <li><a href="#space">간격과 폭</a></li><li><a href="#control">버튼과 메뉴</a></li><li><a href="#list">목록과 카드</a></li>
+  <li><a href="#case">프로젝트 상세</a></li><li><a href="#diagram">그림</a></li><li><a href="#motion">움직임</a></li>
+</ul></nav>
+
+<main>
+<div class="ds-intro">
+  <h1>디자인 시스템</h1>
+  <p>포트폴리오 사이트의 색, 글자, 부품을 실제 모습으로 모았습니다. 견본의 색과 모양은 사이트가 쓰는 <code>app/globals.css</code>에서 그대로 가져옵니다. 쓰는 규칙은 <code>docs/design-system.md</code>에 있습니다.</p>
+</div>
+
+<section class="ds-sec" id="logo">
+  <h2>로고</h2>
+  <p>따로 그린 기호 없이 이름만 씁니다. Inter 600, 자간 -0.025em, 헤더에서는 16px입니다.</p>
+  <div class="ds-two">
+    <div class="ds-logo" data-mode="dark"><span>Minji Park</span></div>
+    <div class="ds-logo" data-mode="light"><span>Minji Park</span></div>
+  </div>
+  <div class="ds-two">
+    <div><h3>공유 이미지</h3><img src="{{OG}}" alt="공유 이미지. 어두운 바탕에 AI 에이전트, 백엔드, 인프라와 박민지라고 적혀 있음" width="1200" height="630" style="border:1px solid var(--pf-border-2);border-radius:4px;height:auto"></div>
+    <div><h3>브라우저 탭 아이콘</h3><div class="ds-box" style="display:flex;gap:24px;align-items:center"><img src="{{FAVICON}}" width="48" height="48" alt="브라우저 탭 아이콘"><p class="ds-cap">브라우저 탭과 즐겨찾기에 보입니다.</p></div></div>
+  </div>
+</section>
+
+<section class="ds-sec" id="color">
+  <h2>색</h2>
+  <p>차가운 회색 위에 강조색은 겨울 열매 하나만 씁니다. 바탕은 네 단계로 나눠서 선을 많이 긋지 않아도 구역이 구분됩니다.</p>
+  <div class="ds-two" id="stacks"></div>
+
+  <h3>글자 대비</h3>
+  <p class="ds-note" style="margin:0 0 16px">칸마다 실제 글자색과 바탕색을 썼습니다. 숫자는 이 화면에서 바로 계산한 값이고 모두 4.5 이상이어야 합니다.</p>
+  <div class="ds-two" id="ratios" style="margin-top:0"></div>
+
+  <details class="ds-all"><summary>전체 색 변수 <span id="count"></span></summary>
+  <div class="ds-scroll"><table class="ds-table"><thead><tr><th>변수</th><th>다크 "얼음 밤"</th><th>라이트 "안개 낮"</th><th>쓰는 곳</th></tr></thead><tbody id="tokens"></tbody></table></div></details>
+
+  <h3>첫 화면의 빛</h3>
+  <p class="ds-note" style="margin:0">번지는 빛은 첫 화면 바탕과 네트워크 그래프에만 씁니다. 카드, 버튼, 글자는 빛나지 않습니다.</p>
+  <div class="ds-sky">
+    <div class="pf-home-halo"></div><div class="pf-frost"></div>
+    <div><p class="pf-home-role">AI 에이전트 · 백엔드 · 인프라</p><p class="pf-home-name">박민지</p>
+    <div class="pf-home-links"><button class="pf-btn pf-btn-primary" type="button">{{MAIL}} Email</button><button class="pf-btn" type="button">{{GITHUB}} GitHub</button></div></div>
+  </div>
+
+  <h3>강조색 쓰기</h3>
+  <div class="ds-pairs">
+    <article><div><p style="font-weight:700;color:hsl(var(--pf-accent))">To-Be</p></div><p><b>이렇게</b> 바뀐 핵심, 역할, 링크처럼 한 화면에 한두 곳만 씁니다.</p></article>
+    <article><div><span class="pf-btn" style="background:hsl(var(--pf-accent));color:var(--pf-bg);border-color:transparent">Email</span></div><p><b>쓰지 않기</b> 버튼 바탕이나 오류 표시. 붉은색이라 경고로 읽힐 수 있습니다.</p></article>
+  </div>
+</section>
+
+<section class="ds-sec" id="type">
+  <h2>글자</h2>
+  <p>본문은 Inter와 기기의 한글 고딕, 코드는 JetBrains Mono입니다. 화면 폭에 따라 크기가 바뀌고, 아래 견본도 함께 바뀝니다.</p>
+  <div class="ds-type" style="margin-top:28px">
+    <div><span class="ds-cap">이름<br>40 / 48 / 56 / 76px · 700</span><p class="pf-home-name" style="margin:0">박민지</p></div>
+    <div><span class="ds-cap">메인 구역 제목<br>28 / 32 / 36 / 40px · 700</span><p class="pf-section-title">협업 경험</p></div>
+    <div class="pf-case" style="font-size:inherit"><span class="ds-cap">상세 구역 제목<br>32 / 38 / 44 / 54px · 700</span><h2>트러블슈팅</h2></div>
+    <div><span class="ds-cap">목록 제목<br>16 / 18 / 18 / 21px · 600</span><p class="pf-row-title" style="margin:0">AIOps 에이전트</p></div>
+    <div><span class="ds-cap">본문<br>15 / 15 / 16 / 18px · 400 · 줄 간격 1.7</span><p class="pf-home-lead" style="margin:0">운영자가 자연어로 물으면 알람, 지표, 로그, 서버 상태를 조회해 답하고, 승인받은 조치만 실행합니다.</p></div>
+    <div><span class="ds-cap">보조 정보<br>12px · 400</span><p class="pf-row-meta">2026.03–11 · 회사 프로젝트</p></div>
+    <div><span class="ds-cap">코드<br>JetBrains Mono</span><p class="ds-code">npm run diagrams</p></div>
+  </div>
+  <p class="ds-note">크기는 휴대폰, 태블릿, PC, 큰 PC 순서입니다. 고정폭 글꼴은 코드에만 쓰고 제목이나 태그에는 쓰지 않습니다.</p>
+</section>
+
+<section class="ds-sec" id="space">
+  <h2>간격과 폭</h2>
+  <p>막대 길이가 실제 간격입니다.</p>
+  <div class="ds-two">
+    <div class="ds-box"><ul class="ds-space">
+      <li><b>8</b><i style="width:8px"></i><span>버튼 사이</span></li>
+      <li><b>12</b><i style="width:12px"></i><span>글 묶음 사이</span></li>
+      <li><b>16</b><i style="width:16px"></i><span>판 사이</span></li>
+      <li><b>20</b><i style="width:20px"></i><span>휴대폰 좌우 여백</span></li>
+      <li><b>28</b><i style="width:28px"></i><span>PC 좌우 여백, 판 안쪽</span></li>
+      <li><b>56</b><i style="width:56px"></i><span>헤더 높이, 두 단 사이</span></li>
+      <li><b>88</b><i style="width:88px"></i><span>PC 상세 구역 위쪽</span></li>
+    </ul></div>
+    <div class="ds-box">
+      <p style="font-weight:600">내용 폭</p>
+      <div class="ds-wide"><span style="width:86.1%">기본 1240px</span></div>
+      <div class="ds-wide"><span style="width:100%">폭 1600px부터 1440px</span></div>
+      <p style="font-weight:600;margin-top:24px">배치가 바뀌는 폭</p>
+      <table class="ds-table" style="margin-top:8px"><tbody>
+        <tr><td>704px</td><td>태블릿, 펼친 폴더블</td></tr>
+        <tr><td>1024px</td><td>노트북, PC</td></tr>
+        <tr><td>1600px</td><td>큰 모니터</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <h3>모서리와 선</h3>
+  <div class="ds-pairs">
+    <article><div><div class="pf-card" style="width:180px;padding:20px">4px, 1px 선</div></div><p><b>이렇게</b> 모서리는 어디서나 4px이고 경계는 바탕색이나 1px 선으로 나눕니다.</p></article>
+    <article><div><div style="width:180px;padding:20px;border-radius:24px;background:var(--pf-panel);box-shadow:0 12px 32px rgba(0,0,0,.35)">둥근 카드와 그림자</div></div><p><b>쓰지 않기</b> 알약 모양, 크게 둥근 모서리, 카드 그림자.</p></article>
+  </div>
+</section>
+
+<section class="ds-sec" id="control">
+  <h2>버튼과 메뉴</h2>
+  <p>주 버튼은 한 화면에 하나만 둡니다. 직접 누르거나 Tab 키로 옮겨 볼 수 있습니다.</p>
+  <h3>주 버튼과 보조 버튼</h3>
+  <div class="ds-states">
+    <div><button class="pf-btn pf-btn-primary" type="button">{{MAIL}} Email</button><span class="ds-cap">주 버튼</span></div>
+    <div><button class="pf-btn" type="button">{{GITHUB}} GitHub</button><span class="ds-cap">보조 버튼</span></div>
+    <div><span class="pf-btn ds-hover">{{GITHUB}} GitHub</span><span class="ds-cap">마우스를 올림</span></div>
+    <div><span class="pf-btn ds-focus">{{GITHUB}} GitHub</span><span class="ds-cap">키보드로 선택</span></div>
+    <div><button class="pf-icon-btn" type="button" aria-label="메뉴 열기">{{MENU}}</button><span class="ds-cap">아이콘 버튼 36px</span></div>
+  </div>
+  <h3>상세 화면 목차</h3>
+  <div class="pf-case ds-demo"><nav class="pf-case-nav" aria-label="목차 견본"><ul><li><a href="#control" aria-current="true">바뀐 점</a></li><li><a href="#control">전체 흐름</a></li><li><a href="#control">주요 결정</a></li><li><a href="#control">트러블슈팅</a></li><li><a href="#control">한계와 개선 계획</a></li></ul></nav></div>
+  <h3>탭</h3>
+  <div class="pf-case ds-demo"><div class="pf-case-parts"><div role="tablist" aria-label="탭 견본" style="margin:0"><button type="button" role="tab" data-state="active" aria-selected="true">파싱</button><button type="button" role="tab" aria-selected="false">청커</button><button type="button" role="tab" aria-selected="false">적재</button><button type="button" role="tab" aria-selected="false">평가</button></div></div></div>
+</section>
+
+<section class="ds-sec" id="list">
+  <h2>목록과 카드</h2>
+  <p>프로젝트는 카드를 나열하지 않고 한 줄씩 둡니다. 줄 전체가 링크이고 마우스를 올리면 그림의 테두리만 진해집니다.</p>
+  <h3>프로젝트 줄</h3>
+  <a href="#list" class="pf-row pf-row--plain"><div class="pf-row-thumb"><div class="pf-dia" data-has="base" aria-hidden="true"><div data-variant="base">{{THUMB}}</div></div></div><div><div class="pf-row-meta">2026.03–11 · 회사 프로젝트</div><p class="pf-row-title">AIOps 에이전트</p><p class="pf-row-desc">운영자가 자연어로 물으면 알람, 지표, 로그, 서버 상태를 조회해 답하고, 승인받은 조치만 실행합니다.</p><div class="pf-row-tags"><span class="pf-dots"><span>LangGraph</span><span>FastAPI</span><span>MCP</span></span></div></div></a>
+  <h3>카드</h3>
+  <div class="pf-card" style="max-width:420px;padding:24px"><p style="font-weight:600">연락처</p><p class="ds-cap" style="margin-top:4px">소개, 협업, 연락처에 씁니다. 그림자 없이 1px 선만 둡니다.</p></div>
+</section>
+
+<section class="ds-sec" id="case">
+  <h2>프로젝트 상세</h2>
+  <p>구역마다 모양이 다르고 바탕색을 번갈아 깝니다. 아래는 AIOps 에이전트 페이지의 내용입니다.</p>
+  <h3>As-Is와 To-Be</h3>
+  <div class="pf-case ds-demo"><div class="pf-case-changes"><article>
+    <div class="pf-case-pair" style="margin:0"><div class="pf-case-asis"><p class="pf-case-cap">As-Is <span>첫 버전</span></p><p class="pf-case-side-summary">Elasticsearch 한 곳만 조회</p><ul class="pf-case-points"><li>모든 대상에 같은 인덱스와 필드를 사용</li></ul></div>
+    {{ARROW}}
+    <div class="pf-case-tobe pf-panel"><p class="pf-case-cap">To-Be</p><p class="pf-case-side-summary">대상에 맞는 로그 저장소를 선택</p><ul class="pf-case-points"><li>Kubernetes와 OpenStack 로그는 OpenSearch에서 조회</li><li>그 밖의 장비 로그는 Elasticsearch에서 조회</li></ul></div></div>
+    <p class="pf-case-gain"><b>달라진 점</b> 로그가 두 저장소에 나뉘어 있어도 한 번의 질문으로 조회합니다.</p>
+  </article></div></div>
+  <h3>트러블슈팅 목록</h3>
+  <div class="pf-case ds-demo"><div class="pf-case-more" style="padding:0;border:0"><ul style="margin:0"><li><details><summary><span class="pf-case-cat">진단</span><span class="pf-case-title"><b>고칠수록 진단 규칙이 늘어남</b><span>원인을 잘못 짚을 때마다 판정 기준과 단계를 더했고, 하나를 고치면 다른 조건을 또 손봐야 했습니다.</span></span><i aria-hidden="true"></i></summary><div class="pf-case-detail"><dl class="pf-case-steps"><div><dt>다시 나눈 기준</dt><dd>상황마다 달라지는 판단은 LLM에, 어기면 안 되는 조건은 코드에 맡겼습니다.</dd></div></dl><p class="pf-case-remaining" style="margin:0"><b>남은 점</b> 어떤 조회를 고르는지가 모델에 따라 달라집니다.</p></div></details></li></ul></div></div>
+  <h3>한계와 개선 계획</h3>
+  <div class="pf-case ds-demo"><div class="pf-case-rows"><article class="pf-panel"><div><p class="pf-case-key">한계</p><p style="color:var(--pf-fg);font-weight:600">서버를 한 번에 한 대만 진단함</p></div><div><p class="pf-case-key">지금의 영향</p><p>여러 서버에 걸친 장애는 서버마다 나눠 물어야 합니다.</p></div><div><p class="pf-case-key">개선 계획</p><p>서버별 진단을 동시에 실행한 뒤 결과를 합칩니다.</p></div></article></div></div>
+</section>
+
+<section class="ds-sec" id="diagram">
+  <h2>그림</h2>
+  <p>그림도 사이트의 색 변수를 써서 모드를 바꾸면 함께 바뀝니다. 글자는 화면에서 12px 이상이어야 합니다.</p>
+  <div class="ds-two">
+    <div class="ds-box pf-panel"><div class="pf-dia" data-has="base"><div data-variant="base">{{DIAGRAM}}</div></div></div>
+    <div class="ds-box" style="background:var(--pf-bg);border:1px solid var(--pf-border-2)"><ul class="ds-key">
+      <li><i style="background:var(--pf-d-node);border:1px solid var(--pf-d-rule)"></i><span><b>상자</b><br>보통 단계나 시스템</span></li>
+      <li><i style="background:var(--pf-d-tint);border:1px solid var(--pf-d-accent)"></i><span><b>강조 상자</b><br>그림마다 가장 중요한 한두 곳</span></li>
+      <li><i style="border:1px dashed var(--pf-d-muted)"></i><span><b>점선</b><br>손으로 하던 일이나 일어날 수 있는 일</span></li>
+      <li><i style="background:var(--pf-d-lane)"></i><span><b>묶음 바탕</b><br>같은 곳에서 일어나는 단계</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="ds-sec" id="motion">
+  <h2>움직임</h2>
+  <p>색이 바뀌거나 짧게 떠오르는 정도만 움직입니다. 기기에서 움직임 줄이기를 켜면 모두 멈춥니다.</p>
+  <div class="ds-move" style="margin-top:28px">
+    <div class="ds-box"><div class="ds-states"><button class="pf-btn" type="button">마우스 올려 보기</button></div><span class="ds-cap">색 변화 200ms</span></div>
+    <div class="ds-box"><p id="reveal" style="font-weight:600">스크롤하면 떠오름</p><span class="ds-cap">12px 이동, 350ms</span></div>
+    <div class="ds-box"><button class="pf-btn" type="button" id="replay">떠오르기 다시 보기</button><span class="ds-cap">가운데 견본이 다시 움직임</span></div>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+const root = document.documentElement, $ = (id) => document.getElementById(id)
+// [변수, 쓰는 곳]
+const TOKENS = [
+  ["--pf-bg", "페이지 바탕"], ["--pf-bg-2", "그림 자리, 코드 바탕"], ["--pf-band", "번갈아 까는 띠 바탕"], ["--pf-panel", "내용을 담는 판"],
+  ["--pf-surface", "카드와 버튼 바탕"], ["--pf-surface-2", "마우스를 올린 버튼, 선택한 메뉴"], ["--pf-row", "첫 화면 프로젝트 줄"],
+  ["--pf-border", "기본 선"], ["--pf-border-2", "진한 선"], ["--pf-fg", "제목, 주 버튼"], ["--pf-fg-dim", "본문"], ["--pf-fg-mute", "기간 같은 보조 정보"],
+  ["--pf-accent", "역할, 링크, 포커스"], ["--pf-accent-soft", "강조색을 옅게 깐 바탕"],
+  ["--pf-d-node", "그림 상자, 판 안의 상자"], ["--pf-d-lane", "그림의 묶음 바탕"], ["--pf-d-muted", "상세 화면 본문, 그림 글자"], ["--pf-d-soft", "상세 화면 보조 글자"],
+  ["--pf-d-rule", "그림 테두리"], ["--pf-d-line", "그림의 옅은 선"], ["--pf-d-accent", "그림 강조"], ["--pf-d-tint", "그림 강조 바탕"],
+]
+const MODES = { dark: '다크 "얼음 밤"', light: '라이트 "안개 낮"' }
+const extra = ["--pf-sky", "--pf-halo", "--pf-d-paper"]
+// globals.css의 값을 모드마다 읽음
+const values = {}
+for (const mode of ["light", "dark"]) {
+  root.classList.toggle("dark", mode === "dark")
+  const css = getComputedStyle(root)
+  values[mode] = Object.fromEntries([...TOKENS.map(([n]) => n), ...extra].map((n) => [n, css.getPropertyValue(n).trim()]))
+}
+const paint = (n, v) => (n.startsWith("--pf-accent") ? `hsl(${v})` : v)
+const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((s) => (s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0)
+const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05) }
+
+$("stacks").innerHTML = Object.entries(MODES).map(([m, label]) => {
+  const v = values[m]
+  const layer = (n, name, inner = "") => `<div class="ds-layer" style="background:var(${n})"><p>${name}<code>${v[n]}</code></p>${inner}</div>`
+  const ink = (n, name) => `<div style="color:var(${n})"><b>${name}</b><code>${v[n]}</code></div>`
+  return `<div class="ds-stack" data-mode="${m}"><p>${label}</p>
+    <p style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:12px">페이지<code style="font-weight:400;color:var(--pf-d-muted)">${v["--pf-bg"]}</code></p>
+    ${layer("--pf-band", "띠", `<div>${layer("--pf-panel", "판", `<div>${layer("--pf-d-node", "상자")}</div>`)}</div>`)}
+    <div class="ds-accent"><span>겨울 열매</span><code>${v["--pf-d-accent"]}</code></div>
+    <div class="ds-ink">${ink("--pf-fg", "제목")}${ink("--pf-fg-dim", "본문")}${ink("--pf-fg-mute", "보조 정보")}</div></div>`
+}).join("")
+
+const BGS = [["--pf-bg", "페이지"], ["--pf-band", "띠"], ["--pf-panel", "판"], ["--pf-d-node", "상자"]]
+const INKS = [["--pf-fg", "제목"], ["--pf-d-muted", "본문"], ["--pf-d-soft", "보조"], ["--pf-d-accent", "강조"]]
+$("ratios").innerHTML = Object.entries(MODES).map(([m, label]) => `<div class="ds-scroll"><table class="ds-table ds-ratio"><thead><tr><th>${m === "dark" ? "다크" : "라이트"}</th>${BGS.map(([, n]) => `<th>${n}</th>`).join("")}</tr></thead><tbody>${INKS.map(([ink, name]) =>
+  `<tr><th>${name}</th>${BGS.map(([bg]) => { const r = ratio(values[m][ink], values[m][bg]); return `<td><div style="background:${values[m][bg]};color:${values[m][ink]}">${r.toFixed(1)}${r < 4.5 ? " 부족" : ""}</div></td>` }).join("")}</tr>`).join("")}</tbody></table></div>`).join("")
+
+$("count").parentNode.firstChild.textContent = `전체 색 변수 ${TOKENS.length}개`
+$("tokens").innerHTML = TOKENS.map(([n, use]) => `<tr><td><code>${n}</code></td>${["dark", "light"].map((m) => { const c = paint(n, values[m][n]); return `<td><span class="ds-val"><span class="ds-chip" data-mode="${m}" style="background-image:linear-gradient(${c},${c})"></span><code>${values[m][n]}</code></span></td>` }).join("")}<td>${use}</td></tr>`).join("")
+
+for (const el of document.querySelectorAll("[data-mode]")) for (const [n, v] of Object.entries(values[el.dataset.mode])) el.style.setProperty(n, v)
+
+$("mode").onclick = () => { $("mode").textContent = root.classList.toggle("dark") ? "밝게 보기" : "어둡게 보기" }
+$("replay").onclick = () => $("reveal").animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 350, easing: "cubic-bezier(.2,.7,.2,1)" })
+
+// 지금 보는 구역을 목차에 표시
+const links = [...document.querySelectorAll(".ds-toc a")], secs = links.map((a) => document.querySelector(a.hash))
+const mark = () => {
+  const end = innerHeight + scrollY >= root.scrollHeight - 2
+  const at = end ? secs.length - 1 : secs.findLastIndex((s) => s.getBoundingClientRect().top < innerHeight * 0.3)
+  links.forEach((a, i) => (i === at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")))
+}
+addEventListener("scroll", mark, { passive: true }); mark()
+</script>
+</body>
+</html>

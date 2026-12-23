@@ -27,6 +27,7 @@ npm run dev
 | `npm run typecheck` | 타입 검사. 없는 그림 이름도 찾음 |
 | `npm run build` | 배포용 빌드 |
 | `npm run diagrams` | `diagrams/`의 그림을 사이트에서 쓰는 파일로 변환 |
+| `npm run design-system` | `docs/design-system.html`을 지금 스타일로 다시 만듦 |
 
 ## 폴더
 
@@ -40,7 +41,7 @@ data/                 프로필, 이력, 기술 스택, 논문
 diagrams/<이름>/      그림 원본
 lib/                  화면에서 쓰는 함수
 types/                데이터 형식
-scripts/              그림 변환 스크립트
+scripts/              그림 변환, 디자인 시스템 페이지 생성
 docs/                 디자인 시스템
 ```
 
@@ -48,7 +49,7 @@ docs/                 디자인 시스템
 
 글은 모두 `data/`에 있고 프로젝트 하나가 폴더 하나입니다. 결정이나 트러블슈팅은 파일을 하나 만들고 같은 폴더의 `index.ts`에 이름을 넣으면 화면에 나옵니다. 이름을 빼면 사라집니다. 순서도 여기서 바꿉니다.
 
-그림을 넣거나 고치는 방법은 [diagrams/README.md](diagrams/README.md), 색과 글자 같은 화면 규칙은 [docs/design-system.md](docs/design-system.md)에 있습니다.
+그림을 넣거나 고치는 방법은 [diagrams/README.md](diagrams/README.md), 색과 글자 같은 화면 규칙은 [docs/design-system.md](docs/design-system.md)에 있습니다. 색과 부품의 실제 모습은 `docs/design-system.html`을 브라우저로 열면 볼 수 있습니다.
 
 ## 만든 방법
 
