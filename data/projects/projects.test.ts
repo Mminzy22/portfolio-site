@@ -21,3 +21,15 @@ test("AIOps 내용", () => {
   expect(c.troubleshooting!.more).toHaveLength(7)
   expect(c.limits).toHaveLength(3)
 })
+
+test("문서 RAG 내용", () => {
+  const c = getProjectBySlug("document-rag-platform")!.caseStudy!
+  expect(c.changes!.items).toHaveLength(4)
+  expect(c.parts!.items.map(({ title }) => title)).toEqual(["파싱", "청커", "적재", "평가"])
+  expect(c.decisions!.items).toHaveLength(4)
+  expect(c.troubleshooting!.featured).toHaveLength(4)
+  expect(c.troubleshooting!.more).toHaveLength(9)
+  expect(c.results).toHaveLength(4)
+  expect(c.limits).toHaveLength(2)
+  expect(c.nextStep).toBe("폐쇄망 쿠버네티스 배포 준비 중")
+})

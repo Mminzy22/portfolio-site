@@ -1,5 +1,6 @@
 import type { Project } from "@/types/project"
 import aiopsAgent from "./aiops-agent"
+import documentRagPlatform from "./document-rag-platform"
 import aiNlpSystem from "./ainfo"
 import technicalInterview from "./technical-interview"
 import kickytime from "./kickytime"
@@ -7,6 +8,7 @@ import kickytime from "./kickytime"
 // 모든 프로젝트 데이터를 배열로 내보냅니다
 export const projects: Project[] = [
   aiopsAgent,
+  documentRagPlatform,
   kickytime,
   aiNlpSystem,
   technicalInterview,
