@@ -67,7 +67,13 @@ export default function NetworkField({ className }: NetworkFieldProps) {
     const camera = new THREE.PerspectiveCamera(45, w() / h(), 0.1, 100)
     camera.position.set(0, 0, 8)
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
+    // WebGL을 쓸 수 없는 브라우저에서는 장식인 배경만 생략
+    let renderer: THREE.WebGLRenderer
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
+    } catch {
+      return
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6))
     renderer.setSize(w(), h())
     mount.appendChild(renderer.domElement)
