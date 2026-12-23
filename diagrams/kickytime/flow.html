@@ -1,59 +1,49 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><title>요청이 서버에 닿기까지</title></head><body><svg viewBox="0 0 320 712" role="img" aria-labelledby="kickytime-flow-title kickytime-flow-desc" xmlns="http://www.w3.org/2000/svg"><title id="kickytime-flow-title">요청이 서버에 닿기까지</title><desc id="kickytime-flow-desc">CloudFront가 화면은 S3에서, API는 퍼블릭 서브넷의 ALB로 보낸다. ALB는 매칭 API를 EC2로, 나머지를 ECS로 나누고, 앱 서버만 RDS에 연결한다. 앱 서버는 VPC 엔드포인트로 AWS 서비스를 쓰고 운영자는 SSM으로 접속한다.</desc><defs><marker id="kickytime-flow-muted" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f3842"/></marker></defs>
-<rect x="0" y="244" width="320" height="360" rx="4" fill="#e0e5ea"/>
-<rect x="8" y="276" width="304" height="88" rx="4" fill="#e9edf1" stroke="rgba(20,28,38,0.18)" stroke-width="1"/>
-<rect x="8" y="380" width="304" height="216" rx="4" fill="#e9edf1" stroke="rgba(20,28,38,0.18)" stroke-width="1"/>
-<rect x="16" y="412" width="288" height="92" rx="4" fill="none" stroke="rgba(20,28,38,0.36)" stroke-width="1" stroke-dasharray="4,3"/>
-<path d="M128,32 L192,32" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
-<path d="M68,56 L68,88" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
-<path d="M68,136 L68,168" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
-<path d="M128,192 L192,192" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
-<path d="M68,216 L68,224 Q68,232 76,232 L152,232 Q160,232 160,240 L160,304" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
-<path d="M140,352 L140,364 Q140,372 132,372 L98,372 Q90,372 90,380 L90,444" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
-<path d="M180,352 L180,364 Q180,372 188,372 L222,372 Q230,372 230,380 L230,444" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
-<path d="M90,504 L90,536" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
-<path d="M230,504 L230,536" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
-<path d="M230,584 L230,640" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
-<path d="M116,672 L148,672" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
-<text x="16" y="266" fill="#10161d" font-size="13" font-weight="700" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="start">VPC</text>
-<text x="16" y="296" fill="#10161d" font-size="12" font-weight="700" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="start">퍼블릭 서브넷</text>
-<text x="160" y="401" fill="#10161d" font-size="12" font-weight="700" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">프라이빗 서브넷</text>
-<text x="160" y="432" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">앱 서버 · 8080</text>
-<rect x="8" y="8" width="120" height="48" rx="4" fill="#d5dae0"/><rect x="8" y="8" width="120" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="68" y="27.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">사용자</text>
-<text x="68" y="44.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">브라우저</text>
-<rect x="192" y="8" width="120" height="48" rx="4" fill="#d5dae0"/><rect x="192" y="8" width="120" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="252" y="27.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">Cognito</text>
-<text x="252" y="44.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">회원가입·로그인</text>
-<rect x="8" y="88" width="120" height="48" rx="4" fill="#d5dae0"/><rect x="8" y="88" width="120" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="68" y="107.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">Route 53</text>
-<text x="68" y="124.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">도메인 연결</text>
-<rect x="8" y="168" width="120" height="48" rx="4" fill="#d5dae0"/><rect x="8" y="168" width="120" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="68" y="187.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">CloudFront</text>
-<text x="68" y="204.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">요청을 나눔</text>
-<rect x="192" y="168" width="120" height="48" rx="4" fill="#d5dae0"/><rect x="192" y="168" width="120" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="252" y="187.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">S3</text>
-<text x="252" y="204.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">화면 파일</text>
-<rect x="100" y="304" width="120" height="48" rx="4" fill="#d5dae0"/><rect x="100" y="304" width="120" height="48" rx="4" fill="rgba(143,36,56,0.09)" stroke="#8f2438" stroke-width="1"/>
-<text x="160" y="323.5" fill="#8f2438" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">ALB</text>
-<text x="160" y="340.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">경로로 나눔</text>
-<rect x="28" y="444" width="124" height="48" rx="4" fill="#d5dae0"/><rect x="28" y="444" width="124" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="90" y="463.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">EC2</text>
-<text x="90" y="480.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">매칭 API</text>
-<rect x="168" y="444" width="124" height="48" rx="4" fill="#d5dae0"/><rect x="168" y="444" width="124" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="230" y="463.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">ECS Fargate</text>
-<text x="230" y="480.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">나머지 API</text>
-<rect x="28" y="536" width="124" height="48" rx="4" fill="#d5dae0"/><rect x="28" y="536" width="124" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="90" y="555.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">RDS</text>
-<text x="90" y="572.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">PostgreSQL · 5432</text>
-<rect x="168" y="536" width="124" height="48" rx="4" fill="#d5dae0"/><rect x="168" y="536" width="124" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="230" y="555.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">VPC 엔드포인트</text>
-<text x="230" y="572.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">내부 경로</text>
-<rect x="8" y="648" width="108" height="48" rx="4" fill="#d5dae0"/><rect x="8" y="648" width="108" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="62" y="667.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">운영자</text>
-<text x="62" y="684.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">SSM으로 접속</text>
-<rect x="148" y="640" width="164" height="64" rx="4" fill="#d5dae0"/><rect x="148" y="640" width="164" height="64" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="230" y="659" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">AWS 서비스</text>
-<text x="230" y="676" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">ECR · KMS · SSM</text>
-<text x="230" y="693" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">Secrets Manager · Logs</text>
+<html lang="ko"><head><meta charset="utf-8"><title>경기에 참여하기까지</title></head><body><svg viewBox="0 0 320 520" role="img" aria-labelledby="kickytime-flow-title kickytime-flow-desc" xmlns="http://www.w3.org/2000/svg"><title id="kickytime-flow-title">경기에 참여하기까지</title><desc id="kickytime-flow-desc">사용자가 Cognito에서 로그인해 토큰을 받으면 ECS가 토큰을 검증하고 회원 정보를 조회해 저장한다. 참여를 신청하면 EC2가 토큰을 검증하고, 모집 중인지와 이미 신청했는지 확인한 뒤 참가자를 저장한다. 정원이 차면 경기를 마감한다.</desc><defs><marker id="kickytime-flow-muted" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f3842"/></marker></defs>
+<rect x="0" y="0" width="320" height="252" rx="4" fill="#e0e5ea"/>
+<rect x="0" y="268" width="320" height="252" rx="4" fill="#e0e5ea"/>
+<path d="M148,64 L172,64" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
+<path d="M240,88 L240,116" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
+<path d="M172,140 L148,140" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
+<path d="M80,164 L80,192" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
+<path d="M148,332 L172,332" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
+<path d="M240,356 L240,384" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
+<path d="M172,408 L148,408" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
+<path d="M80,432 L80,460" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
+<path d="M240,432 L240,460" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#kickytime-flow-muted)"/>
+<text x="12" y="24" fill="#10161d" font-size="13" font-weight="700" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="start">1. 로그인 (ECS)</text>
+<text x="12" y="292" fill="#10161d" font-size="13" font-weight="700" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="start">2. 경기 참여 (EC2)</text>
+<rect x="12" y="40" width="136" height="48" rx="4" fill="#d5dae0"/><rect x="12" y="40" width="136" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="80" y="59.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">로그인</text>
+<text x="80" y="76.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">Cognito 화면</text>
+<rect x="172" y="40" width="136" height="48" rx="4" fill="#d5dae0"/><rect x="172" y="40" width="136" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="240" y="59.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">토큰 발급</text>
+<text x="240" y="76.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">Cognito</text>
+<rect x="172" y="116" width="136" height="48" rx="4" fill="#d5dae0"/><rect x="172" y="116" width="136" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="240" y="135.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">회원 확인 요청</text>
+<text x="240" y="152.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">ALB가 ECS로</text>
+<rect x="12" y="116" width="136" height="48" rx="4" fill="#d5dae0"/><rect x="12" y="116" width="136" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="80" y="135.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">회원 정보 조회</text>
+<text x="80" y="152.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">토큰 검증 뒤</text>
+<rect x="12" y="192" width="136" height="48" rx="4" fill="#d5dae0"/><rect x="12" y="192" width="136" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="80" y="211.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">회원 저장</text>
+<text x="80" y="228.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">RDS</text>
+<rect x="12" y="308" width="136" height="48" rx="4" fill="#d5dae0"/><rect x="12" y="308" width="136" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="80" y="327.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">참여 신청</text>
+<text x="80" y="344.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">ALB가 EC2로</text>
+<rect x="172" y="308" width="136" height="48" rx="4" fill="#d5dae0"/><rect x="172" y="308" width="136" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="240" y="327.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">토큰 검증</text>
+<text x="240" y="344.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">로그인한 회원만</text>
+<rect x="172" y="384" width="136" height="48" rx="4" fill="#d5dae0"/><rect x="172" y="384" width="136" height="48" rx="4" fill="rgba(143,36,56,0.09)" stroke="#8f2438" stroke-width="1"/>
+<text x="240" y="403.5" fill="#8f2438" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">신청 확인</text>
+<text x="240" y="420.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">모집 중 · 중복</text>
+<rect x="12" y="384" width="136" height="48" rx="4" fill="#d5dae0"/><rect x="12" y="384" width="136" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="80" y="403.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">참가자 저장</text>
+<text x="80" y="420.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">RDS</text>
+<rect x="12" y="460" width="136" height="48" rx="4" fill="#d5dae0"/><rect x="12" y="460" width="136" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="80" y="479.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">경기 마감</text>
+<text x="80" y="496.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">정원이 차면</text>
+<rect x="172" y="460" width="136" height="48" rx="4" fill="#d5dae0"/><rect x="172" y="460" width="136" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="240" y="479.5" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">신청 거절</text>
+<text x="240" y="496.5" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">마감 또는 중복</text>
 </svg></body></html>
