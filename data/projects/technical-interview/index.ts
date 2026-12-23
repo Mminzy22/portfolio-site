@@ -6,7 +6,6 @@ const project: Project = {
   kind: "personal",
   title: "개발자 모의 기술 면접 AI 챗봇",
   description: "개발자를 대상으로 기술 면접을 시뮬레이션하는 AI 챗봇",
-  featured: true,
   keyTech: ["LangChain", "Pinecone", "PostgreSQL"],
   technologies: ["Python", "Streamlit", "Pinecone", "PostgreSQL", "LangChain", "LangGraph"],
   features: [

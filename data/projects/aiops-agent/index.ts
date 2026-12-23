@@ -12,6 +12,8 @@ const project: Project = {
   shortTitle: "AIOps",
   description: "운영자가 자연어로 물으면 알람, 지표, 로그, 서버 상태를 조회해 답하고, 승인받은 조치만 실행합니다.",
   technologies: ["Python", "LangGraph", "FastAPI", "MCP", "Elasticsearch", "OpenSearch", "Druid", "LangSmith", "Phoenix"],
+  featured: true,
+  thumbnail: "aiops-agent/thumb",
   keyTech: ["LangGraph", "FastAPI", "MCP"],
   projectInfo: {
     type: "회사 프로젝트",

@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { Diagram } from "@/components/case-study/diagram"
 import ProjectImage from "@/components/project-image"
 import type { ProjectRowData } from "@/lib/home"
 
@@ -14,7 +15,7 @@ export default function ProjectRow({ row, variant, priority = false }: ProjectRo
   return (
     <Link href={row.href} className={variant === "page" ? "pf-row pf-row--plain" : "pf-row"}>
       <div className="pf-row-thumb">
-        <ProjectImage src={row.image} alt="" priority={priority} />
+        {row.thumbnail ? <Diagram id={row.thumbnail} decorative /> : <ProjectImage src={row.image} alt="" priority={priority} />}
       </div>
       <div>
         <div className="pf-row-meta">{row.meta}</div>

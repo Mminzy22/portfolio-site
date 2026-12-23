@@ -1,3 +1,4 @@
+import type { DiagramId } from "@/data/diagrams.generated"
 import type { Project } from "@/types/project"
 
 // 첫 화면에 보여 줄 대표 프로젝트 수
@@ -19,12 +20,21 @@ export function getFeaturedProjects(projects: Project[], max = FEATURED_MAX): Pr
   return [...featured, ...rest].slice(0, max)
 }
 
+// 목록 화면의 묶음
+export function groupProjects(projects: Project[]): { company: Project[]; personal: Project[] } {
+  return {
+    company: projects.filter(({ kind }) => kind === "company"),
+    personal: projects.filter(({ kind }) => kind === "personal"),
+  }
+}
+
 export type ProjectRowData = {
   slug: string
   href: string
   title: string
   description: string
   image: string
+  thumbnail?: DiagramId // 있으면 사진 대신 보여 줌
   meta: string
   tech: string[]
 }
@@ -38,6 +48,7 @@ export function toProjectRow(project: Project): ProjectRowData {
     title: project.title,
     description: project.description,
     image: project.image ?? "/placeholder.svg",
+    thumbnail: project.thumbnail,
     meta: `${formatPeriodShort(period)} · ${roleShort ?? role}`,
     tech: (project.keyTech ?? project.technologies).slice(0, 3),
   }

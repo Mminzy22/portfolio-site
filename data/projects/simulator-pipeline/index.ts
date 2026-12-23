@@ -13,6 +13,7 @@ const project: Project = {
   shortTitle: "시뮬레이터",
   description: "실행마다 구성이 달라지는 원전 시뮬레이터 시계열을 검증해 HDFS와 Hive에 적재합니다.",
   technologies: ["Python", "Redis", "Kafka", "HDFS", "Hive", "Parquet"],
+  thumbnail: "simulator-pipeline/thumb",
   keyTech: ["Kafka", "HDFS", "Hive"],
   projectInfo: {
     type: "회사 프로젝트",

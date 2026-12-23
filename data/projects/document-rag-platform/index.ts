@@ -14,6 +14,8 @@ const project: Project = {
   shortTitle: "문서 RAG",
   description: "문서 파싱부터 GraphRAG 적재, 검색·답변, 평가까지 한 흐름으로 잇는 사내 플랫폼입니다.",
   technologies: ["Python", "FastAPI", "LangGraph", "LightRAG", "MinerU", "pgvector", "OpenSearch", "Ragas"],
+  featured: true,
+  thumbnail: "document-rag-platform/thumb",
   keyTech: ["FastAPI", "LightRAG", "pgvector"],
   projectInfo: {
     type: "회사 프로젝트",

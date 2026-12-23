@@ -7,7 +7,6 @@ const project: Project = {
   kind: "personal",
   title: "AInfo",
   description: "개인 맞춤형 공공서비스 추천 AI 챗봇",
-  featured: true,
   keyTech: ["Django", "Celery", "CrewAI"],
   technologies: [
     "Python",
