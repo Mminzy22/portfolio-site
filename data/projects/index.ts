@@ -2,6 +2,7 @@ import type { Project } from "@/types/project"
 import aiopsAgent from "./aiops-agent"
 import documentRagPlatform from "./document-rag-platform"
 import aiNlpSystem from "./ainfo"
+import simulatorPipeline from "./simulator-pipeline"
 import technicalInterview from "./technical-interview"
 import kickytime from "./kickytime"
 
@@ -9,6 +10,7 @@ import kickytime from "./kickytime"
 export const projects: Project[] = [
   aiopsAgent,
   documentRagPlatform,
+  simulatorPipeline,
   kickytime,
   aiNlpSystem,
   technicalInterview,

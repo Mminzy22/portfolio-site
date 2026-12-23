@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>적재가 실패해도 수집과 전송은 계속된다</title></head><body><svg viewBox="0 0 320 196" role="img" aria-labelledby="simulator-pipeline-split-stages-title simulator-pipeline-split-stages-desc" xmlns="http://www.w3.org/2000/svg"><title id="simulator-pipeline-split-stages-title">적재가 실패해도 수집과 전송은 계속된다</title><desc id="simulator-pipeline-split-stages-desc">적재가 실패하면 간격을 늘려 다시 시도하고, 그동안 수집과 Kafka 전송은 멈추지 않는다.</desc><defs><marker id="simulator-pipeline-split-stages-muted" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f3842"/></marker><marker id="simulator-pipeline-split-stages-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8f2438"/></marker></defs>
+<path d="M112,92 L144,92" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-split-stages-muted)"/>
+<path d="M200,92 L256,92" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-split-stages-muted)"/>
+<text x="8" y="32" fill="#10161d" font-size="12" font-weight="700" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="start">수집</text>
+<text x="8" y="96" fill="#10161d" font-size="12" font-weight="700" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="start">적재</text>
+<text x="8" y="160" fill="#10161d" font-size="12" font-weight="700" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="start">전송</text>
+<rect x="56" y="12" width="256" height="32" rx="4" fill="#d5dae0"/><rect x="56" y="12" width="256" height="32" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="184.0" y="32.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">계속 받아서 임시 저장</text>
+<rect x="56" y="76" width="56" height="32" rx="4" fill="#d5dae0"/><rect x="56" y="76" width="56" height="32" rx="4" fill="rgba(143,36,56,0.09)" stroke="#8f2438" stroke-width="1"/>
+<text x="84.0" y="96.0" fill="#8f2438" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">실패</text>
+<rect x="144" y="76" width="56" height="32" rx="4" fill="#d5dae0"/><rect x="144" y="76" width="56" height="32" rx="4" fill="#d5dae0" stroke="#2f3842" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="172.0" y="96.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">재시도</text>
+<rect x="256" y="76" width="56" height="32" rx="4" fill="#d5dae0"/><rect x="256" y="76" width="56" height="32" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="284.0" y="96.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">성공</text>
+<rect x="56" y="140" width="256" height="32" rx="4" fill="#d5dae0"/><rect x="56" y="140" width="256" height="32" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="184.0" y="160.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">Kafka로 계속 보냄</text>
+<text x="312" y="190" fill="#3a434d" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="end">시간 →</text>
+</svg></body></html>

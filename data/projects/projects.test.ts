@@ -33,3 +33,14 @@ test("문서 RAG 내용", () => {
   expect(c.limits).toHaveLength(2)
   expect(c.nextStep).toBe("폐쇄망 쿠버네티스 배포 준비 중")
 })
+
+test("시뮬레이터 내용", () => {
+  const c = getProjectBySlug("simulator-pipeline")!.caseStudy!
+  expect(c.changes!.items).toHaveLength(3)
+  expect(c.decisions!.items).toHaveLength(2)
+  expect(c.troubleshooting!.featured).toHaveLength(2)
+  expect(c.troubleshooting!.more).toHaveLength(5)
+  expect(c.results).toHaveLength(3)
+  expect(c.limits).toHaveLength(3)
+  expect(c.nextStep).toContain("모델 학습")
+})
