@@ -30,7 +30,7 @@ const project: Project = {
     demoUrl: "https://www.youtube.com/watch?v=Vx48Bgsf3qQ&ab_channel=shincc6500",
   },
   caseStudy: {
-    facts: ["RDB 설계 및 구현"],
+    facts: ["팀 프로젝트", "RDB 설계 및 구현"],
     intro:
       "AI 기반 대화형 챗봇을 개발하는 프로젝트입니다. LangChain과 Pinecone을 활용한 RAG(Retrieval-Augmented Generation) 모델로 주어진 문서를 참고해 면접 질문을 생성하고 답변을 평가합니다.",
   },
