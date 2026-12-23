@@ -33,8 +33,13 @@ export function convertDiagram(html, { project, name, variant }) {
   if (!/<title[^>]*>[^<]+<\/title>/.test(svg) || !/<desc[^>]*>[^<]+<\/desc>/.test(svg)) {
     fail("title과 desc가 필요합니다")
   }
-  if (/<(script|style|foreignObject|image|use|a)\b/i.test(svg)) fail("허용하지 않는 태그가 있습니다")
+  if (/<(script|style|foreignObject|image|use|a|animate\w*|set)\b/i.test(svg)) fail("허용하지 않는 태그가 있습니다")
   if (/\s(on\w+|style|class|href|xlink:href)=/i.test(svg)) fail("허용하지 않는 속성이 있습니다")
+
+  // 아래 치환은 fill="…" 꼴만 읽으므로, 다르게 쓴 색과 색이 빠진 도형(기본값 검정)은 여기서 막는다
+  if (/\s(fill|stroke|stop-color|color)(\s+=|=(?!"))/i.test(svg)) fail('색은 fill="…"처럼 큰따옴표로 붙여 써야 합니다')
+  const unfilled = svg.match(/<(rect|circle|ellipse|path|polygon|polyline|text)\b(?![^>]*\sfill=)[^>]*>/)
+  if (unfilled) fail(`fill이 없습니다 ${unfilled[0]}`)
 
   const prefix = `${project}-${name}-${variant}-`
   return svg

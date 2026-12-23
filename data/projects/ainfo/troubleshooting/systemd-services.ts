@@ -22,12 +22,12 @@ daphne.service - Daphne ASGI Server for Django Channels
    Main PID: 7647 (code=exited, status=1/FAILURE)
         CPU: 593ms
 
-Mar 12 05:56:28 ip-172-31-38-254 systemd[1]: daphne.service: Failed with result 'exit-code'.
-Mar 12 05:56:29 ip-172-31-38-254 systemd[1]: daphne.service: Scheduled restart job, restart counter is at 5.
-Mar 12 05:56:29 ip-172-31-38-254 systemd[1]: Stopped Daphne ASGI Server for Django Channels.
-Mar 12 05:56:29 ip-172-31-38-254 systemd[1]: daphne.service: Start request repeated too quickly.
-Mar 12 05:56:29 ip-172-31-38-254 systemd[1]: daphne.service: Failed with result 'exit-code'.
-Mar 12 05:56:29 ip-172-31-38-254 systemd[1]: Failed to start Daphne ASGI Server for Django Channels.
+Mar 12 05:56:28 server systemd[1]: daphne.service: Failed with result 'exit-code'.
+Mar 12 05:56:29 server systemd[1]: daphne.service: Scheduled restart job, restart counter is at 5.
+Mar 12 05:56:29 server systemd[1]: Stopped Daphne ASGI Server for Django Channels.
+Mar 12 05:56:29 server systemd[1]: daphne.service: Start request repeated too quickly.
+Mar 12 05:56:29 server systemd[1]: daphne.service: Failed with result 'exit-code'.
+Mar 12 05:56:29 server systemd[1]: Failed to start Daphne ASGI Server for Django Channels.
 \`\`\``,
     },
     {

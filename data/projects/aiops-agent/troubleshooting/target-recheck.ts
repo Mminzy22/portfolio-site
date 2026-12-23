@@ -34,7 +34,7 @@ export const targetRecheck: TroubleshootingCase = {
         {
           when: "현재",
           title: "승인 때와 지금의 조회 결과를 함께 판정",
-          body: "LLM이 비교하고, 확인하지 못하면 실행하지 않음",
+          body: "명령과 대상은 코드가, 상태가 달라졌는지는 LLM이 확인. 확인하지 못하면 실행하지 않음",
         },
       ],
     },

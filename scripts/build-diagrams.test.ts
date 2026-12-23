@@ -14,7 +14,7 @@ test("라이트 색을 변수로 바꾼다", () => {
 })
 
 test("id와 참조에 프로젝트·이름·폭을 붙인다", () => {
-  const svg = convertDiagram(doc('<marker id="m"/><path marker-end="url(#m)"/>'), key)
+  const svg = convertDiagram(doc('<marker id="m"/><path fill="none" marker-end="url(#m)"/>'), key)
   expect(svg).toContain('id="p-a-base-m"')
   expect(svg).toContain("url(#p-a-base-m)")
   expect(svg).toContain('aria-labelledby="p-a-base-x-title p-a-base-x-desc"')
@@ -35,6 +35,17 @@ test.each([
   '<rect style="fill:red"/>',
   '<image href="https://example.com/a.png"/>',
 ])("%s는 거절한다", (bad) => {
+  expect(() => convertDiagram(doc(bad), key)).toThrow()
+})
+
+test.each([
+  "<rect fill='red'/>",
+  '<rect fill = "red"/>',
+  "<rect fill=red />",
+  '<rect fill="none"><animate attributeName="fill" values="red"/></rect>',
+  '<rect width="5" height="5"/>',
+  "<text>글</text>",
+])("색 검사를 비켜 가는 %s는 거절한다", (bad) => {
   expect(() => convertDiagram(doc(bad), key)).toThrow()
 })
 
