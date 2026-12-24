@@ -54,7 +54,7 @@ export default function HomeTop() {
           </div>
           <div>
             {rows.map((row, i) => (
-              <ProjectRow key={row.slug} row={row} variant="home" priority={i === 0} />
+              <ProjectRow key={row.slug} row={row} variant="home" order={i} priority={i === 0} />
             ))}
           </div>
           {hasMore && (
