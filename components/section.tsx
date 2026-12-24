@@ -17,6 +17,27 @@ export function Section({ id, band, className, children }: SectionProps) {
   )
 }
 
+interface SplitSectionProps extends SectionProps {
+  title: string
+  aside?: ReactNode // 제목 아래에 붙는 글
+  wide?: boolean // 내용 칸을 더 넓게 (4:8)
+}
+
+// 1024px부터 제목은 왼쪽, 내용은 오른쪽 (5:7)
+export function SplitSection({ title, aside, wide, children, ...section }: SplitSectionProps) {
+  return (
+    <Section {...section}>
+      <div data-reveal className={cn("pf-split", wide && "pf-split--wide")}>
+        <div>
+          <h2 className="pf-section-title text-[var(--pf-fg)]">{title}</h2>
+          {aside}
+        </div>
+        <div>{children}</div>
+      </div>
+    </Section>
+  )
+}
+
 interface SectionHeaderProps {
   title: string
   description?: ReactNode

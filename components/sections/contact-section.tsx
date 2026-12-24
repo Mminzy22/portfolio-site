@@ -1,63 +1,40 @@
-import type { ReactNode } from "react"
-import type React from "react"
-import Link from "next/link"
-import { ArrowUpRight, Github, Globe, Send } from "lucide-react"
-import CopyEmailCard from "@/components/copy-email-card"
-import { contactCardClass } from "@/components/sections/contact-card-class"
+import EmailButton from "@/components/email-button"
 import { contact, links } from "@/data/profile"
 
 export default function ContactSection() {
+  const { email, github, githubUser, blog } = links
   return (
-    <section id="contact" className="scroll-mt-[72px] border-t border-[var(--pf-border)] bg-[var(--pf-bg-2)]">
-      <div className="mx-auto grid max-w-[1240px] gap-12 px-5 py-24 md:grid-cols-[1.1fr_1fr] md:items-center md:px-7 md:py-28">
-        <div data-reveal>
-          <h2 className="pf-section-title text-[var(--pf-fg)]">
-            {contact.headline}
-          </h2>
-          <p className="mt-4 max-w-[44ch] text-[15px] leading-[1.7] text-[var(--pf-fg-dim)] lg:text-base">{contact.message}</p>
-          <Link href={`mailto:${links.email}`} className="pf-btn pf-btn-primary mt-8">
-            <Send className="h-3.5 w-3.5" />
-            메일 보내기
-          </Link>
+    <section
+      id="contact"
+      className="scroll-mt-[72px] border-t border-[var(--pf-border)] bg-[var(--pf-bg-2)] pb-16 pt-[72px]"
+    >
+      <div data-reveal className="pf-wrap">
+        <h2 className="text-[15px] font-semibold text-[var(--pf-fg)] xl:text-lg">{contact.headline}</h2>
+        <p className="mt-2 text-base leading-[1.7] text-[var(--pf-fg-dim)] xl:text-lg">{contact.message}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href={`mailto:${email}`} className="pf-mail">
+            {email}
+          </a>
+          <EmailButton email={email} label="주소 복사" plain />
         </div>
-
-        <div className="flex flex-col gap-3">
-          <div data-reveal>
-            <CopyEmailCard email={links.email} />
-          </div>
-          <div data-reveal style={{ "--d": "90ms" } as React.CSSProperties}>
-            <ContactLink
-              href={links.github}
-              label="GitHub"
-              value={`@${links.githubUser}`}
-              icon={<Github className="h-5 w-5" />}
-            />
-          </div>
-          <div data-reveal style={{ "--d": "180ms" } as React.CSSProperties}>
-            <ContactLink
-              href={links.blog}
-              label="Blog"
-              value={new URL(links.blog).host}
-              icon={<Globe className="h-5 w-5" />}
-            />
-          </div>
-        </div>
+        <p className="mt-2 flex flex-wrap gap-x-7">
+          <TextLink href={github}>GitHub @{githubUser}</TextLink>
+          <TextLink href={blog}>Blog {new URL(blog).host}</TextLink>
+        </p>
       </div>
     </section>
   )
 }
 
-function ContactLink({ href, label, value, icon }: { href: string; label: string; value: string; icon: ReactNode }) {
+function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} target="_blank" rel="noopener noreferrer" className={contactCardClass}>
-      <div className="flex items-center gap-4">
-        <span className="text-[var(--pf-fg-dim)]">{icon}</span>
-        <div>
-          <div className="text-[13px] font-medium text-[var(--pf-fg-mute)]">{label}</div>
-          <div className="text-[17px] font-medium text-[var(--pf-fg)]">{value}</div>
-        </div>
-      </div>
-      <ArrowUpRight className="h-5 w-5 text-[var(--pf-fg-dim)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-    </Link>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="pf-text-link text-[15px] text-[var(--pf-fg)] xl:text-base"
+    >
+      {children}
+    </a>
   )
 }
