@@ -506,7 +506,11 @@
       transition: none;
     }
   }
-  .pf-dots > span + span::before {
+  /* 이름 하나는 가운데서 끊지 않고 통째로 다음 줄로 */
+  .pf-dots > span {
+    display: inline-block;
+  }
+  .pf-dots > span:not(:last-child)::after {
     content: "·";
     margin: 0 6px;
     color: var(--pf-fg-mute);
@@ -955,9 +959,10 @@
     align-items: center;
     gap: 4px;
     min-height: 44px;
-    color: hsl(var(--pf-accent));
+    color: var(--pf-fg);
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration-color: var(--pf-border-2);
+    text-underline-offset: 4px;
   }
   .pf-pubs a svg {
     width: 14px;
@@ -1222,6 +1227,13 @@
   .pf-case-steps dd {
     margin-top: 2px;
     min-width: 0;
+  }
+  /* 코드가 섞인 글도 다른 단계와 같은 간격으로 */
+  .pf-case-steps dd > div > :first-child {
+    margin-top: 0;
+  }
+  .pf-case-steps dd > div > :last-child {
+    margin-bottom: 0;
   }
   .pf-case-history {
     margin-top: 10px;
@@ -1549,9 +1561,10 @@
     gap: 2px;
     margin-left: 6px;
     white-space: nowrap;
-    color: var(--pf-d-accent);
+    color: var(--pf-fg);
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration-color: var(--pf-border-2);
+    text-underline-offset: 4px;
   }
   .pf-case-features svg {
     width: 14px;
@@ -1563,9 +1576,10 @@
     gap: 4px;
     min-height: 44px;
     margin-top: 12px;
-    color: hsl(var(--pf-accent));
+    color: var(--pf-fg);
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration-color: var(--pf-border-2);
+    text-underline-offset: 4px;
   }
   .pf-case-source svg {
     width: 14px;
