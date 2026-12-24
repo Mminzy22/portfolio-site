@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react"
 import { useTheme } from "next-themes"
 import * as THREE from "three"
+import { rescale, textMask } from "@/lib/network"
 import { isQuietTarget } from "@/lib/pointer-target"
 
 interface NetworkFieldProps {
@@ -11,7 +12,7 @@ interface NetworkFieldProps {
 
 // 떠다니는 노드가 가까우면 선으로 이어지는 네트워크 그래프 (docs/design-system.md).
 // 일부 노드는 얼음빛으로 천천히 깜빡이고, 커서 근처 노드는 밝아지며 커서와 이어집니다.
-// 버튼·링크·프로젝트 줄 위에서는 반응하지 않습니다.
+// 버튼·링크·프로젝트 줄 위에서는 반응하지 않고, 같은 구역의 [data-clear] 글자 뒤는 비웁니다.
 
 // 노드 하나를 그리는 셰이더: 크기·밝기·색을 노드마다 다르게
 const POINT_VERTEX = `
@@ -88,11 +89,16 @@ export default function NetworkField({ className }: NetworkFieldProps) {
     }
     updateBounds()
 
-    // 화면 넓이에 맞춰 노드 수 조절. 휴대폰 폭에서는 적고 연하게
-    const narrow = w() < 704
+    // 화면 넓이에 맞춰 그리는 노드 수를 조절. 휴대폰 폭에서는 적고 연하게
+    const COUNT = 150
+    let count = 0
+    let FADE = 1
+    const updateCount = () => {
+      count = Math.round(THREE.MathUtils.clamp((w() * h()) / 9000, 30, COUNT))
+      FADE = w() < 704 ? 0.6 : 1
+    }
+    updateCount()
     // 움직임 값은 승인된 시안(_workspace/redesign/after-v5-*.html)과 같은 화면 px 기준
-    const COUNT = Math.round(THREE.MathUtils.clamp((w() * h()) / 9000, 30, 150))
-    const FADE = narrow ? 0.6 : 1
     const LINK_PX = 110 // 노드끼리 연결되는 거리
     const CURSOR_PX = 150 // 커서와 연결되는 거리
     const MIN_GAP_PX = 36 // 이보다 가까우면 더 끌어당기지 않음
@@ -115,15 +121,15 @@ export default function NetworkField({ className }: NetworkFieldProps) {
       pos[i * 3] = (Math.random() * 2 - 1) * bounds.x
       pos[i * 3 + 1] = (Math.random() * 2 - 1) * bounds.y
       pos[i * 3 + 2] = 0
-      const v = reducedMotion ? 0 : SPEED_PX * bounds.px
+      const v = reducedMotion ? 0 : SPEED_PX
       drift[i * 3] = (Math.random() * 2 - 1) * v
       drift[i * 3 + 1] = (Math.random() * 2 - 1) * v
       drift[i * 3 + 2] = 0
     }
 
-    // 색: 선은 모드별 한 가지, 빛은 두 모드 모두 얼음빛 흰색
+    // 다크는 얼음빛으로 빛나고, 라이트는 밝은 바탕에 묻히지 않게 진한 남색
     const lineColor = new THREE.Color(isLight ? "rgb(28,40,54)" : "rgb(200,222,245)")
-    const glowColor = new THREE.Color("rgb(235,245,255)")
+    const glowColor = new THREE.Color(isLight ? "rgb(34,46,60)" : "rgb(235,245,255)")
     const blending = isLight ? THREE.NormalBlending : THREE.AdditiveBlending
     const pixelRatio = Math.min(window.devicePixelRatio, 1.6)
 
@@ -214,14 +220,6 @@ export default function NetworkField({ className }: NetworkFieldProps) {
       document.documentElement.addEventListener("pointerleave", onPointerLeave)
     }
 
-    const onResize = () => {
-      camera.aspect = w() / h()
-      camera.updateProjectionMatrix()
-      renderer.setSize(w(), h())
-      updateBounds()
-    }
-    window.addEventListener("resize", onResize)
-
     const gSize = glow.geo.attributes.aSize.array as Float32Array
     const gAlpha = glow.geo.attributes.aAlpha.array as Float32Array
     const gColor = glow.geo.attributes.aColor.array as Float32Array
@@ -250,7 +248,7 @@ export default function NetworkField({ className }: NetworkFieldProps) {
       const cz = ptr.local.z
 
       // 노드 이동
-      for (let i = 0; i < COUNT; i++) {
+      for (let i = 0; i < count; i++) {
         const ix = i * 3
         let px = pos[ix]
         let py = pos[ix + 1]
@@ -273,8 +271,8 @@ export default function NetworkField({ className }: NetworkFieldProps) {
 
         // 가까운(깊이 큰) 노드가 조금 더 빠르게
         const k = 0.5 + depth[i] * 0.6
-        px += (drift[ix] + pull[ix]) * k
-        py += (drift[ix + 1] + pull[ix + 1]) * k
+        px += (drift[ix] * bounds.px + pull[ix]) * k
+        py += (drift[ix + 1] * bounds.px + pull[ix + 1]) * k
 
         // 경계에서 반사
         if (px > bounds.x || px < -bounds.x) drift[ix] *= -1
@@ -290,7 +288,7 @@ export default function NetworkField({ className }: NetworkFieldProps) {
         const glowA = Math.min(1, twinkle * 0.7 + near)
         const glowR = (isLight ? 9 : 6) + depth[i] * 10 + near * 8
         gSize[i] = glowR * 2
-        gAlpha[i] = glowA * (isLight ? 1 : 0.55) * FADE
+        gAlpha[i] = glowA * (isLight ? 0.2 : 0.55) * FADE
         gColor[ix] = glowColor.r
         gColor[ix + 1] = glowColor.g
         gColor[ix + 2] = glowColor.b
@@ -325,9 +323,9 @@ export default function NetworkField({ className }: NetworkFieldProps) {
       }
 
       const baseAlpha = (isLight ? 0.3 : 0.28) * FADE
-      for (let i = 0; i < COUNT; i++) {
+      for (let i = 0; i < count; i++) {
         const ix = i * 3
-        for (let j = i + 1; j < COUNT; j++) {
+        for (let j = i + 1; j < count; j++) {
           const jx = j * 3
           const dx = pos[ix] - pos[jx]
           const dy = pos[ix + 1] - pos[jx + 1]
@@ -341,7 +339,7 @@ export default function NetworkField({ className }: NetworkFieldProps) {
       }
 
       if (s > 0.01) {
-        for (let i = 0; i < COUNT; i++) {
+        for (let i = 0; i < count; i++) {
           const ix = i * 3
           const d = Math.hypot(cx - pos[ix], cy - pos[ix + 1])
           if (d < CURSOR_R) {
@@ -354,6 +352,7 @@ export default function NetworkField({ className }: NetworkFieldProps) {
       lineGeo.attributes.position.needsUpdate = true
       lineGeo.attributes.color.needsUpdate = true
       for (const g of [glow.geo, core.geo]) {
+        g.setDrawRange(0, count)
         g.attributes.position.needsUpdate = true
         g.attributes.aSize.needsUpdate = true
         g.attributes.aAlpha.needsUpdate = true
@@ -369,7 +368,7 @@ export default function NetworkField({ className }: NetworkFieldProps) {
     let visible = true
     const loop = () => {
       step(clock.getElapsedTime())
-      raf = requestAnimationFrame(loop)
+      if (!reducedMotion) raf = requestAnimationFrame(loop)
     }
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !visible) {
@@ -383,15 +382,50 @@ export default function NetworkField({ className }: NetworkFieldProps) {
     io.observe(mount)
     loop()
 
+    // 이름, 소개, 버튼 뒤에는 점과 선이 보이지 않게 함
+    const texts = [...(mount.parentElement?.querySelectorAll<HTMLElement>("[data-clear]") ?? [])]
+    const clearText = () => {
+      const origin = mount.getBoundingClientRect()
+      const range = document.createRange()
+      const rects = texts.map((el) => {
+        range.selectNodeContents(el)
+        const r = range.getBoundingClientRect()
+        return { x: Math.round(r.x - origin.x), y: Math.round(r.y - origin.y), width: Math.round(r.width), height: Math.round(r.height) }
+      })
+      mount.style.maskImage = textMask(w(), h(), rects)
+    }
+
+    // 창 크기, 화면 회전, 폴더블 펼침, 글꼴이 늦게 와서 바뀌는 글 크기까지 따라감
+    let size = { w: w(), h: h() }
+    const ro = new ResizeObserver(() => {
+      clearText()
+      if (size.w === w() && size.h === h()) return
+      size = { w: w(), h: h() }
+      const before = { x: bounds.x, y: bounds.y }
+      camera.aspect = w() / h()
+      camera.updateProjectionMatrix()
+      renderer.setSize(w(), h())
+      updateBounds()
+      updateCount()
+      rescale(pos, before, bounds)
+      step(clock.getElapsedTime())
+    })
+    ro.observe(mount)
+    texts.forEach((el) => ro.observe(el))
+    let alive = true
+    document.fonts.ready.then(() => alive && clearText())
+
     return () => {
       cancelAnimationFrame(raf)
       io.disconnect()
+      ro.disconnect()
+      alive = false
+      mount.style.maskImage = ""
       window.removeEventListener("pointerdown", onPointerDown)
       window.removeEventListener("pointermove", onPointerMove)
       window.removeEventListener("pointerup", onPointerEnd)
       window.removeEventListener("pointercancel", onPointerEnd)
       document.documentElement.removeEventListener("pointerleave", onPointerLeave)
-      window.removeEventListener("resize", onResize)
       if (renderer.domElement.parentNode === mount) mount.removeChild(renderer.domElement)
       glow.geo.dispose()
       core.geo.dispose()

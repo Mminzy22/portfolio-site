@@ -20,9 +20,9 @@ export default function HomeTop() {
 
       <div className="pf-home-wrap">
         <div className="pf-home-intro">
-          <div className="pf-home-role">{profile.role}</div>
-          <h1 className="pf-home-name">{profile.name}</h1>
-          <p className="pf-home-lead">
+          <div className="pf-home-role" data-clear>{profile.role}</div>
+          <h1 className="pf-home-name" data-clear>{profile.name}</h1>
+          <p className="pf-home-lead" data-clear>
             {profile.heroIntro.map((line, i) => (
               <span key={line}>
                 {i > 0 && <br />}
@@ -30,7 +30,7 @@ export default function HomeTop() {
               </span>
             ))}
           </p>
-          <div className="pf-home-links">
+          <div className="pf-home-links" data-clear>
             <EmailButton email={links.email} />
             <Link href={links.github} target="_blank" rel="noopener noreferrer" className="pf-btn">
               <Github className="h-[15px] w-[15px]" aria-hidden />
