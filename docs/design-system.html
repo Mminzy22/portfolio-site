@@ -16,7 +16,7 @@
   img, svg { display: block; max-width: 100%; } table { border-collapse: collapse; }
   h1, h2, h3, h4 { font: inherit; }
 }
-:root { --font-inter: "Inter"; }
+:root { --font-inter: "Inter"; --font-noto-kr: "Noto Sans KR"; }
 </style>
 <style>
 @tailwind base;
@@ -45,11 +45,6 @@
     --border: 218 22% 88%;
     --input: 218 22% 88%;
     --ring: 212 29% 23%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
     --radius: 4px;
     --sidebar-background: 220 20% 97%;
     --sidebar-foreground: 215 16% 30%;
@@ -64,13 +59,13 @@
     --pf-r: 4px;
 
     /* 라이트 "안개 낮" — docs/design-system.md */
-    --pf-bg: #d5dae0;
-    --pf-bg-2: #c5ccd4;
-    --pf-sky: linear-gradient(180deg, #c9ced5 0%, #b3bac3 55%, #a0a8b2 100%);
-    --pf-halo: radial-gradient(44% 48% at 70% 46%, rgba(255, 255, 255, 0.85), rgba(240, 246, 252, 0.35) 40%, transparent 72%);
+    --pf-bg: #e6eaee;
+    --pf-bg-2: #dbe1e7;
+    --pf-sky: linear-gradient(180deg, #d3dae1 0%, #dde3e8 55%, #e6eaee 100%);
+    --pf-halo: radial-gradient(44% 48% at 70% 46%, rgba(255, 255, 255, 0.8), transparent 72%);
     --pf-surface: rgba(255, 255, 255, 0.35);
     --pf-surface-2: rgba(255, 255, 255, 0.55);
-    --pf-row: rgba(180, 188, 197, 0.4);
+    --pf-row: rgba(244, 247, 249, 0.72);
     --pf-border: rgba(20, 28, 38, 0.14);
     --pf-border-2: rgba(20, 28, 38, 0.34);
     --pf-fg: #10161d;
@@ -80,8 +75,8 @@
     --pf-accent-soft: 348.8 59.8% 35.1% / 0.12;
 
     /* 구역 바탕과 다이어그램 색 (diagrams/README.md) */
-    --pf-band: #c3cad3;
-    --pf-panel: #e9edf1;
+    --pf-band: #d8dfe6;
+    --pf-panel: #f1f4f6;
     --pf-d-paper: var(--pf-bg);
     --pf-d-node: #ffffff;
     --pf-d-lane: #e0e5ea;
@@ -127,12 +122,11 @@
     /* 다크 "얼음 밤" — docs/design-system.md */
     --pf-bg: #090c11;
     --pf-bg-2: #10151c;
-    --pf-sky: linear-gradient(180deg, #0c1016 0%, #090c11 60%, #07090d 100%);
-    --pf-halo: radial-gradient(48% 52% at 70% 46%, rgba(196, 224, 250, 0.3), rgba(170, 205, 240, 0.1) 42%, transparent 74%),
-      radial-gradient(90% 60% at 50% 110%, rgba(170, 205, 240, 0.1), transparent 70%);
+    --pf-sky: linear-gradient(180deg, #0c1016 0%, #090c11 100%);
+    --pf-halo: radial-gradient(48% 52% at 70% 46%, rgba(196, 224, 250, 0.2), transparent 74%);
     --pf-surface: rgba(214, 230, 245, 0.04);
     --pf-surface-2: rgba(214, 230, 245, 0.08);
-    --pf-row: rgba(9, 12, 17, 0.62);
+    --pf-row: rgba(9, 12, 17, 0.72);
     --pf-border: rgba(214, 230, 245, 0.1);
     --pf-border-2: rgba(214, 230, 245, 0.28);
     --pf-fg: #eef3f8;
@@ -164,7 +158,9 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-inter), "Inter", "Noto Sans KR", system-ui, sans-serif;
+    font-family: var(--font-inter), var(--font-noto-kr), system-ui, sans-serif;
+    word-break: keep-all;
+    overflow-wrap: break-word;
     background: var(--pf-bg);
     color: var(--pf-fg);
     -webkit-font-smoothing: antialiased;
@@ -211,6 +207,24 @@
     }
   }
 
+  /* 내용 폭과 좌우 여백: 구역, 바닥글 */
+  .pf-wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  @media (min-width: 704px) {
+    .pf-wrap {
+      padding: 0 28px;
+    }
+  }
+  @media (min-width: 1600px) {
+    .pf-wrap {
+      max-width: 1440px;
+    }
+  }
+
   .pf-card {
     border: 1px solid var(--pf-border);
     border-radius: var(--pf-r);
@@ -222,32 +236,12 @@
     border-color: var(--pf-border-2);
   }
 
-  .pf-pill {
-    padding: 8px 14px;
-    border-radius: var(--pf-r);
-    border: 1px solid var(--pf-border);
-    background: var(--pf-surface);
-    font-size: 13px;
-    color: var(--pf-fg-dim);
-    transition: all 200ms ease;
-  }
-
-  .pf-pill:hover {
-    color: var(--pf-fg);
-    border-color: var(--pf-border-2);
-  }
-
-  .pf-pill[data-active="true"] {
-    background: var(--pf-fg);
-    color: var(--pf-bg);
-    border-color: var(--pf-fg);
-  }
-
   .pf-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 9px 15px;
+    min-height: 44px;
+    padding: 9px 17px;
     border-radius: var(--pf-r);
     font-size: 14px;
     font-weight: 500;
@@ -276,8 +270,8 @@
   }
 
   .pf-icon-btn {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     border-radius: var(--pf-r);
     display: grid;
     place-items: center;
@@ -291,29 +285,6 @@
     background: var(--pf-surface-2);
     border-color: var(--pf-border-2);
     color: var(--pf-fg);
-  }
-
-  .pf-display {
-    font-size: clamp(48px, 8vw, 120px);
-    line-height: 0.96;
-    letter-spacing: -0.045em;
-    font-weight: 700;
-    color: var(--pf-fg);
-  }
-
-  /* 첫 화면 서리 입자 */
-  .pf-frost {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.07;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  }
-
-  .pf-fade-mask {
-    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
   }
 }
 
@@ -432,8 +403,8 @@
   .pf-home-list-head {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    padding: 8px 0 12px;
+    align-items: center;
+    min-height: 44px;
     border-bottom: 1px solid var(--pf-border);
   }
   .pf-home-list-head h2 {
@@ -444,11 +415,17 @@
   /* 빛 번짐 한가운데 놓이므로 fg (fg-dim은 다크에서 3.4:1) */
   .pf-home-list-head span,
   .pf-home-list-head a {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--pf-fg);
   }
+  .pf-home-list-head a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
   .pf-home-list-head a:hover {
-    color: var(--pf-fg);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   .pf-row {
@@ -481,7 +458,7 @@
     border-color: var(--pf-border-2);
   }
   .pf-row-meta {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--pf-fg-mute);
   }
   .pf-row-title {
@@ -494,14 +471,14 @@
   }
   .pf-row-desc {
     margin-top: 3px;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.5;
     color: var(--pf-fg-dim);
   }
   .pf-row-tags {
     display: none;
     margin-top: 8px;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--pf-fg-dim);
   }
   /* 목록 끝 "프로젝트 N개 모두 보기" 줄: 프로젝트 줄과 같은 폭·바탕·선 */
@@ -510,6 +487,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    min-height: 52px;
     padding: 14px 0;
     border-bottom: 1px solid var(--pf-border);
     background: var(--pf-row);
@@ -597,8 +575,13 @@
     .pf-home-projects {
       padding: 0;
     }
+    /* 제목 줄을 이름 줄과 맞추고, 누르는 높이 44px은 위아래로 넘침 */
     .pf-home-list-head {
-      padding-top: 0;
+      min-height: 0;
+      padding-bottom: 12px;
+    }
+    .pf-home-list-head a {
+      margin: -14px 0 -10px;
     }
     .pf-row {
       grid-template-columns: 220px minmax(0, 1fr);
@@ -1803,28 +1786,28 @@ code, .ds-code { font-family: var(--pf-mono); font-size: 12.5px; }
   <h3>첫 화면의 빛</h3>
   <p class="ds-note" style="margin:0">번지는 빛은 첫 화면 바탕과 네트워크 그래프에만 씁니다. 카드, 버튼, 글자는 빛나지 않습니다.</p>
   <div class="ds-sky">
-    <div class="pf-home-halo"></div><div class="pf-frost"></div>
+    <div class="pf-home-halo"></div>
     <div><p class="pf-home-role">AI 에이전트 · 백엔드 · 인프라</p><p class="pf-home-name">박민지</p>
     <div class="pf-home-links"><button class="pf-btn pf-btn-primary" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Email</button><button class="pf-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> GitHub</button></div></div>
   </div>
 
   <h3>강조색 쓰기</h3>
   <div class="ds-pairs">
-    <article><div><p style="font-weight:700;color:hsl(var(--pf-accent))">To-Be</p></div><p><b>이렇게</b> 바뀐 핵심, 역할, 링크처럼 한 화면에 한두 곳만 씁니다.</p></article>
+    <article><div><p style="font-weight:700;color:hsl(var(--pf-accent))">To-Be</p></div><p><b>이렇게</b> 바뀐 핵심, 역할처럼 한 화면에 한두 곳만 씁니다.</p></article>
     <article><div><span class="pf-btn" style="background:hsl(var(--pf-accent));color:var(--pf-bg);border-color:transparent">Email</span></div><p><b>쓰지 않기</b> 버튼 바탕이나 오류 표시. 붉은색이라 경고로 읽힐 수 있습니다.</p></article>
   </div>
 </section>
 
 <section class="ds-sec" id="type">
   <h2>글자</h2>
-  <p>본문은 Inter와 기기의 한글 고딕, 코드는 JetBrains Mono입니다. 화면 폭에 따라 크기가 바뀌고, 아래 견본도 함께 바뀝니다.</p>
+  <p>영문과 숫자는 Inter, 한글은 Noto Sans KR, 코드는 JetBrains Mono입니다. 화면 폭에 따라 크기가 바뀌고, 아래 견본도 함께 바뀝니다.</p>
   <div class="ds-type" style="margin-top:28px">
     <div><span class="ds-cap">이름<br>40 / 48 / 56 / 76px · 700</span><p class="pf-home-name" style="margin:0">박민지</p></div>
-    <div><span class="ds-cap">메인 구역 제목<br>28 / 32 / 36 / 40px · 700</span><p class="pf-section-title">협업 경험</p></div>
+    <div><span class="ds-cap">메인 구역 제목<br>28 / 32 / 36 / 40px · 700</span><p class="pf-section-title">협업할 때 지키는 것</p></div>
     <div class="pf-case" style="font-size:inherit"><span class="ds-cap">상세 구역 제목<br>32 / 38 / 44 / 54px · 700</span><h2>트러블슈팅</h2></div>
     <div><span class="ds-cap">목록 제목<br>16 / 18 / 18 / 21px · 600</span><p class="pf-row-title" style="margin:0">AIOps 에이전트</p></div>
     <div><span class="ds-cap">본문<br>15 / 15 / 16 / 18px · 400 · 줄 간격 1.7</span><p class="pf-home-lead" style="margin:0">운영자가 자연어로 물으면 알람, 지표, 로그, 서버 상태를 조회해 답하고, 승인받은 조치만 실행합니다.</p></div>
-    <div><span class="ds-cap">보조 정보<br>12px · 400</span><p class="pf-row-meta">2026.03–11 · 실무 프로젝트</p></div>
+    <div><span class="ds-cap">보조 정보<br>13px · 400</span><p class="pf-row-meta">2026.03–11 · 실무 프로젝트</p></div>
     <div><span class="ds-cap">코드<br>JetBrains Mono</span><p class="ds-code">npm run diagrams</p></div>
   </div>
   <p class="ds-note">크기는 휴대폰, 태블릿, PC, 큰 PC 순서입니다. 고정폭 글꼴은 코드에만 쓰고 제목이나 태그에는 쓰지 않습니다.</p>
@@ -1871,7 +1854,7 @@ code, .ds-code { font-family: var(--pf-mono); font-size: 12.5px; }
     <div><button class="pf-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> GitHub</button><span class="ds-cap">보조 버튼</span></div>
     <div><span class="pf-btn ds-hover"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> GitHub</span><span class="ds-cap">마우스를 올림</span></div>
     <div><span class="pf-btn ds-focus"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> GitHub</span><span class="ds-cap">키보드로 선택</span></div>
-    <div><button class="pf-icon-btn" type="button" aria-label="메뉴 열기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="ds-cap">아이콘 버튼 36px</span></div>
+    <div><button class="pf-icon-btn" type="button" aria-label="메뉴 열기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="ds-cap">아이콘 버튼 44px</span></div>
   </div>
   <h3>상세 화면 목차</h3>
   <div class="pf-case ds-demo"><nav class="pf-case-nav" aria-label="목차 견본"><ul><li><a href="#control" aria-current="true">바뀐 점</a></li><li><a href="#control">전체 흐름</a></li><li><a href="#control">주요 결정</a></li><li><a href="#control">트러블슈팅</a></li><li><a href="#control">한계와 개선 계획</a></li></ul></nav></div>
@@ -1885,7 +1868,7 @@ code, .ds-code { font-family: var(--pf-mono); font-size: 12.5px; }
   <h3>프로젝트 줄</h3>
   <a href="#list" class="pf-row pf-row--plain"><div class="pf-row-thumb"><div class="pf-dia" data-has="base" aria-hidden="true"><div data-variant="base"><svg viewBox="0 0 320 200" role="img" aria-labelledby="aiops-agent-thumb-base-aiops-agent-thumb-title aiops-agent-thumb-base-aiops-agent-thumb-desc" xmlns="http://www.w3.org/2000/svg"><title id="aiops-agent-thumb-base-aiops-agent-thumb-title">AIOps 에이전트</title><desc id="aiops-agent-thumb-base-aiops-agent-thumb-desc">에이전트가 여러 곳을 조회하고 승인받은 조치만 실행하는 모양</desc><defs><marker id="aiops-agent-thumb-base-aiops-agent-thumb-muted" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--pf-d-muted)"/></marker><marker id="aiops-agent-thumb-base-aiops-agent-thumb-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--pf-d-accent)"/></marker></defs><path d="M108 100 L160 100 L160 40 L216 40" fill="none" stroke="var(--pf-d-muted)" stroke-width="4" stroke-linejoin="round"/><path d="M108 100 L160 100 L160 100 L216 100" fill="none" stroke="var(--pf-d-muted)" stroke-width="4" stroke-linejoin="round"/><path d="M108 100 L160 100 L160 160 L216 160" fill="none" stroke="var(--pf-d-muted)" stroke-width="4" stroke-linejoin="round"/><rect x="36" y="64" width="72" height="72" rx="8" fill="var(--pf-d-tint)" stroke="var(--pf-d-accent)" stroke-width="5"/><rect x="56" y="84" width="32" height="32" rx="4" fill="var(--pf-d-accent)" stroke="var(--pf-d-accent)" stroke-width="0"/><rect x="216" y="20" width="72" height="40" rx="8" fill="var(--pf-d-node)" stroke="var(--pf-d-muted)" stroke-width="3"/><rect x="216" y="80" width="72" height="40" rx="8" fill="var(--pf-d-node)" stroke="var(--pf-d-muted)" stroke-width="3"/><rect x="216" y="140" width="72" height="40" rx="8" fill="var(--pf-d-node)" stroke="var(--pf-d-muted)" stroke-width="3"/><rect x="176" y="144" width="20" height="32" rx="4" fill="var(--pf-d-accent)" stroke="var(--pf-d-accent)" stroke-width="0"/></svg></div></div></div><div><div class="pf-row-meta">2026.03–11 · 실무 프로젝트</div><p class="pf-row-title">AIOps 에이전트</p><p class="pf-row-desc">운영자가 자연어로 물으면 알람, 지표, 로그, 서버 상태를 조회해 답하고, 승인받은 조치만 실행합니다.</p><div class="pf-row-tags"><span class="pf-dots"><span>LangGraph</span><span>FastAPI</span><span>MCP</span></span></div></div></a>
   <h3>카드</h3>
-  <div class="pf-card" style="max-width:420px;padding:24px"><p style="font-weight:600">연락처</p><p class="ds-cap" style="margin-top:4px">소개, 협업, 연락처에 씁니다. 그림자 없이 1px 선만 둡니다.</p></div>
+  <div class="pf-card" style="max-width:420px;padding:24px"><p style="font-weight:600">다음 프로젝트</p><p class="ds-cap" style="margin-top:4px">상세 화면 끝의 이전·다음 프로젝트처럼 통째로 누르는 곳에만 씁니다. 그림자 없이 1px 선만 둡니다.</p></div>
 </section>
 
 <section class="ds-sec" id="case">
@@ -1899,7 +1882,7 @@ code, .ds-code { font-family: var(--pf-mono); font-size: 12.5px; }
     <p class="pf-case-gain"><b>달라진 점</b> 로그가 두 저장소에 나뉘어 있어도 한 번의 질문으로 조회합니다.</p>
   </article></div></div>
   <h3>트러블슈팅 목록</h3>
-  <div class="pf-case ds-demo"><div class="pf-case-more" style="padding:0;border:0"><ul style="margin:0"><li><details><summary><span class="pf-case-cat">진단</span><span class="pf-case-title"><b>고칠수록 진단 규칙이 늘어남</b><span>원인을 잘못 짚을 때마다 판정 기준과 단계를 더했고, 하나를 고치면 다른 조건을 또 손봐야 했습니다.</span></span><i aria-hidden="true"></i></summary><div class="pf-case-detail"><dl class="pf-case-steps"><div><dt>다시 나눈 기준</dt><dd>상황마다 달라지는 판단은 LLM에, 어기면 안 되는 조건은 코드에 맡겼습니다.</dd></div></dl><p class="pf-case-remaining" style="margin:0"><b>남은 점</b> 어떤 조회를 고르는지가 모델에 따라 달라집니다.</p></div></details></li></ul></div></div>
+  <div class="pf-case ds-demo"><div class="pf-case-more" style="padding:0;border:0"><ul style="margin:0"><li><details><summary><span class="pf-case-cat">진단</span><span class="pf-case-title"><b>고칠수록 진단 규칙이 늘어남</b><span>원인을 잘못 판단할 때마다 판정 기준과 단계를 더했고, 하나를 고치면 다른 조건을 또 손봐야 했습니다.</span></span><i aria-hidden="true"></i></summary><div class="pf-case-detail"><dl class="pf-case-steps"><div><dt>다시 나눈 기준</dt><dd>상황마다 달라지는 판단은 LLM에 맡기고, 어기면 안 되는 조건은 코드로 정했습니다.</dd></div></dl><p class="pf-case-remaining" style="margin:0"><b>남은 점</b> 어떤 조회를 고르는지가 모델에 따라 달라집니다.</p></div></details></li></ul></div></div>
   <h3>한계와 개선 계획</h3>
   <div class="pf-case ds-demo"><div class="pf-case-rows"><article class="pf-panel"><div><p class="pf-case-key">한계</p><p style="color:var(--pf-fg);font-weight:600">서버를 한 번에 한 대만 진단함</p></div><div><p class="pf-case-key">지금의 영향</p><p>여러 서버에 걸친 장애는 서버마다 나눠 물어야 합니다.</p></div><div><p class="pf-case-key">개선 계획</p><p>서버별 진단을 동시에 실행한 뒤 결과를 합칩니다.</p></div></article></div></div>
 </section>
@@ -1937,7 +1920,7 @@ const TOKENS = [
   ["--pf-bg", "페이지 바탕"], ["--pf-bg-2", "그림 자리, 코드 바탕"], ["--pf-band", "번갈아 까는 띠 바탕"], ["--pf-panel", "내용을 담는 판"],
   ["--pf-surface", "카드와 버튼 바탕"], ["--pf-surface-2", "마우스를 올린 버튼, 선택한 메뉴"], ["--pf-row", "첫 화면 프로젝트 줄"],
   ["--pf-border", "기본 선"], ["--pf-border-2", "진한 선"], ["--pf-fg", "제목, 주 버튼"], ["--pf-fg-dim", "본문"], ["--pf-fg-mute", "기간 같은 보조 정보"],
-  ["--pf-accent", "역할, 링크, 포커스"], ["--pf-accent-soft", "강조색을 옅게 깐 바탕"],
+  ["--pf-accent", "역할, 포커스, 메일 주소 밑줄"], ["--pf-accent-soft", "강조색을 옅게 깐 바탕"],
   ["--pf-d-node", "그림 상자, 판 안의 상자"], ["--pf-d-lane", "그림의 묶음 바탕"], ["--pf-d-muted", "상세 화면 본문, 그림 글자"], ["--pf-d-soft", "상세 화면 보조 글자"],
   ["--pf-d-rule", "그림 테두리"], ["--pf-d-line", "그림의 옅은 선"], ["--pf-d-accent", "그림 강조"], ["--pf-d-tint", "그림 강조 바탕"],
 ]

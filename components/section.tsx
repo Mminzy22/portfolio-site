@@ -3,15 +3,16 @@ import { cn } from "@/lib/utils"
 
 interface SectionProps {
   id: string
+  band?: boolean // 화면 전체 폭에 띠 바탕
   className?: string
   children: ReactNode
 }
 
 // 메인 페이지 섹션 공통 래퍼 (폭, 여백 통일)
-export function Section({ id, className, children }: SectionProps) {
+export function Section({ id, band, className, children }: SectionProps) {
   return (
-    <section id={id} className={cn("mx-auto max-w-[1240px] scroll-mt-[72px] px-5 py-24 md:px-7 md:py-32", className)}>
-      {children}
+    <section id={id} className={cn("scroll-mt-[72px] py-[72px] lg:py-[104px]", band && "pf-band", className)}>
+      <div className="pf-wrap">{children}</div>
     </section>
   )
 }

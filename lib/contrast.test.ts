@@ -33,13 +33,13 @@ const ratio = (a: RGB, b: RGB) => {
 describe("글자 대비 4.5:1", () => {
   it("라이트: 본문색이 첫 화면 그라데이션의 가장 어두운 곳에서도 읽힌다", () => {
     const stops = token(light, "--pf-sky").match(/#[0-9a-f]{6}/gi)!
-    const darkest = hex(stops[stops.length - 1])
+    const darkest = stops.map(hex).sort((a, b) => lum(a) - lum(b))[0]
     expect(ratio(hex(token(light, "--pf-fg-dim")), darkest)).toBeGreaterThanOrEqual(4.5)
   })
 
   it("라이트: 프로젝트 줄 보조 글자가 가장 어두운 바탕 위 줄에서도 읽힌다", () => {
     const stops = token(light, "--pf-sky").match(/#[0-9a-f]{6}/gi)!
-    const darkest = hex(stops[stops.length - 1])
+    const darkest = stops.map(hex).sort((a, b) => lum(a) - lum(b))[0]
     const row = token(light, "--pf-row").match(/rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)/)!
     const bg = mix([Number(row[1]), Number(row[2]), Number(row[3])], darkest, Number(row[4]))
     expect(ratio(hex(token(light, "--pf-fg-mute")), bg)).toBeGreaterThanOrEqual(4.5)
@@ -53,6 +53,20 @@ describe("글자 대비 4.5:1", () => {
     const hint = css.match(/\.pf-home-list-head a \{[^}]*?color: var\((--pf-[\w-]+)\)/)
     const hintToken = hint ? hint[1] : "--pf-fg-dim"
     expect(ratio(hex(token(dark, hintToken)), peak)).toBeGreaterThanOrEqual(4.5)
+  })
+})
+
+describe("구역 바탕 위 보조 글자의 대비 4.5:1", () => {
+  const cases = [
+    ["라이트", light],
+    ["다크", dark],
+  ].flatMap(([mode, src]) =>
+    ["--pf-fg-dim", "--pf-fg-mute"].flatMap((text) =>
+      ["--pf-bg", "--pf-bg-2", "--pf-band"].map((bg) => [mode, text, bg, src] as const),
+    ),
+  )
+  it.each(cases)("%s: %s / %s", (_, text, bg, src) => {
+    expect(ratio(hex(token(src, text)), hex(token(src, bg)))).toBeGreaterThanOrEqual(4.5)
   })
 })
 

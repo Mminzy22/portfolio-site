@@ -105,7 +105,7 @@ export default function Header() {
         <Link
           href="/"
           onClick={(e) => handleNavClick(e, "/")}
-          className="flex items-center gap-2.5 font-semibold tracking-tight"
+          className="flex min-h-[44px] items-center gap-2.5 font-semibold tracking-tight"
           aria-label="홈으로"
         >
           <span>Minji Park</span>
@@ -120,7 +120,7 @@ export default function Header() {
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative rounded-[var(--pf-r)] px-3 py-2 text-[13px] transition-colors ${
+                className={`relative inline-flex min-h-[44px] items-center rounded-[var(--pf-r)] px-3 text-sm transition-colors ${
                   isActive
                     ? "text-[var(--pf-fg)]"
                     : "text-[var(--pf-fg-dim)] hover:text-[var(--pf-fg)]"
@@ -155,12 +155,12 @@ export default function Header() {
       {/* 헤더의 backdrop-filter가 fixed 기준 박스를 헤더로 바꾸므로, 메뉴는 헤더 밖에 둡니다 */}
       {isMenuOpen && (
         <div className="fixed inset-0 z-[60] overflow-y-auto bg-[var(--pf-bg)] lg:hidden" role="dialog" aria-modal="true">
-          <div className="mx-auto max-w-[1240px] px-5 py-4">
+          <div className="mx-auto max-w-[1240px] px-5 py-1.5 md:px-7">
             <div className="flex items-center justify-between">
               <Link
                 href="/"
                 onClick={(e) => handleNavClick(e, "/")}
-                className="flex items-center gap-2.5 font-semibold tracking-tight"
+                className="flex min-h-[44px] items-center gap-2.5 font-semibold tracking-tight"
               >
                 <span>Minji Park</span>
               </Link>

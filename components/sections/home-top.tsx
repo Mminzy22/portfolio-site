@@ -16,7 +16,6 @@ export default function HomeTop() {
   return (
     <section className="pf-home">
       <div className="pf-home-halo" aria-hidden />
-      <div className="pf-frost" aria-hidden />
       <NetworkField className="absolute inset-0" />
 
       <div className="pf-home-wrap">

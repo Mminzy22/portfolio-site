@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest"
 import { SITE_URL } from "@/lib/site"
 
-vi.mock("next/font/google", () => ({ Inter: () => ({ variable: "" }), JetBrains_Mono: () => ({ variable: "" }) }))
+vi.mock("next/font/google", () => ({ Inter: () => ({ variable: "" }), JetBrains_Mono: () => ({ variable: "" }), Noto_Sans_KR: () => ({ variable: "" }) }))
 
 const meta = async (slug: string) => (await import("@/app/projects/[slug]/page")).generateMetadata({ params: Promise.resolve({ slug }) })
 
