@@ -14,7 +14,7 @@ export const results: Result[] = [
   {
     title: "Long과 Wide 조회",
     finding: "같은 태그를 여러 실행에서 조회할 때 Wide가 Long보다 3.41배 걸렸습니다.",
-    condition: "이 조회 방식에서의 결과입니다. 조회 방식에 따라 유리한 구조가 달라집니다.",
+    condition: "이 방식으로 조회했을 때의 결과입니다. 조회 방식에 따라 유리한 구조가 달라집니다.",
   },
   {
     title: "태그가 다른 Wide 테이블로 옮겨 가는 문제",

@@ -13,5 +13,10 @@ export const daphneExit: TroubleshootingCase = {
       label: "해결",
       body: "설정과 초기화를 먼저 마친 뒤 나머지 모듈을 불러오도록 순서를 바꿨습니다.",
     },
+    {
+      label: "함께 확인한 것",
+      format: "markdown",
+      body: "서비스 파일을 고친 뒤에는 `systemctl daemon-reload`를 실행해야 바뀐 내용이 적용됩니다.",
+    },
   ],
 }

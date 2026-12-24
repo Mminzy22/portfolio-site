@@ -75,14 +75,14 @@ function getSections({ title, gallery, features, caseStudy }: Project): Section[
       troubleshooting.featured.length + troubleshooting.more.length > 0 && {
         id: "troubleshooting",
         title: "트러블슈팅",
-        lead: "무엇이 문제였고, 어떻게 고쳐 왔는지 적었습니다.",
+        lead: "겪은 문제와 고친 과정입니다.",
         content: <Troubleshooting {...troubleshooting} />,
       },
     results &&
       results.length > 0 && {
         id: "results",
         title: "확인한 결과",
-        lead: "숫자마다 어떤 조건에서 잰 것인지 함께 적었습니다.",
+        lead: "숫자마다 잰 조건을 함께 적었습니다.",
         content: <Results items={results} source={resultsSource} />,
       },
     limits &&

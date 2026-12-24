@@ -36,7 +36,7 @@ const project: Project = {
       "개인 맞춤형 공공서비스 추천",
       "대화 기록 저장 및 조회 기능[blog:https://mminzy22.github.io/posts/Project13/]",
       "대화 흐름 기억[blog:https://mminzy22.github.io/posts/Project14/]",
-      "부족한 정보 → 웹검색",
+      "정보가 부족하면 웹 검색으로 보완",
       "보고서 작성[blog:https://mminzy22.github.io/posts/Project17/]",
     ],
     "공공 데이터 연동": [
@@ -44,8 +44,8 @@ const project: Project = {
       "K스타트업 안내책자 pdf 활용",
       "주기적 데이터 로드[blog:https://mminzy22.github.io/posts/Project08/]",
     ],
-    메일: ["회원가입 시 본인인증을 위한 메일 발송", "비밀번호 재설정 메일 발송", "전체유저 대상 공지메일 발송[blog:https://mminzy22.github.io/posts/Project10/]"],
-    결제: ["KG 이니시스 PG 사 연동[blog:https://mminzy22.github.io/posts/Project11/]", "결제 관련정보 DB 관리"],
+    메일: ["회원가입 시 본인인증을 위한 메일 발송", "비밀번호 재설정 메일 발송", "전체 회원에게 공지 메일 발송[blog:https://mminzy22.github.io/posts/Project10/]"],
+    결제: ["KG이니시스 결제 연동[blog:https://mminzy22.github.io/posts/Project11/]", "결제 관련정보 DB 관리"],
   },
   image: "/images/projects/project1/ainfo_index.png",
   gallery: [
@@ -64,7 +64,7 @@ const project: Project = {
   caseStudy: {
     facts: ["팀 프로젝트", "초기 회원 기능", "배포", "CrewAI 멀티에이전트 설계·구현"],
     intro:
-      "개인 맞춤형 공공서비스 추천 AI 챗봇입니다. Django Rest Framework(DRF)를 기반으로 API를 제공하며 AI 모델과 연동하여 실시간으로 사용자의 질의에 응답합니다. ChromaDB로 대량의 데이터를 효율적으로 저장하고 검색하도록 설계했습니다. Redis로 세션을 관리하고 캐싱해 성능을 최적화했습니다. Celery로 비동기 작업 처리를 구현해 사용자 경험을 향상시켰습니다.",
+      "나이, 지역 같은 정보에 맞춰 공공서비스를 추천하는 AI 챗봇입니다. API는 Django REST Framework로, 실시간 대화는 Django Channels로 만들었습니다. 정책 데이터는 ChromaDB에서 검색하고, 대화 기록은 Redis에 저장합니다. 메일 발송과 정기 데이터 수집은 Celery가 맡습니다.",
     flow: { lead: "질문을 먼저 분류하고, 일반 답변과 보고서를 다른 방식으로 만듭니다.", diagram: "ainfo/flow" },
     troubleshooting: { featured, more },
   },

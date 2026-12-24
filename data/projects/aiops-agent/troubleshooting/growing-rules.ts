@@ -3,7 +3,7 @@ import type { TroubleshootingCase } from "@/types/case-study"
 export const growingRules: TroubleshootingCase = {
   category: "진단",
   title: "고칠수록 진단 규칙이 늘어남",
-  problem: "원인을 잘못 짚을 때마다 판정 기준과 단계를 더했고, 하나를 고치면 다른 조건을 또 손봐야 했습니다.",
+  problem: "원인을 잘못 판단할 때마다 판정 기준과 단계를 더했고, 하나를 고치면 다른 조건을 또 손봐야 했습니다.",
   visual: {
     type: "diagram",
     id: "aiops-agent/growing-rules",
@@ -15,7 +15,7 @@ export const growingRules: TroubleshootingCase = {
     },
     {
       label: "다시 나눈 기준",
-      body: "상황마다 달라지는 판단은 LLM에, 어기면 안 되는 조건은 코드에 맡겼습니다.",
+      body: "상황마다 달라지는 판단은 LLM에 맡기고, 어기면 안 되는 조건은 코드로 정했습니다.",
     },
     {
       label: "해결",

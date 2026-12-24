@@ -53,7 +53,7 @@ test("Kickytime 내용", () => {
   expect(c.troubleshooting!.featured).toHaveLength(2)
   expect(c.troubleshooting!.more).toHaveLength(2)
   expect(JSON.stringify(p.features)).not.toContain("Blue/Green")
-  expect(c.intro).toContain("멀티 AZ VPC-ALB-ECS/EC2-RDS")
+  expect(c.intro).toContain("멀티 AZ VPC에 ALB, ECS와 EC2, RDS")
   expect(p.gallery).toHaveLength(4)
   expect(p.gallery!.join()).not.toContain("architecture")
   expect(c.flow!.detail!.image).toContain("kickytime_architecture")
@@ -63,14 +63,13 @@ test("Kickytime 내용", () => {
 test("AInfo 내용", () => {
   const p = getProjectBySlug("ainfo")!
   const { featured, more } = p.caseStudy!.troubleshooting!
-  expect(featured).toHaveLength(3)
-  expect(more).toHaveLength(14)
-  const text = JSON.stringify(more)
-  for (const n of ["01", "02", "03", "06", "06-2", "08", "09", "10", "10-1"]) {
-    expect(text).toContain(`/images/projects/project1/trouble${n}.png`)
-  }
-  expect(more.filter(({ remaining }) => remaining === "해결을 확인하지 못했습니다.")).toHaveLength(2)
-  expect(more.flatMap(({ steps }) => steps.map(({ body }) => body)).join("\n")).toContain("(\\d{3})\\s*▶▶")
+  const cases = [...featured, ...more]
+  expect(featured).toHaveLength(4)
+  expect(cases).toHaveLength(15)
+  expect(cases.filter(({ category }) => ["BE", "DB", "FE"].includes(category))).toEqual([])
+  // CrewAI의 used_tools는 횟수를 세는 값이라 도구 사용을 강제하지 못함
+  expect(JSON.stringify(more.find(({ title }) => title.includes("도구를 쓰지 않고")))).toContain("강제하지 못합니다")
+  expect(JSON.stringify(featured)).toContain("4.70초에서 0.69초")
   expect(Object.keys(p.features!)).toEqual(["회원", "챗봇", "공공 데이터 연동", "메일", "결제"])
   expect(p.gallery).toHaveLength(3)
 })

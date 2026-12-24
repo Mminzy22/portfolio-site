@@ -2,7 +2,7 @@ import type { Decision } from "@/types/case-study"
 
 export const llmAndCode: Decision = {
   title: "진단은 LLM, 통제는 코드",
-  choice: "판단은 맡기고, 할 수 있는 범위는 코드로 묶었습니다.",
+  choice: "판단은 LLM에 맡겼지만 할 수 있는 범위는 코드로 제한했습니다.",
   notes: [
     {
       label: "이유",

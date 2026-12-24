@@ -10,7 +10,7 @@ const project: Project = {
   keyTech: ["LangChain", "Pinecone", "PostgreSQL"],
   technologies: ["Python", "Streamlit", "Pinecone", "PostgreSQL", "LangChain", "LangGraph"],
   features: [
-    "Pinecone에 저장된 문서를 바탕으로 적절한 면접 질문을 생성[blog:https://mminzy22.github.io/posts/Project04/]",
+    "Pinecone에 저장된 문서를 바탕으로 면접 질문 생성[blog:https://mminzy22.github.io/posts/Project04/]",
     "사용자가 입력한 답변을 RAG 기반으로 평가",
     "사용자별 채팅 세션을 생성하고 데이터베이스에 저장",
     "PostgreSQL을 활용하여 채팅 내역 조회 가능",
@@ -32,7 +32,7 @@ const project: Project = {
   caseStudy: {
     facts: ["팀 프로젝트", "RDB 설계 및 구현"],
     intro:
-      "AI 기반 대화형 챗봇을 개발하는 프로젝트입니다. LangChain과 Pinecone을 활용한 RAG(Retrieval-Augmented Generation) 모델로 주어진 문서를 참고해 면접 질문을 생성하고 답변을 평가합니다.",
+      "개발자 기술 면접을 연습하는 챗봇입니다. LangChain과 Pinecone으로 만든 RAG가 저장된 문서를 참고해 면접 질문을 만들고 답변을 평가합니다.",
   },
 }
 

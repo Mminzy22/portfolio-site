@@ -33,20 +33,20 @@ const project: Project = {
     "백엔드 API": [
       "Spring Boot 3.5.4 기반 REST API[blog:https://mminzy22.github.io/posts/Project18/]",
       "풋살 매칭 CRUD 및 참여/취소 기능",
-      "관리자 전용 경기 개설/삭제",
+      "관리자의 경기 개설과 삭제",
       "중복 참여 방지 및 정원 제한 검증"
     ],
     "프론트엔드": [
       "React + TypeScript + Vite",
       "Zustand 상태 관리",
       "Axios 인터셉터로 인증 토큰 자동 처리",
-      "반응형 UI 및 사용자 친화적 인터페이스"
+      "휴대폰과 PC에 맞춘 반응형 화면"
     ],
     "클라우드 인프라": [
       "멀티 AZ VPC 아키텍처[blog:https://mminzy22.github.io/posts/Project21/]",
       "프라이빗 서브넷의 ECS/EC2 + RDS",
       "퍼블릭 서브넷의 ALB + NAT Gateway",
-      "VPC 엔드포인트로 AWS 서비스 접근 최적화"
+      "VPC 엔드포인트로 AWS 서비스에 내부 경로로 연결"
     ],
     "CI/CD 파이프라인": [
       "GitHub Actions 기반 자동화[blog:https://mminzy22.github.io/posts/Project22/]",
@@ -80,7 +80,7 @@ const project: Project = {
   caseStudy: {
     facts: ["팀 프로젝트", "팀장", "백엔드 개발", "클라우드 인프라", "CI/CD"],
     intro:
-      "풋살 매칭 서비스로, Spring Boot 기반 백엔드와 React 프론트엔드를 AWS 클라우드 환경에 배포했습니다. 멀티 AZ VPC-ALB-ECS/EC2-RDS 3티어 아키텍처를 설계하고 AWS Cognito로 인증을 처리했습니다. GitHub Actions→ECR→ECS/EC2로 이어지는 CI/CD 파이프라인을 구축했습니다. 프론트엔드는 S3+CloudFront로 정적 호스팅하고 백엔드는 ECS Fargate와 EC2를 혼용하여 운영합니다.",
+      "풋살 매칭 서비스입니다. Spring Boot 백엔드와 React 프론트엔드를 만들어 AWS에 배포했습니다. 멀티 AZ VPC에 ALB, ECS와 EC2, RDS를 3티어로 나눠 두었고 로그인은 AWS Cognito로 처리했습니다. GitHub Actions가 이미지를 ECR에 올리면 ECS와 EC2에 배포됩니다. 프론트엔드는 S3와 CloudFront로 제공했습니다.",
     flow: {
       lead: "로그인한 회원만 참여할 수 있고, 마감됐거나 이미 신청한 경기는 막습니다.",
       diagram: "kickytime/flow",
@@ -90,7 +90,7 @@ const project: Project = {
         image: "/images/projects/project3/kickytime_architecture_v2.png",
       },
     },
-    decisions: { lead: "인프라를 어떻게 나눴고, 지금 다시 만든다면 무엇을 바꿀지 적었습니다.", items: decisions },
+    decisions: { lead: "인프라를 나눈 방식과 지금 다시 만든다면 바꿀 점입니다.", items: decisions },
     troubleshooting: { featured, more },
   },
 }

@@ -12,7 +12,7 @@ export default function SkillsSection() {
     <Section id="skills">
       <SectionHeader
         title="기술 스택"
-        description="이 사이트에 실린 프로젝트에서 쓴 기술은 이름 아래에 프로젝트를 적었습니다. 화살표가 있는 항목을 누르면 관련 블로그 글 목록으로 이동합니다."
+        description="이름 아래는 그 기술을 쓴 프로젝트입니다. 화살표가 있는 항목을 누르면 관련 블로그 글 목록이 열립니다."
       />
       <SkillList skills={skills} categories={skillCategories} usedIn={usedIn} />
     </Section>

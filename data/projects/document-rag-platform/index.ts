@@ -28,7 +28,7 @@ const project: Project = {
     notice: "실무 프로젝트라 코드와 실제 화면은 공개하지 않습니다.",
     changes: { lead: "전에 쓰던 사내 RAG 챗의 문서 처리 방식, 그리고 첫 평가 방식과 비교했습니다.", items: changes },
     flow: { lead: "사람이 승인한 결과만 적재합니다.", diagram: "document-rag-platform/flow" },
-    parts: { lead: "답변의 품질을 정하는 네 부분입니다. 단계마다 규칙과 LLM 중 누가 하는지도 적었습니다.", items: parts },
+    parts: { lead: "답변의 품질을 정하는 네 부분입니다. 단계마다 규칙으로 처리하는지 LLM이 처리하는지도 적었습니다.", items: parts },
     decisions: {
       lead: "MinerU, LightRAG, Ragas, bge-m3는 공개된 도구와 모델입니다. 그대로 쓰기 어려운 부분을 어떻게 채웠는지 적었습니다.",
       items: decisions,

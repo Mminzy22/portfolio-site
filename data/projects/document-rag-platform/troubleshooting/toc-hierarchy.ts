@@ -2,7 +2,7 @@ import type { TroubleshootingCase } from "@/types/case-study"
 
 export const tocHierarchy: TroubleshootingCase = {
   category: "구조",
-  title: "목차가 여러 겹인 문서에서 제목 계층이 뒤집힘",
+  title: "목차가 여러 개인 문서에서 제목 계층이 뒤집힘",
   problem: "큰 묶음의 이름이 가장 낮은 제목이 되고, 그 아래 조항이 더 높은 제목이 됐습니다.",
   visual: {
     type: "diagram",

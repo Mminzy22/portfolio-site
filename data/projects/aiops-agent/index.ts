@@ -26,7 +26,7 @@ const project: Project = {
     notice: "실무 프로젝트라 코드와 실제 화면은 공개하지 않습니다.",
     changes: { lead: "일하는 방식과 에이전트의 구조가 어떻게 바뀌었는지 나눠 적었습니다.", items: changes },
     flow: { lead: "조치는 사람이 승인해야 다음으로 넘어갑니다.", diagram: "aiops-agent/flow" },
-    decisions: { lead: "무엇을 골랐고, 왜 그렇게 했는지 적었습니다.", items: decisions },
+    decisions: { lead: "고른 방법과 그렇게 한 이유입니다.", items: decisions },
     troubleshooting: { featured, more },
     limits,
     related: [
