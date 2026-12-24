@@ -318,6 +318,11 @@
       transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
     transition-delay: var(--d, 0ms);
   }
+  /* 긴 목록은 이동 없이 한 번에 */
+  .pf-js [data-reveal="fade"] {
+    transform: none;
+    transition: opacity 200ms ease-out;
+  }
   .pf-js [data-reveal].is-in {
     opacity: 1;
     transform: none;

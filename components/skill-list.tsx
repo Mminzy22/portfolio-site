@@ -1,4 +1,3 @@
-import type React from "react"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import type { Skill, SkillCategory } from "@/types/skill"
@@ -19,16 +18,14 @@ export default function SkillList({ skills, categories, usedIn }: SkillListProps
     .filter((g) => g.items.length > 0)
 
   return (
-    <div className="border-t border-[var(--pf-border)]">
+    <div data-reveal="fade" className="border-t border-[var(--pf-border)]">
       {groups.map((group, i) => (
         <div
           key={group.category}
-          data-reveal
-          style={{ "--d": `${i * 60}ms` } as React.CSSProperties}
-          className="grid gap-4 border-b border-[var(--pf-border)] px-1 py-5 transition-colors hover:bg-[var(--pf-surface)] md:grid-cols-[240px_1fr] md:items-start md:px-3"
+          className="grid gap-4 border-b border-[var(--pf-border)] px-1 py-5 md:grid-cols-[240px_1fr] md:items-start md:px-3"
         >
           <div className="flex items-baseline gap-3">
-            <span className="text-[13px] font-medium text-[hsl(var(--pf-accent))]">
+            <span className="text-[13px] font-medium text-[var(--pf-fg-mute)]">
               {String(i + 1).padStart(2, "0")}
             </span>
             <span className="text-lg font-semibold tracking-tight text-[var(--pf-fg)]">{group.category}</span>
@@ -43,11 +40,11 @@ export default function SkillList({ skills, categories, usedIn }: SkillListProps
                   href={skill.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group ${itemClass} hover:border-[hsl(var(--pf-accent)/0.6)] hover:text-[hsl(var(--pf-accent))]`}
+                  className={`${itemClass} hover:border-[var(--pf-border-2)]`}
                 >
                   <span className="flex items-center gap-1.5">
                     {skill.name}
-                    <ArrowUpRight aria-hidden className="h-3 w-3 opacity-40 transition-all group-hover:-translate-y-px group-hover:translate-x-px group-hover:opacity-100" />
+                    <ArrowUpRight aria-hidden className="h-3 w-3 opacity-60" />
                   </span>
                   <UsedIn projects={usedIn[skill.name]} />
                 </Link>
