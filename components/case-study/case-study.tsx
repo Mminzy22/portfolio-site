@@ -38,7 +38,7 @@ function Flow({ diagram, detail, title }: NonNullable<Project["caseStudy"]["flow
 
 /** 있는 구역만 순서대로. 구역 순서를 바꾸려면 여기만 고치면 됨 */
 function getSections({ title, gallery, features, caseStudy }: Project): Section[] {
-  const { changes, flow, parts, decisions, troubleshooting, results, limits, nextStep, related } = caseStudy
+  const { changes, flow, parts, decisions, troubleshooting, results, resultsSource, limits, nextStep, related } = caseStudy
   const sections: (Section | false | undefined)[] = [
     changes &&
       changes.items.length > 0 && {
@@ -83,7 +83,7 @@ function getSections({ title, gallery, features, caseStudy }: Project): Section[
         id: "results",
         title: "확인한 결과",
         lead: "숫자마다 어떤 조건에서 잰 것인지 함께 적었습니다.",
-        content: <Results items={results} />,
+        content: <Results items={results} source={resultsSource} />,
       },
     limits &&
       limits.length > 0 && {

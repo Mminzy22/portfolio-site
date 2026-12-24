@@ -29,6 +29,7 @@ const project: Project = {
     decisions: { lead: "무엇을 골랐고, 왜 그렇게 했는지 적었습니다.", items: decisions },
     troubleshooting: { featured, more },
     results,
+    resultsSource: { title: "발표 포스터 보기 (PDF)", url: "/files/2026-koes-poster.pdf" },
     limits,
     nextStep: "구현을 마쳤고, 적재한 테이블은 모델 학습에 쓰이고 있습니다.",
   },

@@ -40,7 +40,7 @@ test("시뮬레이터 내용", () => {
   expect(c.decisions!.items).toHaveLength(2)
   expect(c.troubleshooting!.featured).toHaveLength(2)
   expect(c.troubleshooting!.more).toHaveLength(5)
-  expect(c.results).toHaveLength(3)
+  expect(c.results).toHaveLength(4)
   expect(c.limits).toHaveLength(3)
   expect(c.nextStep).toContain("모델 학습")
 })

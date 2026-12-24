@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react"
 import type { Limit, Result } from "@/types/case-study"
 
 /** 제목 · 가운데 · 오른쪽(강조)의 3열 판. 좁은 화면에서는 한 줄로 쌓음 */
@@ -19,9 +20,16 @@ function Rows({ labels, rows }: { labels: [string, string]; rows: { title: strin
   )
 }
 
-export function Results({ items }: { items: Result[] }) {
+export function Results({ items, source }: { items: Result[]; source?: { title: string; url: string } }) {
   return (
-    <Rows labels={["조건과 한계", "결과"]} rows={items.map((r) => ({ title: r.title, cells: [r.condition, r.finding] }))} />
+    <>
+      <Rows labels={["조건과 한계", "결과"]} rows={items.map((r) => ({ title: r.title, cells: [r.condition, r.finding] }))} />
+      {source && (
+        <a href={source.url} target="_blank" rel="noopener noreferrer" className="pf-case-source">
+          {source.title} <ArrowUpRight aria-hidden="true" />
+        </a>
+      )}
+    </>
   )
 }
 

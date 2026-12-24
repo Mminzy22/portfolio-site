@@ -4,7 +4,10 @@ export interface Publication {
   title: string
   venue: string
   year: number
+  /** 논문은 DOI, 포스터는 public/files 아래 PDF */
   url?: string
+  /** 목록에 작게 보여 줄 첫 장 */
+  preview?: { src: string; width: number; height: number }
 }
 
 export const publications: Publication[] = [
@@ -23,5 +26,7 @@ export const publications: Publication[] = [
     title: "원자력발전소 시뮬레이터 시계열 데이터의 실행 간 TAG 구성 변화와 Long/Wide 스키마 안정성",
     venue: "한국에너지학회 추계학술발표회",
     year: 2026,
+    url: "/files/2026-koes-poster.pdf",
+    preview: { src: "/images/publications/2026-koes-poster.webp", width: 721, height: 960 },
   },
 ]

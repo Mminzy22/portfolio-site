@@ -73,6 +73,8 @@ export interface CaseStudy {
   decisions?: { lead: string; items: Decision[] }
   troubleshooting?: { featured: TroubleshootingCase[]; more: TroubleshootingCase[] }
   results?: Result[]
+  /** 결과의 근거가 된 발표 자료 */
+  resultsSource?: { title: string; url: string }
   limits?: Limit[]
   nextStep?: string
   related?: { title: string; url: string }[]
