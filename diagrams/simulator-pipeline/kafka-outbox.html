@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>원본과 보낼 메시지를 함께 저장한다</title></head><body><svg viewBox="0 0 320 248" role="img" aria-labelledby="simulator-pipeline-kafka-outbox-title simulator-pipeline-kafka-outbox-desc" xmlns="http://www.w3.org/2000/svg"><title id="simulator-pipeline-kafka-outbox-title">원본과 보낼 메시지를 함께 저장한다</title><desc id="simulator-pipeline-kafka-outbox-desc">한 시점의 원본과 Kafka로 보낼 메시지를 한 번에 저장한다. 메시지는 Kafka가 받았다고 확인한 것만 완료로 표시하고, 확인이 없으면 같은 번호로 다시 보낸다.</desc><defs><marker id="simulator-pipeline-kafka-outbox-muted" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f3842"/></marker><marker id="simulator-pipeline-kafka-outbox-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8f2438"/></marker></defs>
+<path d="M160,48 L160,72" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-kafka-outbox-muted)"/>
+<rect x="8" y="72" width="304" height="84" rx="4" fill="#e0e5ea"/>
+<path d="M86,148 L86,192" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-kafka-outbox-muted)"/>
+<path d="M216,148 L216,192" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-kafka-outbox-muted)"/>
+<path d="M256,192 L256,148" fill="none" stroke="#2f3842" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#simulator-pipeline-kafka-outbox-muted)"/>
+<rect x="92" y="8" width="136" height="40" rx="4" fill="#d5dae0"/><rect x="92" y="8" width="136" height="40" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="160.0" y="32.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">한 시점의 값</text>
+<text x="20" y="92" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="start">둘 다 저장되거나, 둘 다 안 되거나</text>
+<rect x="20" y="100" width="132" height="48" rx="4" fill="#d5dae0"/><rect x="20" y="100" width="132" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="86.0" y="121.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">원본</text>
+<text x="86.0" y="138.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">적재에 사용</text>
+<rect x="168" y="100" width="132" height="48" rx="4" fill="#d5dae0"/><rect x="168" y="100" width="132" height="48" rx="4" fill="rgba(143,36,56,0.09)" stroke="#8f2438" stroke-width="1"/>
+<text x="234.0" y="121.0" fill="#8f2438" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">보낼 메시지</text>
+<text x="234.0" y="138.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">번호를 붙임</text>
+<rect x="20" y="192" width="132" height="48" rx="4" fill="#d5dae0"/><rect x="20" y="192" width="132" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="86.0" y="220.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">변환과 적재</text>
+<rect x="168" y="192" width="132" height="48" rx="4" fill="#d5dae0"/><rect x="168" y="192" width="132" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="234.0" y="213.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">Kafka</text>
+<text x="234.0" y="230.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">받으면 완료로 표시</text>
+</svg></body></html>

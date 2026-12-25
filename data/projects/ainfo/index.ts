@@ -1,4 +1,5 @@
 import type { Project } from "@/types/project"
+import { parts } from "./parts"
 import { featured, more } from "./troubleshooting"
 
 const project: Project = {
@@ -36,7 +37,7 @@ const project: Project = {
       "개인 맞춤형 공공서비스 추천",
       "대화 기록 저장 및 조회 기능[blog:https://mminzy22.github.io/posts/Project13/]",
       "대화 흐름 기억[blog:https://mminzy22.github.io/posts/Project14/]",
-      "정보가 부족하면 웹 검색으로 보완",
+      "상세 질문과 맞춤 추천에는 웹 검색도 함께 사용",
       "보고서 작성[blog:https://mminzy22.github.io/posts/Project17/]",
     ],
     "공공 데이터 연동": [
@@ -49,6 +50,7 @@ const project: Project = {
   },
   image: "/images/projects/project1/ainfo_index.png",
   gallery: [
+    "/images/projects/project1/ainfo_index.png",
     "/images/projects/project1/ainfo_report.gif",
     "/images/projects/project1/ainfo_pay.gif",
     "/images/projects/project1/ainfo_s.gif",
@@ -64,8 +66,17 @@ const project: Project = {
   caseStudy: {
     facts: ["팀 프로젝트", "초기 회원 기능", "배포", "CrewAI 멀티에이전트 설계·구현"],
     intro:
-      "나이, 지역 같은 정보에 맞춰 공공서비스를 추천하는 AI 챗봇입니다. API는 Django REST Framework로, 실시간 대화는 Django Channels로 만들었습니다. 정책 데이터는 ChromaDB에서 검색하고, 대화 기록은 Redis에 저장합니다. 메일 발송과 정기 데이터 수집은 Celery가 맡습니다.",
-    flow: { lead: "질문을 먼저 분류하고, 일반 답변과 보고서를 다른 방식으로 만듭니다.", diagram: "ainfo/flow" },
+      "나이, 지역 같은 정보에 맞춰 공공서비스를 추천하는 AI 챗봇입니다. API는 Django REST Framework로, 실시간 대화는 Django Channels로 만들었습니다. 정책 데이터는 ChromaDB에서 검색합니다. 이어지는 대화는 Redis로 기억하고, 채팅 기록은 PostgreSQL에 저장합니다. 메일 발송과 정기 데이터 수집은 Celery가 맡습니다.",
+    flow: {
+      lead: "질문을 먼저 분류한 뒤, 사용자가 고른 모드와 질문 종류에 따라 답변하는 방식이 달라집니다.",
+      diagram: "ainfo/flow",
+      detail: {
+        title: "전체 서비스 구성",
+        lead: "프로젝트 때 그린 설계도를 실제 연결에 맞게 다시 정리했습니다. 누르면 크게 볼 수 있습니다.",
+        image: "/images/projects/project1/ainfo_architecture.png",
+      },
+    },
+    parts: { lead: "질문을 나누는 방법과 보고서를 만드는 순서입니다.", items: parts },
     troubleshooting: { featured, more },
   },
 }

@@ -1,33 +1,53 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><title>질문에서 조치까지, 누가 무엇을 하나</title></head><body><svg viewBox="0 0 960 268" role="img" aria-labelledby="flow3-wide-title flow3-wide-desc" xmlns="http://www.w3.org/2000/svg"><title id="flow3-wide-title">질문에서 조치까지, 누가 무엇을 하나</title><desc id="flow3-wide-desc">운영자가 질문하면 LLM이 조회를 고르고 코드가 대상을 확인해 실행한다. 조치는 운영자가 승인하고 코드가 다시 확인한 뒤 실행한다.</desc><defs><marker id="flow3-wide-muted" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f3842"/></marker><marker id="flow3-wide-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8f2438"/></marker></defs>
-<rect x="0" y="0" width="960" height="84" rx="4" fill="#e0e5ea"/>
-<rect x="0" y="92" width="960" height="84" rx="4" fill="#e0e5ea"/>
-<rect x="0" y="184" width="960" height="84" rx="4" fill="#e0e5ea"/>
-<path d="M188,42 L254,42 Q262,42 262,50 L262,110" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#flow3-wide-muted)"/>
-<path d="M312,134 L378,134 Q386,134 386,142 L386,202" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#flow3-wide-muted)"/>
-<path d="M436,226 L502,226 Q510,226 510,218 L510,158" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#flow3-wide-muted)"/>
-<path d="M560,134 L626,134 Q634,134 634,126 L634,66" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#flow3-wide-muted)"/>
-<path d="M684,42 L750,42 Q758,42 758,50 L758,202" fill="none" stroke="#8f2438" stroke-width="1.2" marker-end="url(#flow3-wide-accent)"/>
-<path d="M808,226 L832,226" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#flow3-wide-muted)"/>
-<text x="20" y="47" fill="#10161d" font-size="14" font-weight="700" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="start">운영자</text>
-<text x="20" y="139" fill="#10161d" font-size="14" font-weight="700" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="start">LLM</text>
-<text x="20" y="231" fill="#10161d" font-size="14" font-weight="700" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="start">코드</text>
-<rect x="88" y="18" width="100" height="48" rx="4" fill="#d5dae0"/><rect x="88" y="18" width="100" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="138.0" y="46.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">질문</text>
-<rect x="212" y="110" width="100" height="48" rx="4" fill="#d5dae0"/><rect x="212" y="110" width="100" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="262.0" y="138.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">조회 고르기</text>
-<rect x="336" y="202" width="100" height="48" rx="4" fill="#d5dae0"/><rect x="336" y="202" width="100" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="386.0" y="223.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">대상 확인</text>
-<text x="386.0" y="240.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">조회 실행</text>
-<rect x="460" y="110" width="100" height="48" rx="4" fill="#d5dae0"/><rect x="460" y="110" width="100" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="510.0" y="131.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">원인 정리</text>
-<text x="510.0" y="148.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">답변 작성</text>
-<rect x="584" y="18" width="100" height="48" rx="4" fill="#d5dae0"/><rect x="584" y="18" width="100" height="48" rx="4" fill="rgba(143,36,56,0.09)" stroke="#8f2438" stroke-width="1"/>
-<text x="634.0" y="39.0" fill="#8f2438" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">‘실행’ 입력</text>
-<text x="634.0" y="56.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">5분 안에</text>
-<rect x="708" y="202" width="100" height="48" rx="4" fill="#d5dae0"/><rect x="708" y="202" width="100" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="758.0" y="230.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">대상 재확인</text>
-<rect x="832" y="202" width="100" height="48" rx="4" fill="#d5dae0"/><rect x="832" y="202" width="100" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="882.0" y="223.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">명령 실행</text>
-<text x="882.0" y="240.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">결과 확인</text>
+<html lang="ko"><head><meta charset="utf-8"><title>질문에서 조치까지, 누가 무엇을 하나</title></head><body><svg viewBox="0 0 960 312" role="img" aria-labelledby="aiops-agent-flow-wide-title aiops-agent-flow-wide-desc" xmlns="http://www.w3.org/2000/svg"><title id="aiops-agent-flow-wide-title">질문에서 조치까지, 누가 무엇을 하나</title><desc id="aiops-agent-flow-wide-desc">운영자의 질문을 LLM이 분류하고, 운영 작업이면 대상을 확인해 필요한 조회만 실행한다. 조치는 운영자가 승인해야 하며, 코드가 대상을 다시 확인한 뒤 실행한다.</desc><defs><marker id="aiops-agent-flow-wide-muted" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f3842"/></marker><marker id="aiops-agent-flow-wide-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8f2438"/></marker></defs>
+<line x1="8" y1="16" x2="952" y2="16" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<line x1="8" y1="104" x2="952" y2="104" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<line x1="8" y1="192" x2="952" y2="192" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<line x1="8" y1="280" x2="952" y2="280" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<path d="M120.0,84 L120,140 Q120.0,148 128,148 L184,148" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#aiops-agent-flow-wide-muted)"/>
+<path d="M232.0,124 L232.0,84" fill="none" stroke="#2f3842" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#aiops-agent-flow-wide-muted)"/>
+<path d="M280,148 L320,148 Q328.0,148 328,156 L328.0,212" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#aiops-agent-flow-wide-muted)"/>
+<path d="M360.0,212 L360.0,84" fill="none" stroke="#2f3842" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#aiops-agent-flow-wide-muted)"/>
+<path d="M392,236 L448,236 Q456.0,236 456,228 L456.0,172" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#aiops-agent-flow-wide-muted)"/>
+<path d="M504,148 L560,148 Q568.0,148 568,156 L568.0,212" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#aiops-agent-flow-wide-muted)"/>
+<path d="M616,236 L672,236 Q680.0,236 680,228 L680.0,172" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#aiops-agent-flow-wide-muted)"/>
+<path d="M680.0,124 L680.0,84" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#aiops-agent-flow-wide-muted)"/>
+<path d="M728,60 L784,60 Q792.0,60 792,68 L792.0,212" fill="none" stroke="#8f2438" stroke-width="1.2" marker-end="url(#aiops-agent-flow-wide-accent)"/>
+<path d="M840,236 L856,236" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#aiops-agent-flow-wide-muted)"/>
+<text x="8" y="64" fill="#2f3842" font-size="13" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="start">운영자</text>
+<text x="8" y="152" fill="#2f3842" font-size="13" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="start">LLM</text>
+<text x="8" y="240" fill="#2f3842" font-size="13" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="start">코드</text>
+<rect x="72" y="36" width="96" height="48" rx="4" fill="#d5dae0"/><rect x="72" y="36" width="96" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="120.0" y="64.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">질문</text>
+<rect x="184" y="124" width="96" height="48" rx="4" fill="#d5dae0"/><rect x="184" y="124" width="96" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="232.0" y="145.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">질문 분류</text>
+<text x="232.0" y="162.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">네 종류로</text>
+<rect x="184" y="36" width="96" height="48" rx="4" fill="#d5dae0"/><rect x="184" y="36" width="96" height="48" rx="4" fill="#d5dae0" stroke="#2f3842" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="232.0" y="57.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">바로 답변</text>
+<text x="232.0" y="74.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">지식·사용법</text>
+<rect x="296" y="212" width="96" height="48" rx="4" fill="#d5dae0"/><rect x="296" y="212" width="96" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="344.0" y="233.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">대상 확인</text>
+<text x="344.0" y="250.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">알람과 장비</text>
+<rect x="296" y="36" width="96" height="48" rx="4" fill="#d5dae0"/><rect x="296" y="36" width="96" height="48" rx="4" fill="#d5dae0" stroke="#2f3842" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="344.0" y="57.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">되묻기</text>
+<text x="344.0" y="74.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">모르겠으면</text>
+<rect x="408" y="124" width="96" height="48" rx="4" fill="#d5dae0"/><rect x="408" y="124" width="96" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="456.0" y="145.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">조회 계획</text>
+<text x="456.0" y="162.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">필요한 것만</text>
+<rect x="520" y="212" width="96" height="48" rx="4" fill="#d5dae0"/><rect x="520" y="212" width="96" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="568.0" y="233.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">조회 실행</text>
+<text x="568.0" y="250.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">여러 곳 동시</text>
+<rect x="632" y="124" width="96" height="48" rx="4" fill="#d5dae0"/><rect x="632" y="124" width="96" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="680.0" y="145.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">원인 정리</text>
+<text x="680.0" y="162.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">답변 작성</text>
+<rect x="632" y="36" width="96" height="48" rx="4" fill="#d5dae0"/><rect x="632" y="36" width="96" height="48" rx="4" fill="rgba(143,36,56,0.09)" stroke="#8f2438" stroke-width="1"/>
+<text x="680.0" y="57.0" fill="#8f2438" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">실행 승인</text>
+<text x="680.0" y="74.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">5분 안에</text>
+<rect x="744" y="212" width="96" height="48" rx="4" fill="#d5dae0"/><rect x="744" y="212" width="96" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="792.0" y="233.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">대상 재확인</text>
+<text x="792.0" y="250.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">명령도 비교</text>
+<rect x="856" y="212" width="96" height="48" rx="4" fill="#d5dae0"/><rect x="856" y="212" width="96" height="48" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="904.0" y="233.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">명령 실행</text>
+<text x="904.0" y="250.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">결과 확인</text>
+<text x="8" y="302" fill="#3a434d" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="start">강조색: 사람이 승인해야 넘어가는 곳 · 점선: 바로 끝나거나 되묻는 경우</text>
 </svg></body></html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>확인을 통과한 것만 정식 위치로 옮긴다</title></head><body><svg viewBox="0 0 320 392" role="img" aria-labelledby="simulator-pipeline-staged-load-title simulator-pipeline-staged-load-desc" xmlns="http://www.w3.org/2000/svg"><title id="simulator-pipeline-staged-load-title">확인을 통과한 것만 정식 위치로 옮긴다</title><desc id="simulator-pipeline-staged-load-desc">Long 파일은 임시 폴더에 쓰고 원본과 모든 값을 대조한 뒤 정식 폴더로 옮긴다. HDFS에도 임시 경로에 올린 뒤 옮기고, Hive에서 행 수가 맞아야 완료로 처리한다.</desc><defs><marker id="simulator-pipeline-staged-load-muted" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f3842"/></marker><marker id="simulator-pipeline-staged-load-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8f2438"/></marker></defs>
+<rect x="0.5" y="0.5" width="155" height="391" rx="4" fill="#e0e5ea" stroke="rgba(20,28,38,0.18)"/>
+<rect x="164.5" y="0.5" width="155" height="391" rx="4" fill="#e0e5ea" stroke="rgba(20,28,38,0.18)"/>
+<path d="M78,80 L78,96" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-staged-load-muted)"/>
+<path d="M144,118 L234,118 Q242,118 242,126 L242,156" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-staged-load-muted)"/>
+<path d="M176,178 L86,178 Q78,178 78,186 L78,216" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-staged-load-muted)"/>
+<path d="M144,238 L234,238 Q242,238 242,246 L242,276" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-staged-load-muted)"/>
+<path d="M242,320 L242,336" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-staged-load-muted)"/>
+<text x="78" y="24" fill="#10161d" font-size="13" font-weight="700" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">임시 위치</text>
+<text x="242" y="24" fill="#10161d" font-size="13" font-weight="700" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">정식 위치</text>
+<rect x="12" y="36" width="132" height="44" rx="4" fill="#d5dae0"/><rect x="12" y="36" width="132" height="44" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="78.0" y="55.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">Long 파일 쓰기</text>
+<text x="78.0" y="72.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">로컬 임시 폴더</text>
+<rect x="12" y="96" width="132" height="44" rx="4" fill="#d5dae0"/><rect x="12" y="96" width="132" height="44" rx="4" fill="rgba(143,36,56,0.09)" stroke="#8f2438" stroke-width="1"/>
+<text x="78.0" y="115.0" fill="#8f2438" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">값 전체 대조</text>
+<text x="78.0" y="132.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">다르면 버림</text>
+<rect x="176" y="156" width="132" height="44" rx="4" fill="#d5dae0"/><rect x="176" y="156" width="132" height="44" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="242.0" y="175.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">로컬 정식 폴더</text>
+<text x="242.0" y="192.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">여기서 Wide 생성</text>
+<rect x="12" y="216" width="132" height="44" rx="4" fill="#d5dae0"/><rect x="12" y="216" width="132" height="44" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="78.0" y="235.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">HDFS 임시 경로</text>
+<text x="78.0" y="252.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">다 올릴 때까지</text>
+<rect x="176" y="276" width="132" height="44" rx="4" fill="#d5dae0"/><rect x="176" y="276" width="132" height="44" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="242.0" y="295.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">HDFS 정식 경로</text>
+<text x="242.0" y="312.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">Hive에 등록</text>
+<rect x="176" y="336" width="132" height="44" rx="4" fill="#d5dae0"/><rect x="176" y="336" width="132" height="44" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="242.0" y="355.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">행 수 확인</text>
+<text x="242.0" y="372.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">맞아야 완료</text>
+</svg></body></html>

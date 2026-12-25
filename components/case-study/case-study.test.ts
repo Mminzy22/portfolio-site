@@ -92,7 +92,7 @@ test("AIOps 상세", () => {
   const body = render(getProjectBySlug("aiops-agent")!)
   expect(body.querySelectorAll("h1")).toHaveLength(1)
   expect(body.querySelector("#changes")!.textContent).toContain("첫 버전")
-  expect([...body.querySelectorAll("section")].map((s) => s.id)).toEqual(["changes", "flow", "decisions", "troubleshooting", "limits", "related"])
+  expect([...body.querySelectorAll("section")].map((s) => s.id)).toEqual(["changes", "flow", "parts", "decisions", "troubleshooting", "limits", "related"])
   const ids = [...body.querySelectorAll("[id]")].map((el) => el.id)
   expect(new Set(ids).size).toBe(ids.length)
 })

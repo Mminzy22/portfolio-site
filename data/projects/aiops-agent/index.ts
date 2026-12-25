@@ -2,6 +2,7 @@ import type { Project } from "@/types/project"
 import { changes } from "./changes"
 import { decisions } from "./decisions"
 import { limits } from "./limits"
+import { parts } from "./parts"
 import { featured, more } from "./troubleshooting"
 
 const project: Project = {
@@ -25,7 +26,11 @@ const project: Project = {
     facts: ["팀 프로젝트", "신규 구축"],
     notice: "실무 프로젝트라 코드와 실제 화면은 공개하지 않습니다.",
     changes: { lead: "일하는 방식과 에이전트의 구조가 어떻게 바뀌었는지 나눠 적었습니다.", items: changes },
-    flow: { lead: "조치는 사람이 승인해야 다음으로 넘어갑니다.", diagram: "aiops-agent/flow" },
+    flow: {
+      lead: "질문을 분류해 필요한 조회만 실행하고, 조치는 사람이 승인해야 다음으로 넘어갑니다.",
+      diagram: "aiops-agent/flow",
+    },
+    parts: { lead: "질문을 받아 조치를 마칠 때까지를 세 부분으로 나눠 적었습니다.", items: parts },
     decisions: { lead: "고른 방법과 그렇게 한 이유입니다.", items: decisions },
     troubleshooting: { featured, more },
     limits,

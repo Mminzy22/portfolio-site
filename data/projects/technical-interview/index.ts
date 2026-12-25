@@ -17,6 +17,7 @@ const project: Project = {
   ],
   image: "/images/projects/project2/technical_interview_chatbot.png",
   gallery: [
+    "/images/projects/project2/technical_interview_chatbot.png",
     "/images/projects/project2/technical_interview_login.png",
     "/images/projects/project2/technical_interview_chat1.png",
     "/images/projects/project2/technical_interview_chat2.png",

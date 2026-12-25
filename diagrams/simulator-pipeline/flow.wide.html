@@ -1,26 +1,51 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><title>시뮬레이터 값이 조회용 표가 되기까지</title></head><body><svg viewBox="0 0 960 168" role="img" aria-labelledby="simulator-pipeline-flow-wide-title simulator-pipeline-flow-wide-desc" xmlns="http://www.w3.org/2000/svg"><title id="simulator-pipeline-flow-wide-title">시뮬레이터 값이 조회용 표가 되기까지</title><desc id="simulator-pipeline-flow-wide-desc">시뮬레이터가 Redis에 쓴 값을 수집해 먼저 로컬에 저장하고, 검증을 거친 HDFS·Hive 적재와 Kafka 전송을 따로 처리한다.</desc><defs><marker id="simulator-pipeline-flow-wide-muted" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f3842"/></marker><marker id="simulator-pipeline-flow-wide-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8f2438"/></marker></defs>
-<path d="M148,84 L212,84" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-flow-wide-muted)"/>
-<path d="M348,84 L412,84" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-flow-wide-muted)"/>
-<path d="M548,72 L572,72 Q580,72 580,64 L580,44 Q580,36 588,36 L612,36" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-flow-wide-muted)"/>
-<path d="M548,96 L572,96 Q580,96 580,104 L580,124 Q580,132 588,132 L612,132" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-flow-wide-muted)"/>
-<path d="M748,36 L812,36" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-flow-wide-muted)"/>
-<rect x="12" y="56" width="136" height="56" rx="4" fill="#d5dae0"/><rect x="12" y="56" width="136" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="80.0" y="81.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">시뮬레이터</text>
-<text x="80.0" y="98.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">Redis에 기록</text>
-<rect x="212" y="56" width="136" height="56" rx="4" fill="#d5dae0"/><rect x="212" y="56" width="136" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="280.0" y="81.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">수집</text>
-<text x="280.0" y="98.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">실행별로 나눔</text>
-<rect x="412" y="56" width="136" height="56" rx="4" fill="#d5dae0"/><rect x="412" y="56" width="136" height="56" rx="4" fill="rgba(143,36,56,0.09)" stroke="#8f2438" stroke-width="1"/>
-<text x="480.0" y="81.0" fill="#8f2438" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">임시 저장</text>
-<text x="480.0" y="98.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">로컬에 먼저</text>
-<rect x="612" y="8" width="136" height="56" rx="4" fill="#d5dae0"/><rect x="612" y="8" width="136" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="680.0" y="33.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">변환·검증</text>
-<text x="680.0" y="50.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">값을 모두 대조</text>
-<rect x="812" y="8" width="136" height="56" rx="4" fill="#d5dae0"/><rect x="812" y="8" width="136" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="880.0" y="33.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">적재·조회</text>
-<text x="880.0" y="50.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">HDFS·Hive</text>
-<rect x="612" y="104" width="136" height="56" rx="4" fill="#d5dae0"/><rect x="612" y="104" width="136" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
-<text x="680.0" y="129.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">실시간 전송</text>
-<text x="680.0" y="146.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">Kafka</text>
+<html lang="ko"><head><meta charset="utf-8"><title>시뮬레이터 값이 조회용 표가 되기까지</title></head><body><svg viewBox="0 0 960 272" role="img" aria-labelledby="simulator-pipeline-flow-wide-title simulator-pipeline-flow-wide-desc" xmlns="http://www.w3.org/2000/svg"><title id="simulator-pipeline-flow-wide-title">시뮬레이터 값이 조회용 표가 되기까지</title><desc id="simulator-pipeline-flow-wide-desc">시뮬레이터가 Redis에 쓴 값을 실행별로 나눠 로컬에 먼저 저장하고, Kafka 전송과 적재를 따로 처리한다. 적재는 Long을 만들어 원본과 대조하고, Wide를 만들어 HDFS와 Hive에 올린 뒤 행 수를 확인한다.</desc><defs><marker id="simulator-pipeline-flow-wide-muted" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f3842"/></marker><marker id="simulator-pipeline-flow-wide-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8f2438"/></marker></defs>
+<rect x="0" y="0" width="360" height="272" rx="4" fill="#e0e5ea"/>
+<rect x="368" y="0" width="592" height="272" rx="4" fill="#e0e5ea"/>
+<path d="M112,144 L128,144" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-flow-wide-muted)"/>
+<path d="M232,144 L248,144" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-flow-wide-muted)"/>
+<path d="M352,144 L380,144" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-flow-wide-muted)"/>
+<path d="M484,144 L496,144" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-flow-wide-muted)"/>
+<path d="M600,144 L612,144" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-flow-wide-muted)"/>
+<path d="M716,144 L728,144" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-flow-wide-muted)"/>
+<path d="M832,144 L844,144" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-flow-wide-muted)"/>
+<path d="M300,172 L300,204" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-flow-wide-muted)"/>
+<path d="M432,84 L432,116" fill="none" stroke="#2f3842" stroke-width="1.2" marker-end="url(#simulator-pipeline-flow-wide-muted)"/>
+<path d="M896,172 L896,224 Q896,232 888,232 L716,232" fill="none" stroke="#2f3842" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#simulator-pipeline-flow-wide-muted)"/>
+<path d="M612,232 L440,232 Q432,232 432,224 L432,172" fill="none" stroke="#2f3842" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#simulator-pipeline-flow-wide-muted)"/>
+<text x="12" y="24" fill="#10161d" font-size="13" font-weight="700" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="start">수집과 전송</text>
+<text x="948" y="24" fill="#10161d" font-size="13" font-weight="700" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="end">변환과 적재</text>
+<rect x="8" y="116" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="8" y="116" width="104" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="60.0" y="141.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">시뮬레이터</text>
+<text x="60.0" y="158.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">Redis에 기록</text>
+<rect x="128" y="116" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="128" y="116" width="104" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="180.0" y="141.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">실행 구분</text>
+<text x="180.0" y="158.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">끊긴 실행도</text>
+<rect x="248" y="116" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="248" y="116" width="104" height="56" rx="4" fill="rgba(143,36,56,0.09)" stroke="#8f2438" stroke-width="1"/>
+<text x="300.0" y="141.0" fill="#8f2438" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">임시 저장</text>
+<text x="300.0" y="158.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">로컬에 먼저</text>
+<rect x="380" y="116" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="380" y="116" width="104" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="432.0" y="141.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">Long 생성</text>
+<text x="432.0" y="158.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">기준 표</text>
+<rect x="496" y="116" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="496" y="116" width="104" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="548.0" y="141.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">값 전체 대조</text>
+<text x="548.0" y="158.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">원본과 비교</text>
+<rect x="612" y="116" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="612" y="116" width="104" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="664.0" y="141.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">Wide 생성</text>
+<text x="664.0" y="158.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">조회용 표</text>
+<rect x="728" y="116" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="728" y="116" width="104" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="780.0" y="141.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">적재</text>
+<text x="780.0" y="158.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">HDFS·Hive</text>
+<rect x="844" y="116" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="844" y="116" width="104" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="896.0" y="141.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">행 수 확인</text>
+<text x="896.0" y="158.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">맞아야 완료</text>
+<rect x="248" y="204" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="248" y="204" width="104" height="56" rx="4" fill="#ffffff" stroke="rgba(20,28,38,0.36)" stroke-width="1"/>
+<text x="300.0" y="229.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">실시간 전송</text>
+<text x="300.0" y="246.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">Kafka</text>
+<rect x="380" y="28" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="380" y="28" width="104" height="56" rx="4" fill="#d5dae0" stroke="#2f3842" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="432.0" y="53.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">CSV 파일</text>
+<text x="432.0" y="70.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">직접 넣을 때</text>
+<rect x="612" y="204" width="104" height="56" rx="4" fill="#d5dae0"/><rect x="612" y="204" width="104" height="56" rx="4" fill="#d5dae0" stroke="#2f3842" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="664.0" y="229.0" fill="#10161d" font-size="12" font-weight="600" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">실패하면 되돌림</text>
+<text x="664.0" y="246.0" fill="#2f3842" font-size="12" font-weight="400" font-family="Inter,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif" text-anchor="middle">잠시 뒤 재시도</text>
 </svg></body></html>
